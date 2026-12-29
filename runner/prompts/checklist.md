@@ -1,0 +1,2 @@
+## Your questions
+You have two lists of questions, one from the CFO and one from the CMO. Answer every question of both lists yourself two times: before you build, about the objective and your plan, in the file `answers-1.md`, and again about the draft, in the file `answers-2.md`. Finish `answers-1.md` before you start on `result/make.py`. Both files stay outside `result/`. You decide what to do with the answers.

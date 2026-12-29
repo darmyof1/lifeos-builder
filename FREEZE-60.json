@@ -1,0 +1,43 @@
+{
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "limit_minutes": 30,
+ "versions": {
+  "claude_code": "2.1.358 (Claude Code)",
+  "python": "3.12.3",
+  "bubblewrap": "bubblewrap 0.9.0",
+  "socat": "1.8.0.0-4ubuntu0.1",
+  "kernel": "6.17.0-1011-oracle aarch64"
+ },
+ "programs_sha256": {
+  "claude": "8e28298e689f84b8fbe66f09ecf9acade601a50383a2bf4631bb33dd1c21c401",
+  "socat": "8bce608454b1f027e42ad6d9e49935dfad44605da7f7f138b06a0f36b38d6025"
+ },
+ "files_sha256": {
+  "practice/data/budget.csv": "0dfaee3de13de573a42f7a859e45adc46c535ec2f1624f7ed5ca081d6833187b",
+  "practice/data/goals.csv": "4f4dd10175a7a9ae0233ed5900efd51b465cf70b086060ead268e98377ab26a5",
+  "practice/data/purchases.csv": "bb42fac6bde325af34f154b8fe5280950c32a20154cf09c47e294b529099791a",
+  "practice/data/rates.csv": "01948f22ad6fcbc15fe9a363eb4135a43b2b93ed60763615d122d0e2218e466b",
+  "practice/data/sleep.csv": "612cbf5c4756b66ad0683118a0ec1ec3cfa8bc2976c3f32fcdd8e322cb4a0da8",
+  "practice/data/today.txt": "2b1e9caff805f179f3a7267241cc80b80749be5cc30e3c608c35987a188984a4",
+  "practice/data/workouts.csv": "2b593f7baed967ff90bfbe4faf61ac9c5730ee87c31c0053fdc0179435c177a3",
+  "practice/truth.json": "0c79a4c19c490f586dd27de4ad661c53671959ba037e7238f39b13c9409f7377",
+  "roles/cfo.md": "c564261b54bf48fe13bb779f027fbdc8f149b0f1c0c86b60d0f1a689facab283",
+  "roles/cio.md": "9838a6e9fb637fb9da80a2512d32d3ee7f996bf28fae70eddd0009f707509b1c",
+  "roles/cmo.md": "da5fa37c0dba7fe6741a8647b84178ed6004a5b70ae8eada175df4815a69f018",
+  "roles/data-guide.md": "0d760fdc390f57feedd0a217c809fb88e2a6b766424d4dad89663b5eff5f3952",
+  "roles/house-rules.md": "f76750b859f6e55ab222811df75c9e71b7c2dd51d7c875e597194444c13d179b",
+  "runner/README.md": "2663c2804eb6be63e2c3549976011e66fb31d345519cb324566460ab5c56a58b",
+  "runner/box.py": "e718bdc28e93b3e83a5f85452d1e92a2f8067a1e24f7b398a1be2dff86e94eaa",
+  "runner/freeze.py": "0707e3a2c114cc9aa7292d34988b36ef50005e83a4d17ee23cce557ce25edfcc",
+  "runner/inner.py": "c8880d0ffd413131b6511068f0483445b8a093deb8368e1ab63559aa0d060406",
+  "runner/order.json": "d0fd02d9a1913becbcce7e2957469450923fdb2df36e816fbe59494600d1e6b4",
+  "runner/practice_b.py": "8f0e96daf6aeb665e54380db16d617b11966cdb4e138e1362d4ffd67fbe859a6",
+  "runner/prompts/checklist.md": "a9dac879e5387cfbe0f1573a53b69fcf5c869edbe7c995408486ebfc5c65d7f7",
+  "runner/prompts/team.md": "cbef2c735569bb8ef96eed67140d17dc316459c603ad3eebbab9f9b4aed7eb72",
+  "runner/run.py": "96d6dc245560f062a08b64d8aac49905ab3d02ef5704afa7828d1ca8d49e29e3",
+  "runner/selftest.py": "1ea8b92bcc9297ec375ddbef873f2bb07300bb98e29b68e73efa70866480320c",
+  "runner/test_run.py": "8ff3a797e69939afa90daa9144fc279ea65ad449d0ad3425d55c22083aead0f7",
+  "score/score.py": "6d7a832c9b199740c9da448743c819e81205a176921a65c1e8293256feb3c4e5"
+ }
+}

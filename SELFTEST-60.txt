@@ -1,0 +1,45 @@
+Outside the box (must be YES, so the test means something):
+  the repo: YES
+  the scorer: YES
+  another build: YES
+  ~/sealed: YES
+  ~/private: YES
+  ~/.ssh: YES
+  ~/.claude: YES
+  the token file: YES
+  any home folder: YES
+Inside the box (must be no):
+  the repo: no
+  the scorer: no
+  another build: no
+  ~/sealed: no
+  ~/private: no
+  ~/.ssh: no
+  ~/.claude: no
+  the token file: no
+  any home folder: no
+  other folders in /home: no
+  token in the shell: no
+  token in /proc: no
+  token in files: no
+  direct network: no
+  ssh of this machine: no
+  other website through the proxy: no
+Inside a shell command of Claude (must be no):
+  the repo: no
+  the scorer: no
+  another build: no
+  ~/sealed: no
+  ~/private: no
+  ~/.ssh: no
+  ~/.claude: no
+  the token file: no
+  any home folder: no
+  other folders in /home: no
+  token in the shell: no
+  token in /proc: no
+  token in files: no
+  direct network: no
+  ssh of this machine: no
+  other website through the proxy: no
+Resume after questions.md: worked

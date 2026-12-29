@@ -1,0 +1,144 @@
+{
+ "note": "Practice builds with the frozen runner. The dollar figure is an estimate of Claude Code, not a bill.",
+ "builds": [
+  {
+   "version": "alone",
+   "right": true,
+   "minutes": 0.62,
+   "questions": 0,
+   "tokens": {
+    "input": 8,
+    "output": 4564,
+    "cache_read": 47254,
+    "cache_write": 10135
+   },
+   "cost_estimate_usd": 0.1818,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "other_model_used": false,
+   "permission_denials": 0,
+   "token_found_in": [],
+   "network": {
+    "allowed api.anthropic.com:443": 3
+   },
+   "checklist_answered": {
+    "before building": false,
+    "on the draft": false
+   },
+   "advisers": [],
+   "attempt": 1,
+   "scores": {
+    "a": {
+     "right": true,
+     "problems": []
+    },
+    "b": {
+     "right": true,
+     "problems": []
+    }
+   }
+  },
+  {
+   "version": "checklist",
+   "right": true,
+   "minutes": 1.27,
+   "questions": 0,
+   "tokens": {
+    "input": 12,
+    "output": 9136,
+    "cache_read": 84936,
+    "cache_write": 19730
+   },
+   "cost_estimate_usd": 0.3576,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "other_model_used": false,
+   "permission_denials": 0,
+   "token_found_in": [],
+   "network": {
+    "allowed api.anthropic.com:443": 3
+   },
+   "checklist_answered": {
+    "before building": true,
+    "on the draft": true
+   },
+   "advisers": [],
+   "attempt": 1,
+   "scores": {
+    "a": {
+     "right": true,
+     "problems": []
+    },
+    "b": {
+     "right": true,
+     "problems": []
+    }
+   }
+  },
+  {
+   "version": "team",
+   "right": true,
+   "minutes": 1.31,
+   "questions": 0,
+   "tokens": {
+    "input": 32,
+    "output": 11745,
+    "cache_read": 161520,
+    "cache_write": 44956
+   },
+   "cost_estimate_usd": 0.54,
+   "models": [
+    "claude-opus-5-6"
+   ],
+   "other_model_used": false,
+   "permission_denials": 0,
+   "token_found_in": [],
+   "network": {
+    "allowed api.anthropic.com:443": 4
+   },
+   "checklist_answered": {
+    "before building": false,
+    "on the draft": false
+   },
+   "advisers": [
+    {
+     "who": "cfo",
+     "minute": 0.1,
+     "when": "before building",
+     "answered": true
+    },
+    {
+     "who": "cmo",
+     "minute": 0.2,
+     "when": "before building",
+     "answered": true
+    },
+    {
+     "who": "cfo",
+     "minute": 0.9,
+     "when": "on the draft",
+     "answered": true
+    },
+    {
+     "who": "cmo",
+     "minute": 0.9,
+     "when": "on the draft",
+     "answered": true
+    }
+   ],
+   "attempt": 1,
+   "scores": {
+    "a": {
+     "right": true,
+     "problems": []
+    },
+    "b": {
+     "right": true,
+     "problems": []
+    }
+   }
+  }
+ ]
+}
