@@ -1,0 +1,74 @@
+[
+ {
+  "measure": "trained_after_bad_night",
+  "period": "2027-10",
+  "group": "all",
+  "value": 28.57
+ },
+ {
+  "measure": "trained_after_other_night",
+  "period": "2027-10",
+  "group": "all",
+  "value": 40.0
+ },
+ {
+  "measure": "trained_after_bad_night",
+  "period": "2027-11",
+  "group": "all",
+  "value": 25.0
+ },
+ {
+  "measure": "trained_after_other_night",
+  "period": "2027-11",
+  "group": "all",
+  "value": 30.0
+ },
+ {
+  "measure": "trained_after_bad_night",
+  "period": "2027-12",
+  "group": "all",
+  "value": 18.18
+ },
+ {
+  "measure": "trained_after_other_night",
+  "period": "2027-12",
+  "group": "all",
+  "value": 52.63
+ },
+ {
+  "measure": "trained_after_bad_night",
+  "period": "2028-01",
+  "group": "all",
+  "value": 25.0
+ },
+ {
+  "measure": "trained_after_other_night",
+  "period": "2028-01",
+  "group": "all",
+  "value": 52.17
+ },
+ {
+  "measure": "trained_after_bad_night",
+  "period": "2028-02",
+  "group": "all",
+  "value": 42.86
+ },
+ {
+  "measure": "trained_after_other_night",
+  "period": "2028-02",
+  "group": "all",
+  "value": 16.67
+ },
+ {
+  "measure": "trained_after_bad_night",
+  "period": "all",
+  "group": "all",
+  "value": 26.83
+ },
+ {
+  "measure": "trained_after_other_night",
+  "period": "all",
+  "group": "all",
+  "value": 42.05
+ }
+]

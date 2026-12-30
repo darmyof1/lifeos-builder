@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My spending</title><style>
+:root{--ink:#1d2733;--soft:#5b6875;--line:#dde3e9;--bar:#4a7fb0;--over:#b93a2b}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1020px;margin:0 auto;padding:20px 14px 40px}
+h1{font-size:1.6rem;margin:0}h2{font-size:1.2rem;margin:32px 0 4px}h3{margin:0;font-size:1.05rem}
+p{margin:4px 0}.soft{color:var(--soft);font-size:.9rem}.bad{color:var(--over);font-weight:600}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:12px;margin-top:16px}
+.top h2{margin:0;font-size:.95rem;color:var(--soft);font-weight:600}
+.big{font-size:1.65rem;font-weight:700;line-height:1.25}.big small{font-size:.9rem;font-weight:400}
+.top ul{margin:6px 0 0;padding:0;list-style:none}
+.top li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:3px 0}
+.scroll{overflow-x:auto;padding:0;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;text-align:right;white-space:nowrap;border-top:1px solid var(--line)}
+thead th{border-top:0;color:var(--soft);font-size:.85rem}
+th:first-child{text-align:left}.grid th:first-child{position:sticky;left:0;background:#fff}
+.sum{font-weight:700}tr.now>*{background:#f7f1df!important}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:12px;margin-top:10px}
+.row{border-top:1px solid var(--line);padding:6px 0}.row:first-of-type{margin-top:8px}
+.words{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:12px;font-size:.92rem;font-variant-numeric:tabular-nums}
+.track{position:relative;height:12px;margin:4px 0;background:#eef1f4}
+.fill{height:100%;background:var(--bar)}.fill.over{background:var(--over)}
+.fill.open{background-image:repeating-linear-gradient(45deg,#fff8 0 4px,transparent 4px 8px)}
+.mark{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;background:var(--ink)}
+ul.plain{margin:6px 0;padding-left:20px}
+</style></head><body><main>
+<h1>My spending</h1><p class="soft">October 2027 to 13 February 2028. All amounts are in Dominican pesos (DOP). February 2028 is not finished.</p><div class="top">
+<section class="box"><h2>February 2028 so far (day 1 to 13)</h2><p class="big">6,469.80 <small>DOP</small></p>
+<p>18,653.08 less than the average for the first 13 days of the 4 earlier months (25,122.88).</p>
+</section>
+<section class="box"><h2>Budgets already passed in February 2028</h2>
+<p class="big">1 <small>of 4 budgets</small></p><ul>
+<li><span>travel</span><span class="bad">over by 1,652.50</span></li>
+<li><span>home</span><span>5,000.00 left</span></li>
+<li><span>books</span><span>8,539.55 left</span></li>
+<li><span>food</span><span>2,500.00 left</span></li>
+</ul>
+<p class="soft">No budget set: health.</p>
+</section>
+<section class="box"><h2>Where the money goes, all months</h2>
+<p class="big">travel <small>is the biggest category</small></p><ul>
+<li><span>travel</span><span>84,466.78 (34.9%)</span></li>
+<li><span>health</span><span>53,626.47 (22.2%)</span></li>
+<li><span>home</span><span>45,437.28 (18.8%)</span></li>
+<li class="sum"><span>all categories</span><span>241,723.43</span></li></ul>
+</section></div>
+<h2>Total for each month</h2>
+<p class="soft">February 2028 (striped bar) has only 13 days. To compare it fairly, use the numbers for the first 13 days.</p>
+<div class="box">
+<div class="row"><div class="words"><b>Oct 2027</b><span><b>52,225.13</b></span></div><div class="track" aria-hidden="true"><div class="fill" style="width:61.57%"></div></div><div class="soft">the first 13 days: 24,506.74</div></div>
+<div class="row"><div class="words"><b>Nov 2027</b><span><b>44,594.60</b></span></div><div class="track" aria-hidden="true"><div class="fill" style="width:52.57%"></div></div><div class="soft">the first 13 days: 17,965.48</div></div>
+<div class="row"><div class="words"><b>Dec 2027</b><span><b>84,822.67</b></span></div><div class="track" aria-hidden="true"><div class="fill" style="width:100.00%"></div></div><div class="soft">the first 13 days: 39,330.64</div></div>
+<div class="row"><div class="words"><b>Jan 2028</b><span><b>53,611.24</b></span></div><div class="track" aria-hidden="true"><div class="fill" style="width:63.20%"></div></div><div class="soft">the first 13 days: 18,688.67</div></div>
+<div class="row"><div class="words"><b>Feb 2028 so far</b><span><b>6,469.80</b></span></div><div class="track" aria-hidden="true"><div class="fill open" style="width:7.63%"></div></div></div>
+</div>
+<h2>Spent by month and category</h2><p class="soft">DOP. On a small screen, move the table sideways.</p><div class="box scroll"><table class="grid"><thead><tr><th scope="col">Month</th><th scope="col">travel</th><th scope="col">health</th><th scope="col">home</th><th scope="col">books</th><th scope="col">food</th><th scope="col">Total</th></tr></thead><tbody>
+<tr><th scope="row">Oct 2027</th><td>854.12</td><td>6,162.97</td><td>18,084.27</td><td>19,848.57</td><td>7,275.21</td><td class="sum">52,225.13</td></tr>
+<tr><th scope="row">Nov 2027</th><td>10,265.90</td><td>7,831.86</td><td>13,068.03</td><td>5,530.04</td><td>7,898.77</td><td class="sum">44,594.60</td></tr>
+<tr><th scope="row">Dec 2027</th><td>43,727.40</td><td>18,657.77</td><td>11,486.63</td><td>3,841.15</td><td>7,109.72</td><td class="sum">84,822.67</td></tr>
+<tr><th scope="row">Jan 2028</th><td>24,966.87</td><td>17,117.02</td><td>2,798.36</td><td>6,655.94</td><td>2,073.05</td><td class="sum">53,611.24</td></tr>
+<tr class=now><th scope="row">Feb 2028 so far</th><td>4,652.50</td><td>3,856.85</td><td>0.00</td><td>-2,039.55</td><td>0.00</td><td class="sum">6,469.80</td></tr>
+<tr class="sum"><th scope="row">All months</th><td>84,466.78</td><td>53,626.47</td><td>45,437.28</td><td>33,836.15</td><td>24,356.75</td><td>241,723.43</td></tr></tbody></table></div>
+<p><b>No purchase in the data:</b> home in February 2028 and food in February 2028. It is shown as 0.00. Please check that nothing was forgotten.</p>
+<h2>Each category against its budget</h2><p class="soft">The dark mark is the budget. A red bar is over it. All bars use the same scale.</p><div class="cards">
+<section class="box"><h3>travel</h3>
+<p class="soft">Over budget in 3 of 4 full months with a budget.</p>
+<div class="row"><div class="words"><span>Oct 2027: <b>854.12</b></span><span>budget 7,000.00, not over</span></div><div class="track" aria-hidden="true"><div class="fill" style="width:1.95%"></div><div class="mark" style="left:16.01%"></div></div></div>
+<div class="row"><div class="words"><span>Nov 2027: <b>10,265.90</b></span><span>budget 2,500.00, <span class="bad">over by 7,765.90</span></span></div><div class="track" aria-hidden="true"><div class="fill over" style="width:23.48%"></div><div class="mark" style="left:5.72%"></div></div></div>
+<div class="row"><div class="words"><span>Dec 2027: <b>43,727.40</b></span><span>budget 6,000.00, <span class="bad">over by 37,727.40</span></span></div><div class="track" aria-hidden="true"><div class="fill over" style="width:100.00%"></div><div class="mark" style="left:13.72%"></div></div></div>
+<div class="row"><div class="words"><span>Jan 2028: <b>24,966.87</b></span><span>budget 4,500.00, <span class="bad">over by 20,466.87</span></span></div><div class="track" aria-hidden="true"><div class="fill over" style="width:57.10%"></div><div class="mark" style="left:10.29%"></div></div></div>
+<div class="row"><div class="words"><span>Feb 2028 so far: <b>4,652.50</b></span><span>budget 3,000.00, <span class="bad">over by 1,652.50</span></span></div><div class="track" aria-hidden="true"><div class="fill over open" style="width:10.64%"></div><div class="mark" style="left:6.86%"></div></div></div>
+</section>
+<section class="box"><h3>health</h3>
+<div class="row"><div class="words"><span>Oct 2027: <b>6,162.97</b></span><span>no budget set</span></div><div class="track" aria-hidden="true"><div class="fill" style="width:14.09%"></div></div></div>
+<div class="row"><div class="words"><span>Nov 2027: <b>7,831.86</b></span><span>no budget set</span></div><div class="track" aria-hidden="true"><div class="fill" style="width:17.91%"></div></div></div>
+<div class="row"><div class="words"><span>Dec 2027: <b>18,657.77</b></span><span>no budget set</span></div><div class="track" aria-hidden="true"><div class="fill" style="width:42.67%"></div></div></div>
+<div class="row"><div class="words"><span>Jan 2028: <b>17,117.02</b></span><span>no budget set</span></div><div class="track" aria-hidden="true"><div class="fill" style="width:39.14%"></div></div></div>
+<div class="row"><div class="words"><span>Feb 2028 so far: <b>3,856.85</b></span><span>no budget set</span></div><div class="track" aria-hidden="true"><div class="fill open" style="width:8.82%"></div></div></div>
+</section>
+<section class="box"><h3>home</h3>
+<p class="soft">Over budget in 4 of 4 full months with a budget.</p>
+<div class="row"><div class="words"><span>Oct 2027: <b>18,084.27</b></span><span>budget 7,000.00, <span class="bad">over by 11,084.27</span></span></div><div class="track" aria-hidden="true"><div class="fill over" style="width:41.36%"></div><div class="mark" style="left:16.01%"></div></div></div>
+<div class="row"><div class="words"><span>Nov 2027: <b>13,068.03</b></span><span>budget 6,000.00, <span class="bad">over by 7,068.03</span></span></div><div class="track" aria-hidden="true"><div class="fill over" style="width:29.89%"></div><div class="mark" style="left:13.72%"></div></div></div>
+<div class="row"><div class="words"><span>Dec 2027: <b>11,486.63</b></span><span>budget 8,500.00, <span class="bad">over by 2,986.63</span></span></div><div class="track" aria-hidden="true"><div class="fill over" style="width:26.27%"></div><div class="mark" style="left:19.44%"></div></div></div>
+<div class="row"><div class="words"><span>Jan 2028: <b>2,798.36</b></span><span>budget 2,500.00, <span class="bad">over by 298.36</span></span></div><div class="track" aria-hidden="true"><div class="fill over" style="width:6.40%"></div><div class="mark" style="left:5.72%"></div></div></div>
+<div class="row"><div class="words"><span>Feb 2028 so far: <b>0.00</b></span><span>budget 5,000.00, not over (no purchase in the data)</span></div><div class="track" aria-hidden="true"><div class="fill open" style="width:0.00%"></div><div class="mark" style="left:11.43%"></div></div></div>
+</section>
+<section class="box"><h3>books</h3>
+<p class="soft">Over budget in 3 of 4 full months with a budget.</p>
+<div class="row"><div class="words"><span>Oct 2027: <b>19,848.57</b></span><span>budget 5,500.00, <span class="bad">over by 14,348.57</span></span></div><div class="track" aria-hidden="true"><div class="fill over" style="width:45.39%"></div><div class="mark" style="left:12.58%"></div></div></div>
+<div class="row"><div class="words"><span>Nov 2027: <b>5,530.04</b></span><span>budget 2,500.00, <span class="bad">over by 3,030.04</span></span></div><div class="track" aria-hidden="true"><div class="fill over" style="width:12.65%"></div><div class="mark" style="left:5.72%"></div></div></div>
+<div class="row"><div class="words"><span>Dec 2027: <b>3,841.15</b></span><span>budget 5,500.00, not over</span></div><div class="track" aria-hidden="true"><div class="fill" style="width:8.78%"></div><div class="mark" style="left:12.58%"></div></div></div>
+<div class="row"><div class="words"><span>Jan 2028: <b>6,655.94</b></span><span>budget 6,000.00, <span class="bad">over by 655.94</span></span></div><div class="track" aria-hidden="true"><div class="fill over" style="width:15.22%"></div><div class="mark" style="left:13.72%"></div></div></div>
+<div class="row"><div class="words"><span>Feb 2028 so far: <b>-2,039.55</b></span><span>budget 6,500.00, not over</span></div><div class="track" aria-hidden="true"><div class="fill open" style="width:0.00%"></div><div class="mark" style="left:14.86%"></div></div></div>
+</section>
+<section class="box"><h3>food</h3>
+<p class="soft">Over budget in 1 of 4 full months with a budget.</p>
+<div class="row"><div class="words"><span>Oct 2027: <b>7,275.21</b></span><span>budget 5,000.00, <span class="bad">over by 2,275.21</span></span></div><div class="track" aria-hidden="true"><div class="fill over" style="width:16.64%"></div><div class="mark" style="left:11.43%"></div></div></div>
+<div class="row"><div class="words"><span>Nov 2027: <b>7,898.77</b></span><span>budget 8,500.00, not over</span></div><div class="track" aria-hidden="true"><div class="fill" style="width:18.06%"></div><div class="mark" style="left:19.44%"></div></div></div>
+<div class="row"><div class="words"><span>Dec 2027: <b>7,109.72</b></span><span>budget 8,000.00, not over</span></div><div class="track" aria-hidden="true"><div class="fill" style="width:16.26%"></div><div class="mark" style="left:18.30%"></div></div></div>
+<div class="row"><div class="words"><span>Jan 2028: <b>2,073.05</b></span><span>budget 7,000.00, not over</span></div><div class="track" aria-hidden="true"><div class="fill" style="width:4.74%"></div><div class="mark" style="left:16.01%"></div></div></div>
+<div class="row"><div class="words"><span>Feb 2028 so far: <b>0.00</b></span><span>budget 2,500.00, not over (no purchase in the data)</span></div><div class="track" aria-hidden="true"><div class="fill open" style="width:0.00%"></div><div class="mark" style="left:5.72%"></div></div></div>
+</section>
+</div>
+<h2>How the numbers are made</h2><ul class="plain soft"><li>Spent is what is left after corrections, deleted lines and refunds.</li><li>A refund counts in the month the money came back, not in the month of the purchase. So a category can be below zero in a month.</li><li>Dollars are changed to pesos with the rate of the month of each purchase or refund.</li><li>A month without a budget is shown as “no budget set”, not as zero.</li><li>A day without a purchase counts as no spending. The data cannot show a purchase that was not written down.</li><li>Sums use exact amounts and are rounded only when shown, so the last cent can differ.</li></ul>
+</main></body></html>

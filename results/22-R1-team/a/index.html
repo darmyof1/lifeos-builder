@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Spending by month and category</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f7;color:#1c2430;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.25rem;margin:36px 0 8px}h3{font-size:1.05rem;margin:0 0 8px}
+p{margin:6px 0}.soft{color:#586374}
+.lead{font-size:1.1rem;margin:14px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.card{background:#fff;border:1px solid #dde1e7;border-radius:10px;padding:14px 16px;min-width:0}
+.big{font-size:1.65rem;font-weight:700;font-variant-numeric:tabular-nums}
+.line{padding:9px 0;border-top:1px solid #e8ebef}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+.row b,.num{font-variant-numeric:tabular-nums}
+.name{font-weight:600;overflow-wrap:anywhere}
+.over{color:#a8261c;font-weight:600}.under{color:#1d6b45}
+.bar{position:relative;height:9px;background:#e8ebef;border-radius:5px;overflow:hidden;margin:5px 0}
+.bar i{display:block;height:100%;background:#3565a8;border-radius:5px}
+.bar u{position:absolute;top:0;width:3px;height:100%;background:#1c2430}
+.bar i.red{background:#c4453a}.bar i.open{background:#9db7da}
+.scroll{overflow-x:auto;background:#fff;border:1px solid #dde1e7;border-radius:10px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 12px;text-align:right;white-space:nowrap;border-top:1px solid #e8ebef;font-variant-numeric:tabular-nums}
+thead th{border-top:0}
+th:first-child{text-align:left;position:sticky;left:0;background:#fff;border-right:1px solid #dde1e7}
+tfoot th,tfoot td{font-weight:700;border-top:2px solid #b9c0ca}
+tfoot tr+tr th,tfoot tr+tr td{font-weight:400;border-top:1px solid #e8ebef}
+summary{cursor:pointer;font-weight:600;padding:12px 0}
+li{margin:4px 0}ul{padding-left:20px}
+</style></head><body><main>
+<h1>Spending by month and category</h1><p class=soft>All amounts in Dominican pesos (DOP). Data up to 20 December 2026.</p>
+<p class=lead><b>Most money went to home: 81,457.22 of 355,000.87 DOP, then gym: 70,725.76. The highest month was October 2026: 79,101.84.</b></p>
+<p class=lead><b>December 2026 so far.</b> Already over budget: food by 10,038.13; car by 2,009.64; home by 162.08.</p>
+<p class=lead><b>November 2026, the last full month.</b> Over budget: gym by 9,307.07; home by 6,627.53; food by 2,873.33; car by 1,524.64.</p>
+<div class=grid>
+<div class=card><div>December 2026, up to day 20</div><div class=big>36,997.17</div><div class=soft>This month is not finished. It is 5,291.86 more than on the same days of November 2026 (1 to 20): 31,705.31.</div></div>
+<div class=card><div>November 2026, full month</div><div class=big>49,167.63</div>
+<div class=soft>Average of the 5 full months: 63,600.74.</div>
+</div>
+<div class=card><div>Total, Jul 2026 to 20 December 2026</div><div class=big>355,000.87</div><div class=soft>Includes the month that is not finished.</div></div></div>
+<h2>Every month and category</h2><p class=soft>Newest month first. Darker blue means more money. On a phone, swipe the table sideways.</p>
+<div class=scroll tabindex=0><table><thead><tr><th scope=col>Month</th><th scope=col>Total</th><th scope=col>home</th><th scope=col>gym</th><th scope=col>car</th><th scope=col>pets</th><th scope=col>food</th><th scope=col>fun</th></tr></thead><tbody>
+<tr><th scope=row>Dec 2026 (so far)</th><td><b>36,997.17</b></td>
+<td style="background:rgba(53,101,168,0.134)">7,662.08</td>
+<td style="background:rgba(53,101,168,0.040)">2,272.83</td>
+<td style="background:rgba(53,101,168,0.114)">6,509.64</td>
+<td style="background:rgba(53,101,168,0.050)">2,840.84</td>
+<td style="background:rgba(53,101,168,0.219)">12,538.13</td>
+<td style="background:rgba(53,101,168,0.090)">5,173.65</td>
+</tr>
+<tr><th scope=row>Nov 2026</th><td><b>49,167.63</b></td>
+<td style="background:rgba(53,101,168,0.186)">10,627.53</td>
+<td style="background:rgba(53,101,168,0.224)">12,807.07</td>
+<td style="background:rgba(53,101,168,0.114)">6,524.64</td>
+<td style="background:rgba(53,101,168,0.085)">4,849.49</td>
+<td style="background:rgba(53,101,168,0.120)">6,873.33</td>
+<td style="background:rgba(53,101,168,0.131)">7,485.56</td>
+</tr>
+<tr><th scope=row>Oct 2026</th><td><b>79,101.84</b></td>
+<td style="background:rgba(53,101,168,0.388)">22,200.98</td>
+<td style="background:rgba(53,101,168,0.420)">24,059.15</td>
+<td style="background:rgba(53,101,168,0.215)">12,308.85</td>
+<td style="background:rgba(53,101,168,0.340)">19,500.13</td>
+<td style="background:rgba(53,101,168,0.000)">0.00<br><small>no lines</small></td>
+<td style="background:rgba(53,101,168,0.018)">1,032.73</td>
+</tr>
+<tr><th scope=row>Sep 2026</th><td><b>76,242.06</b></td>
+<td style="background:rgba(53,101,168,0.265)">15,154.49</td>
+<td style="background:rgba(53,101,168,0.349)">19,996.46</td>
+<td style="background:rgba(53,101,168,0.196)">11,221.16</td>
+<td style="background:rgba(53,101,168,0.246)">14,096.47</td>
+<td style="background:rgba(53,101,168,0.149)">8,511.50</td>
+<td style="background:rgba(53,101,168,0.127)">7,261.98</td>
+</tr>
+<tr><th scope=row>Aug 2026</th><td><b>55,441.11</b></td>
+<td style="background:rgba(53,101,168,0.281)">16,072.31</td>
+<td style="background:rgba(53,101,168,0.142)">8,158.29</td>
+<td style="background:rgba(53,101,168,0.280)">16,018.64</td>
+<td style="background:rgba(53,101,168,0.041)">2,357.23</td>
+<td style="background:rgba(53,101,168,0.148)">8,450.35</td>
+<td style="background:rgba(53,101,168,0.077)">4,384.30</td>
+</tr>
+<tr><th scope=row>Jul 2026</th><td><b>58,051.05</b></td>
+<td style="background:rgba(53,101,168,0.170)">9,739.82</td>
+<td style="background:rgba(53,101,168,0.060)">3,431.97</td>
+<td style="background:rgba(53,101,168,0.170)">9,741.42</td>
+<td style="background:rgba(53,101,168,0.223)">12,781.70</td>
+<td style="background:rgba(53,101,168,0.154)">8,828.80</td>
+<td style="background:rgba(53,101,168,0.236)">13,527.34</td>
+</tr>
+</tbody><tfoot><tr><th scope=row>Total</th><td>355,000.87</td><td>81,457.22</td><td>70,725.76</td><td>62,324.35</td><td>56,425.86</td><td>45,202.11</td><td>38,865.57</td></tr>
+<tr><th scope=row>Average full month</th>
+<td>63,600.74</td>
+<td>14,759.03</td>
+<td>13,690.59</td>
+<td>11,162.94</td>
+<td>10,717.00</td>
+<td>6,532.80</td>
+<td>6,738.38</td>
+</tr>
+</tfoot></table></div>
+<p><b>Please check October 2026:</b> no purchase or refund counts there for food. It is shown as 0.00 and the average includes it. If purchases are missing, both are too low.</p>
+<h2>Total for each month</h2><div class=card>
+<div class=row><span>July 2026</span><b>58,051.05</b></div><div class=bar><i style="width:73.4%"></i></div>
+<div class=row><span>August 2026</span><b>55,441.11</b></div><div class=bar><i style="width:70.1%"></i></div>
+<div class=row><span>September 2026</span><b>76,242.06</b></div><div class=bar><i style="width:96.4%"></i></div>
+<div class=row><span>October 2026</span><b>79,101.84</b></div><div class=bar><i style="width:100.0%"></i></div>
+<div class=row><span>November 2026</span><b>49,167.63</b></div><div class=bar><i style="width:62.2%"></i></div>
+<div class=row><span>December 2026 (up to day 20, not finished)</span><b>36,997.17</b></div><div class=bar><i class=open style="width:46.8%"></i></div>
+</div>
+<h2>Spending against budget</h2><p class=soft>A red bar is all the money spent; the dark mark on it is the budget. A blue bar is the part of the budget that is used.</p>
+<p>In the full months, spending went over 20 of 25 budgets.</p>
+<p class=soft>Months over budget, by category: home 5 of 5; gym 4 of 5; car 5 of 5; pets 3 of 5; food 3 of 5.</p>
+<p>Never had a budget: fun (38,865.57 spent in total).</p>
+<div class='grid wide'>
+<div class=card><h3>December 2026 so far</h3>
+<div class=line><div class=row><span class=name>food</span><span class=over>over by 10,038.13</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:19.9%"></u></div><div class=soft>Spent 12,538.13 of 2,500.00</div></div>
+<div class=line><div class=row><span class=name>car</span><span class=over>over by 2,009.64</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:69.1%"></u></div><div class=soft>Spent 6,509.64 of 4,500.00</div></div>
+<div class=line><div class=row><span class=name>home</span><span class=over>over by 162.08</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:97.9%"></u></div><div class=soft>Spent 7,662.08 of 7,500.00</div></div>
+<div class=line><div class=row><span class=name>fun</span><span class=soft>no budget set</span></div><div class=soft>Spent 5,173.65</div></div>
+<div class=line><div class=row><span class=name>pets</span><span class=under>3,659.16 left so far</span></div><div class=bar><i style="width:43.7%"></i></div><div class=soft>Spent 2,840.84 of 6,500.00</div></div>
+<div class=line><div class=row><span class=name>gym</span><span class=under>5,727.17 left so far</span></div><div class=bar><i style="width:28.4%"></i></div><div class=soft>Spent 2,272.83 of 8,000.00</div></div>
+</div>
+<div class=card><h3>November 2026</h3>
+<div class=line><div class=row><span class=name>gym</span><span class=over>over by 9,307.07</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:27.3%"></u></div><div class=soft>Spent 12,807.07 of 3,500.00</div></div>
+<div class=line><div class=row><span class=name>home</span><span class=over>over by 6,627.53</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:37.6%"></u></div><div class=soft>Spent 10,627.53 of 4,000.00</div></div>
+<div class=line><div class=row><span class=name>food</span><span class=over>over by 2,873.33</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:58.2%"></u></div><div class=soft>Spent 6,873.33 of 4,000.00</div></div>
+<div class=line><div class=row><span class=name>car</span><span class=over>over by 1,524.64</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:76.6%"></u></div><div class=soft>Spent 6,524.64 of 5,000.00</div></div>
+<div class=line><div class=row><span class=name>fun</span><span class=soft>no budget set</span></div><div class=soft>Spent 7,485.56</div></div>
+<div class=line><div class=row><span class=name>pets</span><span class=under>150.51 under</span></div><div class=bar><i style="width:97.0%"></i></div><div class=soft>Spent 4,849.49 of 5,000.00</div></div>
+</div>
+</div>
+<details><summary>Show the budgets of earlier months</summary><div class='grid wide'>
+<div class=card><h3>October 2026</h3>
+<div class=line><div class=row><span class=name>gym</span><span class=over>over by 21,059.15</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:12.5%"></u></div><div class=soft>Spent 24,059.15 of 3,000.00</div></div>
+<div class=line><div class=row><span class=name>home</span><span class=over>over by 14,700.98</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:33.8%"></u></div><div class=soft>Spent 22,200.98 of 7,500.00</div></div>
+<div class=line><div class=row><span class=name>pets</span><span class=over>over by 14,500.13</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:25.6%"></u></div><div class=soft>Spent 19,500.13 of 5,000.00</div></div>
+<div class=line><div class=row><span class=name>car</span><span class=over>over by 6,308.85</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:48.7%"></u></div><div class=soft>Spent 12,308.85 of 6,000.00</div></div>
+<div class=line><div class=row><span class=name>fun</span><span class=soft>no budget set</span></div><div class=soft>Spent 1,032.73</div></div>
+<div class=line><div class=row><span class=name>food</span><span class=soft>no lines in this month</span></div><div class=bar><i style="width:0.0%"></i></div><div class=soft>Spent 0.00 of 6,000.00</div></div>
+</div>
+<div class=card><h3>September 2026</h3>
+<div class=line><div class=row><span class=name>gym</span><span class=over>over by 16,996.46</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:15.0%"></u></div><div class=soft>Spent 19,996.46 of 3,000.00</div></div>
+<div class=line><div class=row><span class=name>home</span><span class=over>over by 12,654.49</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:16.5%"></u></div><div class=soft>Spent 15,154.49 of 2,500.00</div></div>
+<div class=line><div class=row><span class=name>pets</span><span class=over>over by 8,096.47</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:42.6%"></u></div><div class=soft>Spent 14,096.47 of 6,000.00</div></div>
+<div class=line><div class=row><span class=name>car</span><span class=over>over by 5,721.16</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:49.0%"></u></div><div class=soft>Spent 11,221.16 of 5,500.00</div></div>
+<div class=line><div class=row><span class=name>food</span><span class=over>over by 5,511.50</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:35.2%"></u></div><div class=soft>Spent 8,511.50 of 3,000.00</div></div>
+<div class=line><div class=row><span class=name>fun</span><span class=soft>no budget set</span></div><div class=soft>Spent 7,261.98</div></div>
+</div>
+<div class=card><h3>August 2026</h3>
+<div class=line><div class=row><span class=name>car</span><span class=over>over by 10,018.64</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:37.5%"></u></div><div class=soft>Spent 16,018.64 of 6,000.00</div></div>
+<div class=line><div class=row><span class=name>home</span><span class=over>over by 8,572.31</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:46.7%"></u></div><div class=soft>Spent 16,072.31 of 7,500.00</div></div>
+<div class=line><div class=row><span class=name>gym</span><span class=over>over by 3,158.29</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:61.3%"></u></div><div class=soft>Spent 8,158.29 of 5,000.00</div></div>
+<div class=line><div class=row><span class=name>food</span><span class=under>49.65 under</span></div><div class=bar><i style="width:99.4%"></i></div><div class=soft>Spent 8,450.35 of 8,500.00</div></div>
+<div class=line><div class=row><span class=name>fun</span><span class=soft>no budget set</span></div><div class=soft>Spent 4,384.30</div></div>
+<div class=line><div class=row><span class=name>pets</span><span class=under>1,142.77 under</span></div><div class=bar><i style="width:67.3%"></i></div><div class=soft>Spent 2,357.23 of 3,500.00</div></div>
+</div>
+<div class=card><h3>July 2026</h3>
+<div class=line><div class=row><span class=name>pets</span><span class=over>over by 7,281.70</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:43.0%"></u></div><div class=soft>Spent 12,781.70 of 5,500.00</div></div>
+<div class=line><div class=row><span class=name>food</span><span class=over>over by 6,328.80</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:28.3%"></u></div><div class=soft>Spent 8,828.80 of 2,500.00</div></div>
+<div class=line><div class=row><span class=name>car</span><span class=over>over by 5,241.42</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:46.2%"></u></div><div class=soft>Spent 9,741.42 of 4,500.00</div></div>
+<div class=line><div class=row><span class=name>home</span><span class=over>over by 3,739.82</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:61.6%"></u></div><div class=soft>Spent 9,739.82 of 6,000.00</div></div>
+<div class=line><div class=row><span class=name>fun</span><span class=soft>no budget set</span></div><div class=soft>Spent 13,527.34</div></div>
+<div class=line><div class=row><span class=name>gym</span><span class=under>568.03 under</span></div><div class=bar><i style="width:85.8%"></i></div><div class=soft>Spent 3,431.97 of 4,000.00</div></div>
+</div>
+</div></details>
+<h2>How the numbers are made</h2><ul><li>Dollars are changed to pesos with the rate of the month of the purchase or refund.</li><li>A corrected line counts once, in its newest version, in the month it was bought. So an old month can still change.</li><li>A refund lowers the month and category in which the money came back, not the month of the purchase.</li><li>The budget is for the whole month, also in the month that is not finished.</li><li>The averages leave out the month that is not finished and count every other month shown as a full month.</li><li>Totals are added first and rounded last, so a sum of rounded numbers can differ by a few cents.</li></ul>
+<h2>Check of the data</h2><p>The file has 145 purchases, 10 corrections, 6 deleted lines and 7 refunds.
+ The newest purchase or refund counted is from 17 December 2026.
+</p>
+<p>Nothing unusual was found.</p>
+</main></body></html>

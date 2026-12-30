@@ -1,0 +1,169 @@
+id,date,recorded,type,refers_to,item,category,amount,currency
+P0001,2026-07-01,2026-07-01,purchase,,dinner,food,1119.33,DOP
+P0002,2026-07-01,2026-07-01,purchase,,dinner,food,711.78,DOP
+P0003,2026-07-03,2026-07-03,purchase,,game,fun,44.78,USD
+P0004,2026-07-03,2026-07-03,purchase,,dog food,pets,1832.47,DOP
+P0005,2026-07-04,2026-07-04,purchase,,cinema,fun,789.74,DOP
+P0007,2026-07-05,2026-07-05,purchase,,tools,home,110.94,USD
+P0008,2026-07-07,2026-07-07,purchase,,dog food,pets,3861.47,DOP
+P0009,2026-07-08,2026-07-08,purchase,,dog food,pets,3522.26,DOP
+P0006,2026-07-04,2026-07-09,correction,P0005,cinema,fun,710.77,DOP
+P0010,2026-07-09,2026-07-09,purchase,,dinner,food,1046.27,DOP
+P0011,2026-07-10,2026-07-10,purchase,,game,fun,64.57,USD
+P0012,2026-07-12,2026-07-12,purchase,,fuel,car,2438.04,DOP
+P0013,2026-07-13,2026-07-13,purchase,,game,fun,29.14,USD
+P0014,2026-07-14,2026-07-14,purchase,,oil change,car,3604.18,DOP
+P0015,2026-07-15,2026-07-15,purchase,,gym clothes,gym,82.9,USD
+P0016,2026-07-15,2026-07-16,deleted,P0015,gym clothes,gym,,
+P0017,2026-07-16,2026-07-16,purchase,,dog food,pets,3565.5,DOP
+P0018,2026-07-17,2026-07-17,purchase,,cinema,fun,1334.46,DOP
+P0019,2026-07-18,2026-07-18,purchase,,game,fun,16.27,USD
+P0020,2026-07-20,2026-07-20,purchase,,cinema,fun,512.23,DOP
+P0021,2026-07-24,2026-07-24,purchase,,dinner,food,1613.41,DOP
+P0022,2026-07-24,2026-07-24,purchase,,lamp,home,3064.56,DOP
+P0023,2026-07-25,2026-07-25,purchase,,dinner,food,2271.2,DOP
+P0025,2026-07-28,2026-07-28,purchase,,oil change,car,3699.2,DOP
+P0026,2026-07-28,2026-07-28,purchase,,groceries,food,2066.81,DOP
+P0027,2026-07-29,2026-07-29,purchase,,protein,gym,3431.97,DOP
+P0028,2026-07-30,2026-07-30,purchase,,game,fun,25.71,USD
+P0030,2026-08-02,2026-08-02,purchase,,game,fun,27.79,USD
+P0031,2026-08-03,2026-08-03,purchase,,groceries,food,453.93,DOP
+P0029,2026-08-05,2026-08-05,refund,P0028,game,fun,25.71,USD
+P0032,2026-08-05,2026-08-05,purchase,,dinner,food,2599.32,DOP
+P0033,2026-08-05,2026-08-05,purchase,,oil change,car,4285.53,DOP
+P0034,2026-08-08,2026-08-08,purchase,,dinner,food,665.19,DOP
+P0035,2026-08-08,2026-08-08,purchase,,tools,home,117.25,USD
+P0036,2026-08-09,2026-08-09,purchase,,fuel,car,3616.49,DOP
+P0037,2026-08-10,2026-08-10,purchase,,game,fun,17.06,USD
+P0038,2026-08-11,2026-08-11,purchase,,groceries,food,2422.77,DOP
+P0039,2026-08-13,2026-08-13,purchase,,fuel,car,2469.61,DOP
+P0040,2026-08-14,2026-08-14,purchase,,protein,gym,3190.69,DOP
+P0042,2026-08-14,2026-08-14,purchase,,dinner,food,1113.97,DOP
+P0043,2026-08-19,2026-08-19,purchase,,protein,gym,1843.25,DOP
+P0044,2026-08-19,2026-08-19,deleted,P0043,protein,gym,,
+P0041,2026-08-14,2026-08-20,correction,P0040,protein,gym,1595.35,DOP
+P0045,2026-08-20,2026-08-20,purchase,,groceries,food,3466.37,DOP
+P0046,2026-08-20,2026-08-20,purchase,,dog food,pets,2357.23,DOP
+P0047,2026-08-22,2026-08-22,purchase,,oil change,car,3566.03,DOP
+P0048,2026-08-23,2026-08-23,purchase,,lamp,home,4065.64,DOP
+P0024,2026-08-24,2026-08-24,refund,P0023,dinner,food,2271.2,DOP
+P0049,2026-08-24,2026-08-24,purchase,,fuel,car,2080.98,DOP
+P0050,2026-08-24,2026-08-24,purchase,,gym clothes,gym,59.63,USD
+P0051,2026-08-26,2026-08-26,purchase,,lamp,home,4840.35,DOP
+P0052,2026-08-27,2026-08-27,purchase,,game,fun,30.85,USD
+P0053,2026-08-28,2026-08-28,purchase,,protein,gym,2918.35,DOP
+P0054,2026-08-29,2026-08-29,purchase,,cinema,fun,1328.91,DOP
+P0055,2026-09-02,2026-09-02,purchase,,groceries,food,2491.57,DOP
+P0056,2026-09-02,2026-09-02,purchase,,game,fun,55.18,USD
+P0057,2026-09-04,2026-09-04,purchase,,cinema,fun,1090.83,DOP
+P0058,2026-09-06,2026-09-06,purchase,,dinner,food,1591.13,DOP
+P0059,2026-09-08,2026-09-08,purchase,,dog food,pets,2573.63,DOP
+P0060,2026-09-09,2026-09-09,purchase,,gym clothes,gym,39.31,USD
+P0062,2026-09-10,2026-09-10,purchase,,dog food,pets,1984.77,DOP
+P0063,2026-09-11,2026-09-11,purchase,,gym clothes,gym,70.13,USD
+P0064,2026-09-12,2026-09-12,purchase,,gym clothes,gym,66.43,USD
+P0061,2026-09-09,2026-09-13,correction,P0060,gym clothes,gym,43.24,USD
+P0065,2026-09-14,2026-09-14,purchase,,tools,home,73.65,USD
+P0066,2026-09-14,2026-09-14,purchase,,dog food,pets,1993.06,DOP
+P0067,2026-09-15,2026-09-15,purchase,,dog food,pets,1235.78,DOP
+P0068,2026-09-16,2026-09-16,purchase,,gym clothes,gym,65.73,USD
+P0069,2026-09-16,2026-09-18,deleted,P0068,gym clothes,gym,,
+P0070,2026-09-18,2026-09-18,purchase,,dog food,pets,3857.79,DOP
+P0071,2026-09-18,2026-09-18,purchase,,oil change,car,4534.95,DOP
+P0072,2026-09-19,2026-09-19,purchase,,groceries,food,805.47,DOP
+P0073,2026-09-19,2026-09-19,purchase,,tools,home,34.99,USD
+P0074,2026-09-20,2026-09-20,purchase,,protein,gym,1569.66,DOP
+P0076,2026-09-20,2026-09-20,purchase,,protein,gym,3255.12,DOP
+P0077,2026-09-21,2026-09-21,purchase,,protein,gym,3460.18,DOP
+P0078,2026-09-21,2026-09-21,deleted,P0077,protein,gym,,
+P0079,2026-09-22,2026-09-22,purchase,,lamp,home,5404.46,DOP
+P0080,2026-09-22,2026-09-22,purchase,,cinema,fun,1355.19,DOP
+P0082,2026-09-23,2026-09-23,purchase,,lamp,home,2922.01,DOP
+P0083,2026-09-23,2026-09-23,purchase,,oil change,car,4553.83,DOP
+P0081,2026-09-22,2026-09-26,correction,P0080,cinema,fun,1490.71,DOP
+P0084,2026-09-26,2026-09-26,purchase,,groceries,food,2208.61,DOP
+P0085,2026-09-27,2026-09-27,purchase,,protein,gym,3871.25,DOP
+P0086,2026-09-28,2026-09-28,purchase,,dog food,pets,2451.44,DOP
+P0087,2026-09-29,2026-09-29,purchase,,game,fun,19.29,USD
+P0089,2026-09-30,2026-09-30,purchase,,dinner,food,1414.72,DOP
+P0090,2026-09-30,2026-09-30,purchase,,fuel,car,2132.38,DOP
+P0091,2026-10-01,2026-10-01,purchase,,dog food,pets,1202.69,DOP
+P0092,2026-10-03,2026-10-03,purchase,,tools,home,51.89,USD
+P0093,2026-10-04,2026-10-04,purchase,,tools,home,61.97,USD
+P0094,2026-10-06,2026-10-06,purchase,,cinema,fun,685.68,DOP
+P0095,2026-10-07,2026-10-07,purchase,,gym clothes,gym,59.28,USD
+P0096,2026-10-07,2026-10-09,correction,P0095,gym clothes,gym,53.35,USD
+P0097,2026-10-09,2026-10-09,purchase,,tools,home,70.8,USD
+P0098,2026-10-10,2026-10-10,purchase,,protein,gym,2863.89,DOP
+P0099,2026-10-11,2026-10-11,purchase,,dog food,pets,2070.35,DOP
+P0100,2026-10-11,2026-10-11,purchase,,gym clothes,gym,88.6,USD
+P0101,2026-10-13,2026-10-13,purchase,,dog food,pets,2292.24,DOP
+P0102,2026-10-14,2026-10-14,purchase,,game,fun,12.84,USD
+P0103,2026-10-15,2026-10-15,purchase,,gym clothes,gym,67.64,USD
+P0104,2026-10-16,2026-10-16,purchase,,fuel,car,2302.66,DOP
+P0105,2026-10-17,2026-10-17,purchase,,dog food,pets,3183.42,DOP
+P0106,2026-10-18,2026-10-18,purchase,,gym clothes,gym,86.35,USD
+P0107,2026-10-19,2026-10-19,purchase,,lamp,home,4721.48,DOP
+P0108,2026-10-21,2026-10-21,purchase,,cinema,fun,738.76,DOP
+P0109,2026-10-21,2026-10-21,purchase,,tools,home,25.76,USD
+P0110,2026-10-21,2026-10-22,correction,P0109,tools,home,28.34,USD
+P0111,2026-10-23,2026-10-23,purchase,,lamp,home,5771.05,DOP
+P0075,2026-10-24,2026-10-24,refund,P0074,protein,gym,784.83,DOP
+P0113,2026-10-24,2026-10-24,purchase,,fuel,car,2905.05,DOP
+P0114,2026-10-24,2026-10-24,purchase,,dog food,pets,3634.37,DOP
+P0115,2026-10-26,2026-10-26,purchase,,dog food,pets,2032.49,DOP
+P0117,2026-10-27,2026-10-27,purchase,,protein,gym,4007.65,DOP
+P0118,2026-10-28,2026-10-28,purchase,,fuel,car,2118.28,DOP
+P0119,2026-10-28,2026-10-28,purchase,,lamp,home,1658.48,DOP
+P0088,2026-10-29,2026-10-29,refund,P0087,game,fun,19.29,USD
+P0112,2026-10-23,2026-10-29,correction,P0111,lamp,home,2885.53,DOP
+P0120,2026-10-29,2026-10-29,purchase,,oil change,car,4982.86,DOP
+P0121,2026-10-29,2026-10-29,purchase,,dog food,pets,1587.92,DOP
+P0122,2026-10-30,2026-10-30,purchase,,game,fun,59.5,USD
+P0124,2026-10-30,2026-10-30,purchase,,dog food,pets,3496.65,DOP
+P0123,2026-10-30,2026-10-31,deleted,P0122,game,fun,,
+P0125,2026-11-02,2026-11-02,purchase,,lamp,home,3306.27,DOP
+P0126,2026-11-05,2026-11-05,purchase,,dog food,pets,3790.88,DOP
+P0127,2026-11-08,2026-11-08,purchase,,oil change,car,2948.41,DOP
+P0128,2026-11-09,2026-11-09,purchase,,tools,home,16.62,USD
+P0116,2026-11-10,2026-11-10,refund,P0115,dog food,pets,2032.49,DOP
+P0129,2026-11-10,2026-11-10,purchase,,groceries,food,2661.77,DOP
+P0130,2026-11-11,2026-11-11,purchase,,lamp,home,2358.57,DOP
+P0131,2026-11-11,2026-11-11,purchase,,game,fun,18.21,USD
+P0133,2026-11-13,2026-11-13,purchase,,dog food,pets,3091.1,DOP
+P0134,2026-11-14,2026-11-14,purchase,,gym clothes,gym,28.05,USD
+P0135,2026-11-14,2026-11-14,purchase,,gym clothes,gym,72.13,USD
+P0137,2026-11-15,2026-11-15,purchase,,cinema,fun,1317.72,DOP
+P0138,2026-11-16,2026-11-16,purchase,,cinema,fun,897.54,DOP
+P0139,2026-11-16,2026-11-19,deleted,P0138,cinema,fun,,
+P0140,2026-11-19,2026-11-19,purchase,,game,fun,47.99,USD
+P0141,2026-11-19,2026-11-19,purchase,,lamp,home,1400.08,DOP
+P0136,2026-11-14,2026-11-20,correction,P0135,gym clothes,gym,36.06,USD
+P0142,2026-11-20,2026-11-20,purchase,,groceries,food,3390.42,DOP
+P0143,2026-11-22,2026-11-22,purchase,,protein,gym,3665.87,DOP
+P0132,2026-11-25,2026-11-25,refund,P0131,game,fun,9.11,USD
+P0145,2026-11-27,2026-11-27,purchase,,gym clothes,gym,77.68,USD
+P0146,2026-11-28,2026-11-28,purchase,,game,fun,38.58,USD
+P0147,2026-11-29,2026-11-29,purchase,,groceries,food,821.14,DOP
+P0148,2026-11-29,2026-11-29,purchase,,oil change,car,3576.23,DOP
+P0149,2026-11-30,2026-11-30,purchase,,tools,home,42.93,USD
+P0151,2026-12-01,2026-12-01,purchase,,fuel,car,1824.76,DOP
+P0152,2026-12-03,2026-12-03,purchase,,oil change,car,3129.29,DOP
+P0153,2026-12-03,2026-12-03,purchase,,dinner,food,2537.03,DOP
+P0150,2026-11-30,2026-12-04,correction,P0149,tools,home,38.64,USD
+P0154,2026-12-05,2026-12-05,purchase,,groceries,food,664.71,DOP
+P0155,2026-12-06,2026-12-06,purchase,,lamp,home,5099.46,DOP
+P0156,2026-12-06,2026-12-06,purchase,,cinema,fun,1474.39,DOP
+P0157,2026-12-07,2026-12-07,purchase,,protein,gym,4105.76,DOP
+P0158,2026-12-07,2026-12-07,purchase,,dinner,food,1436.58,DOP
+P0159,2026-12-09,2026-12-09,purchase,,dinner,food,2077.77,DOP
+P0160,2026-12-09,2026-12-09,purchase,,groceries,food,1548.39,DOP
+P0161,2026-12-10,2026-12-10,purchase,,lamp,home,2562.62,DOP
+P0162,2026-12-10,2026-12-10,purchase,,dog food,pets,2840.84,DOP
+P0163,2026-12-11,2026-12-11,purchase,,groceries,food,1708.75,DOP
+P0164,2026-12-12,2026-12-12,purchase,,dinner,food,2564.9,DOP
+P0144,2026-12-14,2026-12-14,refund,P0143,protein,gym,1832.93,DOP
+P0165,2026-12-15,2026-12-15,purchase,,game,fun,47.38,USD
+P0166,2026-12-17,2026-12-17,purchase,,fuel,car,1555.59,DOP
+P0167,2026-12-17,2026-12-17,purchase,,cinema,fun,716.22,DOP
+P0168,2026-07-04,2026-12-20,correction,P0006,cinema,fun,821.77,DOP

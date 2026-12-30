@@ -1,0 +1,4 @@
+{"R1":{"X":"as it is","Y":"small changes","Z":"no","best":"X"},
+"R2":{"X":"small changes","Y":"no","Z":"as it is","best":"Z"},
+"R3":{"X":"small changes","Y":"as it is","Z":"small changes","best":"Y"},
+"R4":{"X":"as it is","Y":"small changes","Z":"small changes","best":"X"}}

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Where you are over budget</title><style>
+:root{color-scheme:light}*{box-sizing:border-box}
+body{margin:0;background:#f5f5f2;color:#1d2327;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 14px 48px}
+h1{font-size:1rem;font-weight:600;color:#59636b;margin:0 0 6px}
+h2{font-size:1.2rem;margin:36px 0 6px}
+.lead{font-size:1.55rem;line-height:1.25;font-weight:700;margin:0 0 8px}
+p{margin:0 0 10px}.quiet{color:#59636b;font-size:.92rem}.over{color:#a8231c;font-weight:700}
+.box{background:#fff;border:1px solid #dcdfe0;border-radius:8px;padding:4px 14px;margin:12px 0}
+.row{padding:12px 0;border-top:1px solid #e8eaea}.row:first-child{border-top:0}
+.top{display:flex;justify-content:space-between;gap:12px;font-weight:700;flex-wrap:wrap}
+.bar{position:relative;height:10px;background:#eceeee;border-radius:2px;margin:7px 0 5px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:#5b7f95;border-radius:2px}
+.bar i.x{background:#c4483f}.bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#1d2327}
+table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 4px;text-align:right;border-top:1px solid #e8eaea;vertical-align:top}
+thead th{border-top:0;color:#59636b;font-weight:600}
+th:first-child,td:first-child{text-align:left}tbody th{font-weight:600;overflow-wrap:anywhere}
+tr.sum>*{border-top:2px solid #59636b;font-weight:700}
+.lines td:nth-child(2){text-align:left;overflow-wrap:anywhere}.lines td:first-child{white-space:nowrap}
+details{margin:4px 0}summary{cursor:pointer;padding:8px 0}
+details details summary{color:#24566f;font-size:.92rem}
+.note{background:#fff6dc;border:1px solid #e3cd8b;border-radius:8px;padding:10px 14px;margin:12px 0}
+ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+@media(max-width:420px){table{font-size:.82rem}th,td{padding:7px 2px}.lead{font-size:1.35rem}}
+</style></head>
+<body><main>
+<h1>Where you are over budget</h1>
+<p class="lead">February 2028 so far: 1 of 4 budgets is over, by <span class="over">1,652.50 pesos</span>.</p>
+<p>All budgets added up: spent 2,612.95 of 17,000.00, 14,387.05 left.</p>
+<p>Not in these figures, because no budget is set: health 3,856.85 spent.</p>
+<p class="quiet">Counted up to 13 February 2028. The month is not finished, but the budgets are for the whole month. All amounts are in Dominican pesos (DOP).</p>
+<div class="box">
+<div class="row"><div class="top"><span>travel</span><span class="over">1,652.50 over</span></div><div class="bar" aria-hidden="true"><i style="width:46.2%"></i><i class="x" style="left:46.2%;width:25.4%"></i><b style="left:calc(46.2% - 1px)"></b></div><div class="quiet">Spent 4,652.50 of a budget of 3,000.00</div></div>
+<div class="row"><div class="top"><span>food</span><span>not over, 2,500.00 left</span></div><div class="bar" aria-hidden="true"><i style="width:0.0%"></i><b style="left:calc(38.5% - 1px)"></b></div><div class="quiet">Spent 0.00 of a budget of 2,500.00</div></div>
+<div class="row"><div class="top"><span>home</span><span>not over, 5,000.00 left</span></div><div class="bar" aria-hidden="true"><i style="width:0.0%"></i><b style="left:calc(76.9% - 1px)"></b></div><div class="quiet">Spent 0.00 of a budget of 5,000.00</div></div>
+<div class="row"><div class="top"><span>books</span><span>not over, 8,539.55 left</span></div><div class="bar" aria-hidden="true"><i style="width:0.0%"></i><b style="left:calc(100.0% - 1px)"></b></div><div class="quiet">Spent -2,039.55 of a budget of 6,500.00</div></div>
+</div>
+<p class="quiet">The black mark is the budget. Red is the part above it.</p>
+<h2>Finished months</h2>
+<p>At least one budget was over in 4 of 4 finished months. Adding only the budgets that were over, that is <strong>107,707.22</strong> pesos.</p>
+<div class="box">
+<div class="row"><div class="top"><span>January 2028</span><span class="over">21,421.17 over</span></div><div class="quiet">travel 20,466.87, books 655.94, home 298.36</div></div>
+<div class="row"><div class="top"><span>December 2027</span><span class="over">40,714.03 over</span></div><div class="quiet">travel 37,727.40, home 2,986.63</div></div>
+<div class="row"><div class="top"><span>November 2027</span><span class="over">17,863.97 over</span></div><div class="quiet">travel 7,765.90, home 7,068.03, books 3,030.04</div></div>
+<div class="row"><div class="top"><span>October 2027</span><span class="over">27,708.05 over</span></div><div class="quiet">books 14,348.57, home 11,084.27, food 2,275.21</div></div>
+</div>
+<h2>Which categories go over most</h2>
+<p class="quiet">All months together, October 2027 to February 2028 so far.</p>
+<div class="box"><table><thead><tr><th>Category</th><th>Months over</th><th>Spent</th><th>Over</th></tr></thead><tbody>
+<tr><th>travel</th><td>4 of 5</td><td>84,466.78</td><td><span class="over">67,612.67</span></td></tr>
+<tr><th>home</th><td>4 of 5</td><td>45,437.28</td><td><span class="over">21,437.29</span></td></tr>
+<tr><th>books</th><td>3 of 5</td><td>33,836.15</td><td><span class="over">18,034.55</span></td></tr>
+<tr><th>food</th><td>1 of 5</td><td>24,356.75</td><td><span class="over">2,275.21</span></td></tr>
+<tr><th>health</th><td>no budget</td><td>53,626.47</td><td>&ndash;</td></tr>
+<tr class="sum"><th>All</th><td></td><td>241,723.43</td><td>109,359.72</td></tr></tbody></table></div>
+<p class="quiet">Spending with no budget is in Spent, but it is never counted as over.</p>
+<h2>Every month in detail</h2>
+<p class="quiet">Open a month to see budgets and purchases.</p>
+<details class="box"><summary><strong>February 2028 so far</strong></summary>
+<table><thead><tr><th>Category</th><th>Spent</th><th>Budget</th><th>Over</th></tr></thead><tbody>
+<tr><th>travel</th><td>4,652.50</td><td>3,000.00</td><td><span class="over">1,652.50</span></td></tr>
+<tr><th>food</th><td>0.00</td><td>2,500.00</td><td>0.00</td></tr>
+<tr><th>home</th><td>0.00</td><td>5,000.00</td><td>0.00</td></tr>
+<tr><th>books</th><td>-2,039.55</td><td>6,500.00</td><td>0.00</td></tr>
+<tr><th>health</th><td>3,856.85</td><td>no budget</td><td>&ndash;</td></tr>
+<tr class="sum"><th>With a budget</th><td>2,612.95</td><td>17,000.00</td><td>1,652.50</td></tr>
+<tr class="sum"><th>All spending</th><td>6,469.80</td><td></td><td></td></tr></tbody></table>
+<details><summary>travel: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>2 February</td><td>vitamins</td><td>3,762.54</td></tr>
+<tr><td>12 February</td><td>bus</td><td>889.96</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>4,652.50</td></tr></tbody></table></details>
+<details><summary>books: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>3 February</td><td>novel (31.46 US dollars)</td><td>1,992.68</td></tr>
+<tr><td>4 February</td><td>novel, money back (32.20 US dollars)</td><td>-2,039.55</td></tr>
+<tr><td>13 February</td><td>novel, money back (31.46 US dollars)</td><td>-1,992.68</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>-2,039.55</td></tr></tbody></table></details>
+<details><summary>health: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>1 February</td><td>vitamins</td><td>2,058.30</td></tr>
+<tr><td>6 February</td><td>vitamins</td><td>1,798.55</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>3,856.85</td></tr></tbody></table></details>
+</details>
+<details class="box"><summary><strong>January 2028</strong></summary>
+<table><thead><tr><th>Category</th><th>Spent</th><th>Budget</th><th>Over</th></tr></thead><tbody>
+<tr><th>travel</th><td>24,966.87</td><td>4,500.00</td><td><span class="over">20,466.87</span></td></tr>
+<tr><th>books</th><td>6,655.94</td><td>6,000.00</td><td><span class="over">655.94</span></td></tr>
+<tr><th>home</th><td>2,798.36</td><td>2,500.00</td><td><span class="over">298.36</span></td></tr>
+<tr><th>food</th><td>2,073.05</td><td>7,000.00</td><td>0.00</td></tr>
+<tr><th>health</th><td>17,117.02</td><td>no budget</td><td>&ndash;</td></tr>
+<tr class="sum"><th>With a budget</th><td>36,494.22</td><td>20,000.00</td><td>21,421.17</td></tr>
+<tr class="sum"><th>All spending</th><td>53,611.24</td><td></td><td></td></tr></tbody></table>
+<details><summary>travel: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>5 January</td><td>bus</td><td>455.02</td></tr>
+<tr><td>10 January</td><td>bus</td><td>866.90</td></tr>
+<tr><td>10 January</td><td>bus</td><td>700.56</td></tr>
+<tr><td>14 January</td><td>hotel (90.78 US dollars)</td><td>5,828.08</td></tr>
+<tr><td>18 January</td><td>hotel (238.16 US dollars)</td><td>15,289.87</td></tr>
+<tr><td>22 January</td><td>bus</td><td>423.23</td></tr>
+<tr><td>23 January</td><td>vitamins</td><td>785.79</td></tr>
+<tr><td>29 January</td><td>bus</td><td>617.42</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>24,966.87</td></tr></tbody></table></details>
+<details><summary>books: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>5 January</td><td>novel (24.40 US dollars)</td><td>1,566.48</td></tr>
+<tr><td>7 January</td><td>novel (14.26 US dollars)</td><td>915.49</td></tr>
+<tr><td>19 January</td><td>novel (16.45 US dollars)</td><td>1,056.09</td></tr>
+<tr><td>24 January</td><td>novel (32.20 US dollars)</td><td>2,067.24</td></tr>
+<tr><td>26 January</td><td>comic</td><td>454.91</td></tr>
+<tr><td>27 January</td><td>comic</td><td>595.73</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>6,655.94</td></tr></tbody></table></details>
+<details><summary>home: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>4 January</td><td>lamp</td><td>2,798.36</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>2,798.36</td></tr></tbody></table></details>
+<details><summary>food: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>31 January</td><td>groceries</td><td>2,073.05</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>2,073.05</td></tr></tbody></table></details>
+<details><summary>health: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>1 January</td><td>vitamins</td><td>836.28</td></tr>
+<tr><td>2 January</td><td>vitamins</td><td>2,100.39</td></tr>
+<tr><td>3 January</td><td>vitamins</td><td>2,396.71</td></tr>
+<tr><td>11 January</td><td>vitamins</td><td>1,454.52</td></tr>
+<tr><td>12 January</td><td>vitamins</td><td>2,556.26</td></tr>
+<tr><td>13 January</td><td>vitamins</td><td>2,041.70</td></tr>
+<tr><td>15 January</td><td>vitamins</td><td>2,312.06</td></tr>
+<tr><td>21 January</td><td>vitamins</td><td>1,410.38</td></tr>
+<tr><td>30 January</td><td>vitamins</td><td>2,008.72</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>17,117.02</td></tr></tbody></table></details>
+</details>
+<details class="box"><summary><strong>December 2027</strong></summary>
+<table><thead><tr><th>Category</th><th>Spent</th><th>Budget</th><th>Over</th></tr></thead><tbody>
+<tr><th>travel</th><td>43,727.40</td><td>6,000.00</td><td><span class="over">37,727.40</span></td></tr>
+<tr><th>home</th><td>11,486.63</td><td>8,500.00</td><td><span class="over">2,986.63</span></td></tr>
+<tr><th>food</th><td>7,109.72</td><td>8,000.00</td><td>0.00</td></tr>
+<tr><th>books</th><td>3,841.15</td><td>5,500.00</td><td>0.00</td></tr>
+<tr><th>health</th><td>18,657.77</td><td>no budget</td><td>&ndash;</td></tr>
+<tr class="sum"><th>With a budget</th><td>66,164.90</td><td>28,000.00</td><td>40,714.03</td></tr>
+<tr class="sum"><th>All spending</th><td>84,822.67</td><td></td><td></td></tr></tbody></table>
+<details><summary>travel: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>3 December</td><td>hotel (197.91 US dollars)</td><td>11,518.36</td></tr>
+<tr><td>9 December</td><td>bus</td><td>513.58</td></tr>
+<tr><td>12 December</td><td>bus</td><td>278.61</td></tr>
+<tr><td>14 December</td><td>hotel (166.77 US dollars)</td><td>9,706.01</td></tr>
+<tr><td>15 December</td><td>bus</td><td>435.82</td></tr>
+<tr><td>18 December</td><td>hotel (239.37 US dollars)</td><td>13,931.33</td></tr>
+<tr><td>21 December</td><td>hotel (126.18 US dollars)</td><td>7,343.68</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>43,727.40</td></tr></tbody></table></details>
+<details><summary>home: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>2 December</td><td>lamp</td><td>4,281.47</td></tr>
+<tr><td>10 December</td><td>tools (56.27 US dollars)</td><td>3,274.91</td></tr>
+<tr><td>11 December</td><td>tools (67.53 US dollars)</td><td>3,930.25</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>11,486.63</td></tr></tbody></table></details>
+<details><summary>food: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>6 December</td><td>groceries</td><td>2,860.44</td></tr>
+<tr><td>7 December</td><td>dinner</td><td>873.95</td></tr>
+<tr><td>7 December</td><td>groceries</td><td>1,135.80</td></tr>
+<tr><td>13 December</td><td>groceries</td><td>1,312.47</td></tr>
+<tr><td>22 December</td><td>groceries</td><td>2,367.29</td></tr>
+<tr><td>27 December</td><td>dinner</td><td>850.06</td></tr>
+<tr><td>30 December</td><td>groceries, money back</td><td>-2,860.44</td></tr>
+<tr><td>30 December</td><td>groceries</td><td>570.15</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>7,109.72</td></tr></tbody></table></details>
+<details><summary>books: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>2 December</td><td>novel (38.56 US dollars)</td><td>2,244.19</td></tr>
+<tr><td>25 December</td><td>comic, money back</td><td>-759.44</td></tr>
+<tr><td>25 December</td><td>comic</td><td>488.76</td></tr>
+<tr><td>28 December</td><td>novel (32.09 US dollars)</td><td>1,867.64</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>3,841.15</td></tr></tbody></table></details>
+<details><summary>health: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>1 December</td><td>vitamins</td><td>2,419.80</td></tr>
+<tr><td>5 December</td><td>vitamins</td><td>740.14</td></tr>
+<tr><td>10 December</td><td>vitamins</td><td>673.86</td></tr>
+<tr><td>12 December</td><td>vitamins</td><td>1,740.51</td></tr>
+<tr><td>13 December</td><td>vitamins</td><td>1,532.30</td></tr>
+<tr><td>24 December</td><td>vitamins</td><td>4,784.28</td></tr>
+<tr><td>25 December</td><td>vitamins</td><td>2,155.84</td></tr>
+<tr><td>30 December</td><td>vitamins</td><td>2,545.32</td></tr>
+<tr><td>31 December</td><td>vitamins</td><td>2,065.72</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>18,657.77</td></tr></tbody></table></details>
+</details>
+<details class="box"><summary><strong>November 2027</strong></summary>
+<table><thead><tr><th>Category</th><th>Spent</th><th>Budget</th><th>Over</th></tr></thead><tbody>
+<tr><th>travel</th><td>10,265.90</td><td>2,500.00</td><td><span class="over">7,765.90</span></td></tr>
+<tr><th>home</th><td>13,068.03</td><td>6,000.00</td><td><span class="over">7,068.03</span></td></tr>
+<tr><th>books</th><td>5,530.04</td><td>2,500.00</td><td><span class="over">3,030.04</span></td></tr>
+<tr><th>food</th><td>7,898.77</td><td>8,500.00</td><td>0.00</td></tr>
+<tr><th>health</th><td>7,831.86</td><td>no budget</td><td>&ndash;</td></tr>
+<tr class="sum"><th>With a budget</th><td>36,762.74</td><td>19,500.00</td><td>17,863.97</td></tr>
+<tr class="sum"><th>All spending</th><td>44,594.60</td><td></td><td></td></tr></tbody></table>
+<details><summary>travel: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>14 November</td><td>hotel (155.61 US dollars)</td><td>9,713.18</td></tr>
+<tr><td>21 November</td><td>bus</td><td>552.72</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>10,265.90</td></tr></tbody></table></details>
+<details><summary>home: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>1 November</td><td>tools (38.76 US dollars)</td><td>2,419.40</td></tr>
+<tr><td>10 November</td><td>lamp</td><td>916.70</td></tr>
+<tr><td>12 November</td><td>lamp</td><td>3,763.01</td></tr>
+<tr><td>20 November</td><td>tools (103.83 US dollars)</td><td>6,481.07</td></tr>
+<tr><td>24 November</td><td>tools, money back (38.76 US dollars)</td><td>-2,419.40</td></tr>
+<tr><td>30 November</td><td>lamp</td><td>1,907.25</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>13,068.03</td></tr></tbody></table></details>
+<details><summary>books: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>8 November</td><td>comic</td><td>340.16</td></tr>
+<tr><td>16 November</td><td>novel (38.10 US dollars)</td><td>2,378.20</td></tr>
+<tr><td>17 November</td><td>comic</td><td>381.28</td></tr>
+<tr><td>24 November</td><td>comic</td><td>827.04</td></tr>
+<tr><td>25 November</td><td>comic</td><td>759.44</td></tr>
+<tr><td>29 November</td><td>novel (13.52 US dollars)</td><td>843.92</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>5,530.04</td></tr></tbody></table></details>
+<details><summary>food: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>4 November</td><td>dinner</td><td>2,110.44</td></tr>
+<tr><td>7 November</td><td>groceries</td><td>2,320.36</td></tr>
+<tr><td>24 November</td><td>dinner</td><td>1,476.14</td></tr>
+<tr><td>26 November</td><td>dinner</td><td>1,991.83</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>7,898.77</td></tr></tbody></table></details>
+<details><summary>health: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>2 November</td><td>vitamins</td><td>4,273.24</td></tr>
+<tr><td>9 November</td><td>vitamins</td><td>949.48</td></tr>
+<tr><td>10 November</td><td>vitamins</td><td>872.69</td></tr>
+<tr><td>26 November</td><td>vitamins</td><td>1,736.45</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>7,831.86</td></tr></tbody></table></details>
+</details>
+<details class="box"><summary><strong>October 2027</strong></summary>
+<table><thead><tr><th>Category</th><th>Spent</th><th>Budget</th><th>Over</th></tr></thead><tbody>
+<tr><th>books</th><td>19,848.57</td><td>5,500.00</td><td><span class="over">14,348.57</span></td></tr>
+<tr><th>home</th><td>18,084.27</td><td>7,000.00</td><td><span class="over">11,084.27</span></td></tr>
+<tr><th>food</th><td>7,275.21</td><td>5,000.00</td><td><span class="over">2,275.21</span></td></tr>
+<tr><th>travel</th><td>854.12</td><td>7,000.00</td><td>0.00</td></tr>
+<tr><th>health</th><td>6,162.97</td><td>no budget</td><td>&ndash;</td></tr>
+<tr class="sum"><th>With a budget</th><td>46,062.16</td><td>24,500.00</td><td>27,708.05</td></tr>
+<tr class="sum"><th>All spending</th><td>52,225.13</td><td></td><td></td></tr></tbody></table>
+<details><summary>books: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>3 October</td><td>comic</td><td>743.34</td></tr>
+<tr><td>5 October</td><td>novel (144.42 US dollars)</td><td>8,968.48</td></tr>
+<tr><td>6 October</td><td>comic</td><td>779.69</td></tr>
+<tr><td>18 October</td><td>novel (26.97 US dollars)</td><td>1,674.84</td></tr>
+<tr><td>19 October</td><td>novel (10.78 US dollars)</td><td>669.44</td></tr>
+<tr><td>26 October</td><td>comic</td><td>717.08</td></tr>
+<tr><td>28 October</td><td>novel (35.91 US dollars)</td><td>2,230.01</td></tr>
+<tr><td>29 October</td><td>novel (26.41 US dollars)</td><td>1,640.06</td></tr>
+<tr><td>31 October</td><td>novel (39.06 US dollars)</td><td>2,425.63</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>19,848.57</td></tr></tbody></table></details>
+<details><summary>home: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>4 October</td><td>lamp</td><td>5,928.18</td></tr>
+<tr><td>13 October</td><td>tools (73.13 US dollars)</td><td>4,541.37</td></tr>
+<tr><td>28 October</td><td>tools (36.62 US dollars)</td><td>2,274.10</td></tr>
+<tr><td>30 October</td><td>lamp</td><td>5,340.61</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>18,084.27</td></tr></tbody></table></details>
+<details><summary>food: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>1 October</td><td>groceries</td><td>2,039.83</td></tr>
+<tr><td>12 October</td><td>dinner</td><td>1,505.84</td></tr>
+<tr><td>18 October</td><td>dinner</td><td>1,801.34</td></tr>
+<tr><td>21 October</td><td>groceries</td><td>467.75</td></tr>
+<tr><td>24 October</td><td>groceries</td><td>1,460.45</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>7,275.21</td></tr></tbody></table></details>
+<details><summary>travel: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>16 October</td><td>bus</td><td>541.52</td></tr>
+<tr><td>27 October</td><td>bus</td><td>312.60</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>854.12</td></tr></tbody></table></details>
+<details><summary>health: what the money was spent on</summary><table class="lines"><tbody>
+<tr><td>15 October</td><td>groceries</td><td>3,631.69</td></tr>
+<tr><td>22 October</td><td>vitamins</td><td>687.62</td></tr>
+<tr><td>22 October</td><td>vitamins</td><td>1,843.66</td></tr>
+<tr class="sum"><td>Total</td><td></td><td>6,162.97</td></tr></tbody></table></details>
+</details>
+<h2>How this is counted</h2><ul>
+<li>Over means spent minus budget. If you spent less than the budget, over is 0.</li>
+<li>A total in an Over column adds only the budgets that are over. Money left in other budgets is not taken off.</li>
+<li>Corrected lines replace the old ones, in the month of the corrected date. Deleted lines do not count.</li>
+<li>Money back is taken off in the month and category where it came back, even if you bought the item in an earlier month.</li>
+<li>Dollars are changed to pesos with the rate of the month of the line.</li>
+<li>Amounts are rounded only at the end, so a list can differ from its total by a cent or so.</li>
+</ul>
+</main></body></html>

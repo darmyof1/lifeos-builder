@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Spending by month and category</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f7;color:#1c2430;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.25rem;margin:36px 0 8px}h3{font-size:1.05rem;margin:0 0 8px}
+p{margin:6px 0}.soft{color:#586374}
+.lead{font-size:1.1rem;margin:14px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.card{background:#fff;border:1px solid #dde1e7;border-radius:10px;padding:14px 16px;min-width:0}
+.big{font-size:1.65rem;font-weight:700;font-variant-numeric:tabular-nums}
+.line{padding:9px 0;border-top:1px solid #e8ebef}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+.row b,.num{font-variant-numeric:tabular-nums}
+.name{font-weight:600;overflow-wrap:anywhere}
+.over{color:#a8261c;font-weight:600}.under{color:#1d6b45}
+.bar{position:relative;height:9px;background:#e8ebef;border-radius:5px;overflow:hidden;margin:5px 0}
+.bar i{display:block;height:100%;background:#3565a8;border-radius:5px}
+.bar u{position:absolute;top:0;width:3px;height:100%;background:#1c2430}
+.bar i.red{background:#c4453a}.bar i.open{background:#9db7da}
+.scroll{overflow-x:auto;background:#fff;border:1px solid #dde1e7;border-radius:10px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 12px;text-align:right;white-space:nowrap;border-top:1px solid #e8ebef;font-variant-numeric:tabular-nums}
+thead th{border-top:0}
+th:first-child{text-align:left;position:sticky;left:0;background:#fff;border-right:1px solid #dde1e7}
+tfoot th,tfoot td{font-weight:700;border-top:2px solid #b9c0ca}
+tfoot tr+tr th,tfoot tr+tr td{font-weight:400;border-top:1px solid #e8ebef}
+summary{cursor:pointer;font-weight:600;padding:12px 0}
+li{margin:4px 0}ul{padding-left:20px}
+</style></head><body><main>
+<h1>Spending by month and category</h1><p class=soft>All amounts in Dominican pesos (DOP). Data up to 13 February 2028.</p>
+<p class=lead><b>Most money went to travel: 84,466.78 of 241,723.43 DOP, then health: 53,626.47. The highest month was December 2027: 84,822.67.</b></p>
+<p class=lead><b>February 2028 so far.</b> Already over budget: travel by 1,652.50.</p>
+<p class=lead><b>January 2028, the last full month.</b> Over budget: travel by 20,466.87; books by 655.94; home by 298.36.</p>
+<div class=grid>
+<div class=card><div>February 2028, up to day 13</div><div class=big>6,469.80</div><div class=soft>This month is not finished. It is 12,218.87 less than on the same days of January 2028 (1 to 13): 18,688.67.</div></div>
+<div class=card><div>January 2028, full month</div><div class=big>53,611.24</div>
+<div class=soft>Average of the 4 full months: 58,813.41.</div>
+</div>
+<div class=card><div>Total, Oct 2027 to 13 February 2028</div><div class=big>241,723.43</div><div class=soft>Includes the month that is not finished.</div></div></div>
+<h2>Every month and category</h2><p class=soft>Newest month first. Darker blue means more money. On a phone, swipe the table sideways.</p>
+<div class=scroll tabindex=0><table><thead><tr><th scope=col>Month</th><th scope=col>Total</th><th scope=col>travel</th><th scope=col>health</th><th scope=col>home</th><th scope=col>books</th><th scope=col>food</th></tr></thead><tbody>
+<tr><th scope=row>Feb 2028 (so far)</th><td><b>6,469.80</b></td>
+<td style="background:rgba(53,101,168,0.045)">4,652.50</td>
+<td style="background:rgba(53,101,168,0.037)">3,856.85</td>
+<td style="background:rgba(53,101,168,0.000)">0.00</td>
+<td style="background:rgba(53,101,168,0.000)">-2,039.55</td>
+<td style="background:rgba(53,101,168,0.000)">0.00</td>
+</tr>
+<tr><th scope=row>Jan 2028</th><td><b>53,611.24</b></td>
+<td style="background:rgba(53,101,168,0.240)">24,966.87</td>
+<td style="background:rgba(53,101,168,0.164)">17,117.02</td>
+<td style="background:rgba(53,101,168,0.027)">2,798.36</td>
+<td style="background:rgba(53,101,168,0.064)">6,655.94</td>
+<td style="background:rgba(53,101,168,0.020)">2,073.05</td>
+</tr>
+<tr><th scope=row>Dec 2027</th><td><b>84,822.67</b></td>
+<td style="background:rgba(53,101,168,0.420)">43,727.40</td>
+<td style="background:rgba(53,101,168,0.179)">18,657.77</td>
+<td style="background:rgba(53,101,168,0.110)">11,486.63</td>
+<td style="background:rgba(53,101,168,0.037)">3,841.15</td>
+<td style="background:rgba(53,101,168,0.068)">7,109.72</td>
+</tr>
+<tr><th scope=row>Nov 2027</th><td><b>44,594.60</b></td>
+<td style="background:rgba(53,101,168,0.099)">10,265.90</td>
+<td style="background:rgba(53,101,168,0.075)">7,831.86</td>
+<td style="background:rgba(53,101,168,0.126)">13,068.03</td>
+<td style="background:rgba(53,101,168,0.053)">5,530.04</td>
+<td style="background:rgba(53,101,168,0.076)">7,898.77</td>
+</tr>
+<tr><th scope=row>Oct 2027</th><td><b>52,225.13</b></td>
+<td style="background:rgba(53,101,168,0.008)">854.12</td>
+<td style="background:rgba(53,101,168,0.059)">6,162.97</td>
+<td style="background:rgba(53,101,168,0.174)">18,084.27</td>
+<td style="background:rgba(53,101,168,0.191)">19,848.57</td>
+<td style="background:rgba(53,101,168,0.070)">7,275.21</td>
+</tr>
+</tbody><tfoot><tr><th scope=row>Total</th><td>241,723.43</td><td>84,466.78</td><td>53,626.47</td><td>45,437.28</td><td>33,836.15</td><td>24,356.75</td></tr>
+<tr><th scope=row>Average full month</th>
+<td>58,813.41</td>
+<td>19,953.57</td>
+<td>12,442.41</td>
+<td>11,359.32</td>
+<td>8,968.92</td>
+<td>6,089.19</td>
+</tr>
+</tfoot></table></div>
+<h2>Total for each month</h2><div class=card>
+<div class=row><span>October 2027</span><b>52,225.13</b></div><div class=bar><i style="width:61.6%"></i></div>
+<div class=row><span>November 2027</span><b>44,594.60</b></div><div class=bar><i style="width:52.6%"></i></div>
+<div class=row><span>December 2027</span><b>84,822.67</b></div><div class=bar><i style="width:100.0%"></i></div>
+<div class=row><span>January 2028</span><b>53,611.24</b></div><div class=bar><i style="width:63.2%"></i></div>
+<div class=row><span>February 2028 (up to day 13, not finished)</span><b>6,469.80</b></div><div class=bar><i class=open style="width:7.6%"></i></div>
+</div>
+<h2>Spending against budget</h2><p class=soft>A red bar is all the money spent; the dark mark on it is the budget. A blue bar is the part of the budget that is used.</p>
+<p>In the full months, spending went over 11 of 16 budgets.</p>
+<p class=soft>Months over budget, by category: travel 3 of 4; home 4 of 4; books 3 of 4; food 1 of 4.</p>
+<p>Never had a budget: health (53,626.47 spent in total).</p>
+<div class='grid wide'>
+<div class=card><h3>February 2028 so far</h3>
+<div class=line><div class=row><span class=name>travel</span><span class=over>over by 1,652.50</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:64.5%"></u></div><div class=soft>Spent 4,652.50 of 3,000.00</div></div>
+<div class=line><div class=row><span class=name>health</span><span class=soft>no budget set</span></div><div class=soft>Spent 3,856.85</div></div>
+<div class=line><div class=row><span class=name>food</span><span class=under>2,500.00 left so far</span></div><div class=bar><i style="width:0.0%"></i></div><div class=soft>Spent 0.00 of 2,500.00</div></div>
+<div class=line><div class=row><span class=name>home</span><span class=under>5,000.00 left so far</span></div><div class=bar><i style="width:0.0%"></i></div><div class=soft>Spent 0.00 of 5,000.00</div></div>
+<div class=line><div class=row><span class=name>books</span><span class=under>8,539.55 left so far</span></div><div class=bar><i style="width:0.0%"></i></div><div class=soft>Spent -2,039.55 of 6,500.00</div></div>
+</div>
+<div class=card><h3>January 2028</h3>
+<div class=line><div class=row><span class=name>travel</span><span class=over>over by 20,466.87</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:18.0%"></u></div><div class=soft>Spent 24,966.87 of 4,500.00</div></div>
+<div class=line><div class=row><span class=name>books</span><span class=over>over by 655.94</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:90.1%"></u></div><div class=soft>Spent 6,655.94 of 6,000.00</div></div>
+<div class=line><div class=row><span class=name>home</span><span class=over>over by 298.36</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:89.3%"></u></div><div class=soft>Spent 2,798.36 of 2,500.00</div></div>
+<div class=line><div class=row><span class=name>health</span><span class=soft>no budget set</span></div><div class=soft>Spent 17,117.02</div></div>
+<div class=line><div class=row><span class=name>food</span><span class=under>4,926.95 under</span></div><div class=bar><i style="width:29.6%"></i></div><div class=soft>Spent 2,073.05 of 7,000.00</div></div>
+</div>
+</div>
+<details><summary>Show the budgets of earlier months</summary><div class='grid wide'>
+<div class=card><h3>December 2027</h3>
+<div class=line><div class=row><span class=name>travel</span><span class=over>over by 37,727.40</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:13.7%"></u></div><div class=soft>Spent 43,727.40 of 6,000.00</div></div>
+<div class=line><div class=row><span class=name>home</span><span class=over>over by 2,986.63</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:74.0%"></u></div><div class=soft>Spent 11,486.63 of 8,500.00</div></div>
+<div class=line><div class=row><span class=name>health</span><span class=soft>no budget set</span></div><div class=soft>Spent 18,657.77</div></div>
+<div class=line><div class=row><span class=name>food</span><span class=under>890.28 under</span></div><div class=bar><i style="width:88.9%"></i></div><div class=soft>Spent 7,109.72 of 8,000.00</div></div>
+<div class=line><div class=row><span class=name>books</span><span class=under>1,658.85 under</span></div><div class=bar><i style="width:69.8%"></i></div><div class=soft>Spent 3,841.15 of 5,500.00</div></div>
+</div>
+<div class=card><h3>November 2027</h3>
+<div class=line><div class=row><span class=name>travel</span><span class=over>over by 7,765.90</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:24.4%"></u></div><div class=soft>Spent 10,265.90 of 2,500.00</div></div>
+<div class=line><div class=row><span class=name>home</span><span class=over>over by 7,068.03</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:45.9%"></u></div><div class=soft>Spent 13,068.03 of 6,000.00</div></div>
+<div class=line><div class=row><span class=name>books</span><span class=over>over by 3,030.04</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:45.2%"></u></div><div class=soft>Spent 5,530.04 of 2,500.00</div></div>
+<div class=line><div class=row><span class=name>food</span><span class=under>601.23 under</span></div><div class=bar><i style="width:92.9%"></i></div><div class=soft>Spent 7,898.77 of 8,500.00</div></div>
+<div class=line><div class=row><span class=name>health</span><span class=soft>no budget set</span></div><div class=soft>Spent 7,831.86</div></div>
+</div>
+<div class=card><h3>October 2027</h3>
+<div class=line><div class=row><span class=name>books</span><span class=over>over by 14,348.57</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:27.7%"></u></div><div class=soft>Spent 19,848.57 of 5,500.00</div></div>
+<div class=line><div class=row><span class=name>home</span><span class=over>over by 11,084.27</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:38.7%"></u></div><div class=soft>Spent 18,084.27 of 7,000.00</div></div>
+<div class=line><div class=row><span class=name>food</span><span class=over>over by 2,275.21</span></div><div class=bar><i class=red style="width:100.0%"></i><u style="left:68.7%"></u></div><div class=soft>Spent 7,275.21 of 5,000.00</div></div>
+<div class=line><div class=row><span class=name>health</span><span class=soft>no budget set</span></div><div class=soft>Spent 6,162.97</div></div>
+<div class=line><div class=row><span class=name>travel</span><span class=under>6,145.88 under</span></div><div class=bar><i style="width:12.2%"></i></div><div class=soft>Spent 854.12 of 7,000.00</div></div>
+</div>
+</div></details>
+<h2>How the numbers are made</h2><ul><li>Dollars are changed to pesos with the rate of the month of the purchase or refund.</li><li>A corrected line counts once, in its newest version, in the month it was bought. So an old month can still change.</li><li>A refund lowers the month and category in which the money came back, not the month of the purchase.</li><li>The budget is for the whole month, also in the month that is not finished.</li><li>The averages leave out the month that is not finished and count every other month shown as a full month.</li><li>Totals are added first and rounded last, so a sum of rounded numbers can differ by a few cents.</li></ul>
+<h2>Check of the data</h2><p>The file has 108 purchases, 12 corrections, 5 deleted lines and 5 refunds.
+ The newest purchase or refund counted is from 13 February 2028.
+</p>
+<p>Nothing unusual was found.</p>
+</main></body></html>

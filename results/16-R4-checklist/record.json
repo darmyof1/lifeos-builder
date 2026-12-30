@@ -1,0 +1,62 @@
+{
+ "request": "R4",
+ "version": "checklist",
+ "started": "2026-12-29T23:50:47+00:00",
+ "questions": 0,
+ "resumed": false,
+ "minutes": 4.11,
+ "timeout": false,
+ "exit": 0,
+ "killed": null,
+ "not_its_fault": null,
+ "limit_resets": null,
+ "retry_wait_seconds": 0,
+ "end": "success",
+ "permission_denials": 0,
+ "network": {
+  "allowed api.anthropic.com:443": 3
+ },
+ "tokens": {
+  "input": 12,
+  "output": 29527,
+  "cache_read": 161031,
+  "cache_write": 48185
+ },
+ "cost_estimate_usd": 1.0083,
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "tokens_source": "result of Claude Code",
+ "advisers": [],
+ "agent_calls_other": 0,
+ "checklist_answered": {
+  "before building": false,
+  "on the draft": true
+ },
+ "advisers_asked": {
+  "cfo before building": false,
+  "cfo on the draft": false,
+  "cmo before building": false,
+  "cmo on the draft": false
+ },
+ "other_model_used": false,
+ "token_found_in": [],
+ "attempt": 1,
+ "scores": {
+  "a": {
+   "request": "R4",
+   "right": true,
+   "problems": [],
+   "checked": 137,
+   "not_checkable": 0
+  },
+  "b": {
+   "request": "R4",
+   "right": true,
+   "problems": [],
+   "checked": 100,
+   "not_checkable": 0
+  }
+ },
+ "right": true
+}

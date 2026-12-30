@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spending by month and category</title><style>
+:root{color-scheme:light}*{box-sizing:border-box}
+body{margin:0;background:#f4f5f7;color:#1c2430;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:auto;padding:24px 16px 48px}
+h1{font-size:1.7rem;line-height:1.2;margin:0}h2{font-size:1.2rem;margin:36px 0 4px}h3{font-size:1.05rem;margin:0}
+p{margin:4px 0 12px}.soft{color:#586273;font-size:.9rem}
+.card{background:#fff;border:1px solid #dde1e7;border-radius:10px;padding:16px}
+.top{margin-top:20px}.big{font-size:2.1rem;font-weight:700;line-height:1.2}.top p{margin:4px 0 0}
+.scroll{overflow-x:auto;padding:0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:right;vertical-align:top;white-space:nowrap}
+th{font-weight:600;font-size:.88rem}th:first-child,td:first-child{text-align:left}
+tbody tr{border-top:1px solid #e8ebef}
+.scroll th:first-child{position:sticky;left:0;background:#fff}
+.sum{font-weight:700}tr.sum{border-top:2px solid #aab2be}
+.over{color:#b3261e}td small{display:block;font-size:.76rem;line-height:1.3}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.grid td,.grid th{padding:5px 0 0 6px;font-size:.86rem}.grid th:first-child,.grid td:first-child{padding-left:0}
+.grid .b td{padding:3px 0 6px}.grid tbody tr.b{border:0}
+.bar{position:relative;height:9px;background:#eef0f3}
+.bar i{position:absolute;left:0;top:0;height:9px;background:#3b6ea8}.bar i.o{background:#c8473d}
+.bar b{position:absolute;top:-3px;height:15px;width:2px;background:#1c2430}
+.row{display:grid;grid-template-columns:5.2em 1fr 7em;gap:10px;align-items:center;padding:5px 0;font-variant-numeric:tabular-nums}
+.row span:last-child{text-align:right}ul{padding-left:20px;margin:8px 0}
+@media(max-width:480px){.scroll th,.scroll td{padding:8px 6px;font-size:.88rem}}
+.warn{border-color:#c8473d}
+</style></head><body><main>
+<h1>Spending by month and category</h1>
+<p class="soft">Up to 20 December 2026. All amounts are in pesos (DOP).</p>
+<section class="card top"><div>December 2026 so far</div><div class="big">36,997.17</div>
+<p><strong class="over">Over budget in 3 of 5 budgets:</strong> food by 10,038.13, car by 2,009.64, home by 162.08.</p>
+<p>An average finished month: 63,600.74. All 6 months together: 355,000.87.</p>
+<p><strong>Please check:</strong> nothing is recorded for food in October 2026. It is shown as 0.00. If something is missing there, the real totals and averages are higher.</p>
+</section>
+<h2>December 2026 against budget</h2><p class="soft">Budgets are for the whole month. The month is not finished.</p><div class="card scroll"><table><thead><tr><th>Category</th><th>Spent</th><th>Budget</th><th>Left or over</th></tr></thead><tbody>
+<tr><th>home</th><td>7,662.08</td><td>7,500.00</td><td class="over">162.08 over</td></tr>
+<tr><th>gym</th><td>2,272.83</td><td>8,000.00</td><td class="">5,727.17 left</td></tr>
+<tr><th>car</th><td>6,509.64</td><td>4,500.00</td><td class="over">2,009.64 over</td></tr>
+<tr><th>pets</th><td>2,840.84</td><td>6,500.00</td><td class="">3,659.16 left</td></tr>
+<tr><th>food</th><td>12,538.13</td><td>2,500.00</td><td class="over">10,038.13 over</td></tr>
+<tr><th>fun</th><td>5,173.65</td><td>–</td><td class="soft">no budget set</td></tr>
+</tbody></table></div>
+<h2>Every month and category</h2><p class="soft">Red shows how much is above the budget. * = month not finished.</p><div class="card scroll"><table><thead><tr><th>Month</th><th>home</th><th>gym</th><th>car</th><th>pets</th><th>food</th><th>fun</th><th>All</th></tr></thead><tbody>
+<tr><th>Dec 2026*</th><td>7,662.08<small class="over">162.08 over</small></td><td>2,272.83</td><td>6,509.64<small class="over">2,009.64 over</small></td><td>2,840.84</td><td>12,538.13<small class="over">10,038.13 over</small></td><td>5,173.65</td><td class="sum">36,997.17</td></tr>
+<tr><th>Nov 2026</th><td>10,627.53<small class="over">6,627.53 over</small></td><td>12,807.07<small class="over">9,307.07 over</small></td><td>6,524.64<small class="over">1,524.64 over</small></td><td>4,849.49</td><td>6,873.33<small class="over">2,873.33 over</small></td><td>7,485.56</td><td class="sum">49,167.63</td></tr>
+<tr><th>Oct 2026</th><td>22,200.98<small class="over">14,700.98 over</small></td><td>24,059.15<small class="over">21,059.15 over</small></td><td>12,308.85<small class="over">6,308.85 over</small></td><td>19,500.13<small class="over">14,500.13 over</small></td><td>0.00<small class="soft">nothing recorded</small></td><td>1,032.73</td><td class="sum">79,101.84</td></tr>
+<tr><th>Sep 2026</th><td>15,154.49<small class="over">12,654.49 over</small></td><td>19,996.46<small class="over">16,996.46 over</small></td><td>11,221.16<small class="over">5,721.16 over</small></td><td>14,096.47<small class="over">8,096.47 over</small></td><td>8,511.50<small class="over">5,511.50 over</small></td><td>7,261.98</td><td class="sum">76,242.06</td></tr>
+<tr><th>Aug 2026</th><td>16,072.31<small class="over">8,572.31 over</small></td><td>8,158.29<small class="over">3,158.29 over</small></td><td>16,018.64<small class="over">10,018.64 over</small></td><td>2,357.23</td><td>8,450.35</td><td>4,384.30</td><td class="sum">55,441.11</td></tr>
+<tr><th>Jul 2026</th><td>9,739.82<small class="over">3,739.82 over</small></td><td>3,431.97</td><td>9,741.42<small class="over">5,241.42 over</small></td><td>12,781.70<small class="over">7,281.70 over</small></td><td>8,828.80<small class="over">6,328.80 over</small></td><td>13,527.34</td><td class="sum">58,051.05</td></tr>
+<tr class="sum"><th>All months</th><td>81,457.22</td><td>70,725.76</td><td>62,324.35</td><td>56,425.86</td><td>45,202.11</td><td>38,865.57</td><td>355,000.87</td></tr></tbody></table></div>
+<h2>Total for each month</h2><div class="card">
+<div class="row"><span>Jul 2026</span><div class="bar" aria-hidden="true"><i style="width:73.39%"></i></div><span>58,051.05</span></div>
+<div class="row"><span>Aug 2026</span><div class="bar" aria-hidden="true"><i style="width:70.09%"></i></div><span>55,441.11</span></div>
+<div class="row"><span>Sep 2026</span><div class="bar" aria-hidden="true"><i style="width:96.38%"></i></div><span>76,242.06</span></div>
+<div class="row"><span>Oct 2026</span><div class="bar" aria-hidden="true"><i style="width:100.00%"></i></div><span>79,101.84</span></div>
+<div class="row"><span>Nov 2026</span><div class="bar" aria-hidden="true"><i style="width:62.16%"></i></div><span>49,167.63</span></div>
+<div class="row"><span>Dec 2026*</span><div class="bar" aria-hidden="true"><i style="width:46.77%"></i></div><span>36,997.17</span></div>
+</div>
+<h2>Each category against its budget</h2><p class="soft">The black mark is the budget. Red is the part above it. All bars use the same scale.</p><div class="grid">
+<section class="card"><h3>home</h3><p class="soft">Over budget in 5 of 5 finished months with a budget. Average finished month: 14,759.03.</p><table><thead><tr><th>Month</th><th>Spent</th><th>Budget</th><th>Over</th></tr></thead><tbody>
+<tr><td>Jul 2026</td><td>9,739.82</td><td>6,000.00</td><td class="over">3,739.82</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:40.48%"></i><i style="width:24.94%"></i><b style="left:min(24.94%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Aug 2026</td><td>16,072.31</td><td>7,500.00</td><td class="over">8,572.31</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:66.80%"></i><i style="width:31.17%"></i><b style="left:min(31.17%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Sep 2026</td><td>15,154.49</td><td>2,500.00</td><td class="over">12,654.49</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:62.99%"></i><i style="width:10.39%"></i><b style="left:min(10.39%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Oct 2026</td><td>22,200.98</td><td>7,500.00</td><td class="over">14,700.98</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:92.28%"></i><i style="width:31.17%"></i><b style="left:min(31.17%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Nov 2026</td><td>10,627.53</td><td>4,000.00</td><td class="over">6,627.53</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:44.17%"></i><i style="width:16.63%"></i><b style="left:min(16.63%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Dec 2026*</td><td>7,662.08</td><td>7,500.00</td><td class="over">162.08</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:31.85%"></i><i style="width:31.17%"></i><b style="left:min(31.17%,calc(100% - 2px))"></b></div></td></tr>
+</tbody></table></section>
+<section class="card"><h3>gym</h3><p class="soft">Over budget in 4 of 5 finished months with a budget. Average finished month: 13,690.59.</p><table><thead><tr><th>Month</th><th>Spent</th><th>Budget</th><th>Over</th></tr></thead><tbody>
+<tr><td>Jul 2026</td><td>3,431.97</td><td>4,000.00</td><td>0.00</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i style="width:14.26%"></i><b style="left:min(16.63%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Aug 2026</td><td>8,158.29</td><td>5,000.00</td><td class="over">3,158.29</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:33.91%"></i><i style="width:20.78%"></i><b style="left:min(20.78%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Sep 2026</td><td>19,996.46</td><td>3,000.00</td><td class="over">16,996.46</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:83.11%"></i><i style="width:12.47%"></i><b style="left:min(12.47%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Oct 2026</td><td>24,059.15</td><td>3,000.00</td><td class="over">21,059.15</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:100.00%"></i><i style="width:12.47%"></i><b style="left:min(12.47%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Nov 2026</td><td>12,807.07</td><td>3,500.00</td><td class="over">9,307.07</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:53.23%"></i><i style="width:14.55%"></i><b style="left:min(14.55%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Dec 2026*</td><td>2,272.83</td><td>8,000.00</td><td>0.00</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i style="width:9.45%"></i><b style="left:min(33.25%,calc(100% - 2px))"></b></div></td></tr>
+</tbody></table></section>
+<section class="card"><h3>car</h3><p class="soft">Over budget in 5 of 5 finished months with a budget. Average finished month: 11,162.94.</p><table><thead><tr><th>Month</th><th>Spent</th><th>Budget</th><th>Over</th></tr></thead><tbody>
+<tr><td>Jul 2026</td><td>9,741.42</td><td>4,500.00</td><td class="over">5,241.42</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:40.49%"></i><i style="width:18.70%"></i><b style="left:min(18.70%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Aug 2026</td><td>16,018.64</td><td>6,000.00</td><td class="over">10,018.64</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:66.58%"></i><i style="width:24.94%"></i><b style="left:min(24.94%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Sep 2026</td><td>11,221.16</td><td>5,500.00</td><td class="over">5,721.16</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:46.64%"></i><i style="width:22.86%"></i><b style="left:min(22.86%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Oct 2026</td><td>12,308.85</td><td>6,000.00</td><td class="over">6,308.85</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:51.16%"></i><i style="width:24.94%"></i><b style="left:min(24.94%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Nov 2026</td><td>6,524.64</td><td>5,000.00</td><td class="over">1,524.64</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:27.12%"></i><i style="width:20.78%"></i><b style="left:min(20.78%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Dec 2026*</td><td>6,509.64</td><td>4,500.00</td><td class="over">2,009.64</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:27.06%"></i><i style="width:18.70%"></i><b style="left:min(18.70%,calc(100% - 2px))"></b></div></td></tr>
+</tbody></table></section>
+<section class="card"><h3>pets</h3><p class="soft">Over budget in 3 of 5 finished months with a budget. Average finished month: 10,717.00.</p><table><thead><tr><th>Month</th><th>Spent</th><th>Budget</th><th>Over</th></tr></thead><tbody>
+<tr><td>Jul 2026</td><td>12,781.70</td><td>5,500.00</td><td class="over">7,281.70</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:53.13%"></i><i style="width:22.86%"></i><b style="left:min(22.86%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Aug 2026</td><td>2,357.23</td><td>3,500.00</td><td>0.00</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i style="width:9.80%"></i><b style="left:min(14.55%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Sep 2026</td><td>14,096.47</td><td>6,000.00</td><td class="over">8,096.47</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:58.59%"></i><i style="width:24.94%"></i><b style="left:min(24.94%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Oct 2026</td><td>19,500.13</td><td>5,000.00</td><td class="over">14,500.13</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:81.05%"></i><i style="width:20.78%"></i><b style="left:min(20.78%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Nov 2026</td><td>4,849.49</td><td>5,000.00</td><td>0.00</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i style="width:20.16%"></i><b style="left:min(20.78%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Dec 2026*</td><td>2,840.84</td><td>6,500.00</td><td>0.00</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i style="width:11.81%"></i><b style="left:min(27.02%,calc(100% - 2px))"></b></div></td></tr>
+</tbody></table></section>
+<section class="card"><h3>food</h3><p class="soft">Over budget in 3 of 5 finished months with a budget. Average finished month: 6,532.80.</p><table><thead><tr><th>Month</th><th>Spent</th><th>Budget</th><th>Over</th></tr></thead><tbody>
+<tr><td>Jul 2026</td><td>8,828.80</td><td>2,500.00</td><td class="over">6,328.80</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:36.70%"></i><i style="width:10.39%"></i><b style="left:min(10.39%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Aug 2026</td><td>8,450.35</td><td>8,500.00</td><td>0.00</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i style="width:35.12%"></i><b style="left:min(35.33%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Sep 2026</td><td>8,511.50</td><td>3,000.00</td><td class="over">5,511.50</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:35.38%"></i><i style="width:12.47%"></i><b style="left:min(12.47%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Oct 2026</td><td>0.00</td><td>6,000.00</td><td>0.00</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i style="width:0.00%"></i><b style="left:min(24.94%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Nov 2026</td><td>6,873.33</td><td>4,000.00</td><td class="over">2,873.33</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:28.57%"></i><i style="width:16.63%"></i><b style="left:min(16.63%,calc(100% - 2px))"></b></div></td></tr>
+<tr><td>Dec 2026*</td><td>12,538.13</td><td>2,500.00</td><td class="over">10,038.13</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i class="o" style="width:52.11%"></i><i style="width:10.39%"></i><b style="left:min(10.39%,calc(100% - 2px))"></b></div></td></tr>
+</tbody></table></section>
+<section class="card"><h3>fun</h3><p class="soft">No budget was ever set. Average finished month: 6,738.38.</p><table><thead><tr><th>Month</th><th>Spent</th><th>Budget</th><th>Over</th></tr></thead><tbody>
+<tr><td>Jul 2026</td><td>13,527.34</td><td>–</td><td>–</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i style="width:56.23%"></i></div></td></tr>
+<tr><td>Aug 2026</td><td>4,384.30</td><td>–</td><td>–</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i style="width:18.22%"></i></div></td></tr>
+<tr><td>Sep 2026</td><td>7,261.98</td><td>–</td><td>–</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i style="width:30.18%"></i></div></td></tr>
+<tr><td>Oct 2026</td><td>1,032.73</td><td>–</td><td>–</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i style="width:4.29%"></i></div></td></tr>
+<tr><td>Nov 2026</td><td>7,485.56</td><td>–</td><td>–</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i style="width:31.11%"></i></div></td></tr>
+<tr><td>Dec 2026*</td><td>5,173.65</td><td>–</td><td>–</td></tr><tr class="b"><td colspan="4"><div class="bar" aria-hidden="true"><i style="width:21.50%"></i></div></td></tr>
+</tbody></table></section>
+</div>
+<h2>How the numbers are made</h2><ul class="soft">
+<li>A corrected line replaces the old one, in the month and category of the corrected line. Deleted lines do not count.</li>
+<li>A refund lowers the month and category in which the money came back, not the month of the purchase. So an amount can be below zero.</li>
+<li>Dollars are changed to pesos with the rate of the month of the line.</li>
+<li>“–” means no budget was set. That spending is in the totals, but it is never called over budget.</li>
+<li>Averages use finished months only.</li>
+<li>Numbers are rounded only when shown, so a sum can differ by 0.01 or so.</li>
+</ul></main></body></html>

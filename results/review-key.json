@@ -1,0 +1,62 @@
+{
+ "R1-X": {
+  "version": "checklist",
+  "nr": 5,
+  "page": true
+ },
+ "R1-Y": {
+  "version": "alone",
+  "nr": 4,
+  "page": true
+ },
+ "R1-Z": {
+  "version": "team",
+  "nr": 8,
+  "page": true
+ },
+ "R2-X": {
+  "version": "alone",
+  "nr": 10,
+  "page": true
+ },
+ "R2-Y": {
+  "version": "team",
+  "nr": 9,
+  "page": true
+ },
+ "R2-Z": {
+  "version": "checklist",
+  "nr": 1,
+  "page": true
+ },
+ "R3-X": {
+  "version": "checklist",
+  "nr": 3,
+  "page": true
+ },
+ "R3-Y": {
+  "version": "alone",
+  "nr": 2,
+  "page": true
+ },
+ "R3-Z": {
+  "version": "team",
+  "nr": 7,
+  "page": true
+ },
+ "R4-X": {
+  "version": "alone",
+  "nr": 6,
+  "page": true
+ },
+ "R4-Y": {
+  "version": "team",
+  "nr": 11,
+  "page": true
+ },
+ "R4-Z": {
+  "version": "checklist",
+  "nr": 12,
+  "page": true
+ }
+}

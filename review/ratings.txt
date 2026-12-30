@@ -5,27 +5,28 @@ For the best write X, Y or Z.
 
 
 R1: "CIO, build me a dashboard of my spending by month and category."
-  Page X: 
-  Page Y: 
-  Page Z: 
-  Best of the three: 
+  Page X: as it is
+  Page Y: small changes
+  Page Z: no
+  Best of the three: X
 
 R2: "CIO, show me where I am over budget and by how much."
-  Page X: 
-  Page Y: 
-  Page Z: 
-  Best of the three: 
+  Page X: small changes
+  Page Y: no
+  Page Z: as it is
+  Best of the three: Z
 
 R3: "CIO, I want to see if I train less after a bad night."
-  Page X: 
-  Page Y: 
-  Page Z: 
-  Best of the three: 
+  Page X: small changes
+  Page Y: as it is
+  Page Z: small changes
+  Best of the three: Y
 
 R4: "CIO, build me something I can look at every Monday to know if my month is going well."
-  Page X: 
-  Page Y: 
-  Page Z: 
-  Best of the three: 
+  Page X: as it is
+  Page Y: small changes
+  Page Z: small changes
+  Best of the three: X
 
 Anything you want to say (optional):
+R1 Y is clear, i like the graphs. R4 graphs is a winner.

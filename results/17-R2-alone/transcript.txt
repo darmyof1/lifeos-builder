@@ -1,0 +1,503 @@
+[2.7s] CIO uses Bash: cd /home/build/work; ls -laR . | head -60; cat data/data-guide.md house-rules.md; wc data/*; for f in data/*; do echo "== $f"; head -15 "$f"; done
+
+[4.5s] CIO uses Bash: cd /home/build/work/data; cat purchases.csv budget.csv; file *; tail -3 sleep.csv workouts.csv
+
+[4.6s] error: Exit code 1
+id,date,recorded,type,refers_to,item,category,amount,currency
+P0001,2026-07-01,2026-07-01,purchase,,dinner,food,1119.33,DOP
+P0002,2026-07-01,2026-07-01,purchase,,dinner,food,711.78,DOP
+P0003,2026-07-03,2026-07-03,purchase,,game,fun,44.78,USD
+P0004,2026-07-03,2026-07-03,purchase,,dog food,pets,1832.47,DOP
+P0005,2026-07-04,2026-07-04,purchase,,cinema,fun,789.74,DOP
+P0007,2026-07-05,2026-07-05,purchase,,tools,home,110.94,USD
+P0008,2026-07-07,2026-07-07,purchase,,dog food,pets,3861.47,DOP
+P0009,2026-07-08,2026-07-08,purchase,,dog food,pets,3522.26,DOP
+P0006,2026-07-04,2026-07-09,correction,P0005,cinema,fun,710.77,DOP
+P0010,2026-07-09,2026-07-09,purchase,,dinner,food,1046.27,DOP
+P0011,2026-07-10,2026-07-10,purchase,,game,fun,64.57,USD
+P0012,2026-07-12,2026-07-12,purchase,,fuel,car,2438.04,DOP
+P0013,2026-07-13,2026-07-13,purchase,,game,fun,29.14,USD
+P0014,2026-07-14,2026-07-14,purchase,,oil change,car,3604.18,DOP
+P0015,2026-07-15,2026-07-15,purchase,,gym clothes,gym,82.9,USD
+P0016,2026-07-15,2026-07-16,deleted,P0015,gym clothes,gym,,
+P0017,2026-07-16,2026-07-16,purchase,,dog food,pets,3565.5,DOP
+P0018,2026-07-17,2026-07-17,purchase,,cinema,fun,1334.46,DOP
+P0019,2026-07-18,2026-07-18,purchase,,game,fun,16.27,USD
+P0020,2026-07-20,2026-07-20,purchase,,cinema,fun,512.23,DOP
+P0021,2026-07-24,2026-07-24,purchase,,dinner,food,1613.41,DOP
+P0022,2026-07-24,2026-07-24,purchase,,lamp,home,3064.56,DOP
+P0023,2026-07-25,2026-07-25,purchase,,dinner,food,2271.2,DOP
+P0025,2026-07-28,202
+
+[88.9s] CIO uses Bash: cd /home/build/work; mkdir -p result; cat > result/make.py <<'E'
+#!/usr/bin/env python3
+"""Budget report: python3 make.py --data <data folder> --out <folder>"""
+import argparse
+import csv
+import json
+from collections import defaultdict
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from html import escape
+from pathlib import Path
+
+HOME_CURRENCY = "DOP"
+FOREIGN_CURRENCY = "USD"
+MONTHS = ("January February March April May June July August September "
+          "October November December").split()
+ZERO = Decimal(0)
+
+
+def rows(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return [{k: (v or "").strip() for k, v in r.items() if k}
+                for r in csv.DictReader(f)]
+
+
+def cents(x):
+    return x.quantize(Decimal("0.01"), ROUND_HALF_UP)
+
+
+def money(x):
+    return f"{cents(x):,.2f}"
+
+
+def month_name(m):
+    return f"{MONTHS[int(m[5:7]) - 1]} {m[:4]}"
+
+
+def day_name(d):
+    return f"{int(d[8:10])} {month_name(d[:7])}"
+
+
+def label(category):
+    return escape(category[:1].upper() + category[1:]) if category else "(No category)"
+
+
+def join(parts):
+    parts = list(parts)
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def plural(n, word):
+    return f"{n} {word}" if n == 1 else f"{n} {word}s"
+
+
+def valid_lines(purchases):
+    """Return (line, sign) for each line that counts.
+
+    Corrections and deletions form a chain back to a first line. Only the
+    newest line of a chain matters. A corrected refund is still a refund.
+    """
+    by_id = {r["id"]: r for r in purchases}
+    chains = {}
+    for pos, r in enumerate(purchases):
+        root, depth, seen = r, 0, {r["id"]}
+        while root["type"] in ("correction", "deleted"):
+            older = by_id.get(root["refers_to"])
+            if older is None or older["id"] in seen:
+                break
+            seen.add(older["id"])
+            root, depth = older, depth + 1
+        chains.setdefault(root["id"], (root, []))[1].append(
+            ((r["recorded"], depth, pos), r))
+    result = []
+    for root, versions in chains.values():
+        last = max(versions, key=lambda v: v[0])[1]
+        if last["type"] != "deleted":
+            result.append((last, -1 if root["type"] == "refund" else 1))
+    return result
+
+
+def load(folder):
+    today = (folder / "today.txt").read_text(encoding="utf-8-sig").strip()
+    rates = {r["month"]: Decimal(r["usd_to_dop"]) for r in rows(folder / "rates.csv")
+             if r["usd_to_dop"]}
+    budget = {(r["month"], r["category"]): Decimal(r["amount_dop"])
+              for r in rows(folder / "budget.csv")
+              if r["amount_dop"] and r["month"] <= today[:7]}
+    spent = defaultdict(lambda: ZERO)
+    items = defaultdict(lambda: ZERO)
+    unknown, notes = set(), []
+    for line, sign in valid_lines(rows(folder / "purchases.csv")):
+        if line["date"] > today:
+            notes.append(f"Line {line['id']} has a date after today, so it is not counted.")
+            continue
+        month = line["date"][:7]
+        key = (month, line["category"])
+        spent[key] += ZERO
+        try:
+            amount = Decimal(line["amount"])
+        except InvalidOperation:
+            amount = None
+        if line["currency"] == HOME_CURRENCY:
+            rate = Decimal(1)
+        elif line["currency"] == FOREIGN_CURRENCY:
+            rate = rates.get(month)
+        else:
+            rate = None
+        if amount is None or rate is None:
+            why = "amount" if amount is None else "exchange rate"
+            notes.append(f"Line {line['id']} has no usable {why}. The totals it belongs to "
+                         "are shown as “not known”.")
+            unknown.add(key)
+            continue
+        value = sign * (abs(amount) if sign < 0 else amount) * rate
+        spent[key] += value
+        items[key + (line["item"],)] += value
+    for key in budget:
+        spent[key] += ZERO
+    return today, budget, dict(spent), items, unknown, notes
+
+
+def build(folder):
+    today, budget, spent, items, unknown, notes = load(folder)
+    now = today[:7]
+    months = sorted({m for m, _ in spent})
+    past = [m for m in months if m < now]
+    facts = {}
+
+    def fact(measure, period, group, value):
+        facts[(measure, period, group)] = float(cents(value))
+
+    def over(key):
+        """Amount above budget; None when there is no budget or no sure total."""
+        if key not in budget or key in unknown:
+            return None
+        return max(ZERO, cents(spent[key]) - budget[key])
+
+    def overs(month):
+        found = [(c, over((m, c))) for m, c in spent if m == month]
+        return sorted(((c, v) for c, v in found if v), key=lambda x: (-x[1], x[0]))
+
+    def budgets_checked(selected):
+        return sum(1 for m, c in budget if m in selected and (m, c) not in unknown)
+
+    def cell(text, name, cls=""):
+        return f'<td data-l="{name}" class="{cls}">{text}</td>'
+
+    def month_table(month):
+        cats = [c for m, c in spent if m == month]
+        cats.sort(key=lambda c: (-(over((month, c)) or ZERO), (month, c) not in budget, c))
+        body = []
+        for c in cats:
+            key, o = (month, c), over((month, c))
+            known, has_budget = key not in unknown, key in budget
+            group = c or "no category"
+            if known:
+                fact("spent", month, group, spent[key])
+            if has_budget:
+                fact("budget", month, group, budget[key])
+            if o is not None:
+                fact("over_budget", month, group, o)
+            if not has_budget:
+                result, cls = "No budget set", "muted"
+            elif not known:
+                result, cls = "Not known", "muted"
+            elif o:
+                result, cls = f"{money(o)} over", "bad"
+            else:
+                left = budget[key] - cents(spent[key])
+                result, cls = f"{money(left)} left" if left else "Exactly on budget", ""
+            if o:
+                top = sorted(((v, i) for (m, cc, i), v in items.items()
+                              if (m, cc) == key and v > 0), key=lambda x: (-x[0], x[1]))
+                if top:
+                    result += (f'<small>Most went on {escape(top[0][1] or "unnamed items")}: '
+                               f'{money(top[0][0])}</small>')
+            bar = ""
+            if has_budget and known:
+                s, b = max(ZERO, spent[key]), max(ZERO, budget[key])
+                scale = max(s, b) or Decimal(1)
+                inside, extra = min(s, b) / scale * 100, max(ZERO, s - b) / scale * 100
+                bar = (f'<span class="bar" aria-hidden="true"><i style="width:{inside:.1f}%"></i>'
+                       f'<b style="width:{extra:.1f}%"></b></span>')
+            body.append(f'<tr><th scope="row">{label(c)}{bar}</th>'
+                        + cell(money(budget[key]) if has_budget else "–", "Budget")
+                        + cell(money(spent[key]) if known else "Not known", "Spent")
+                        + cell(result, "Result", cls) + "</tr>")
+        if not any((month, c) in unknown for c in cats):
+            total = sum((spent[(month, c)] for c in cats), ZERO)
+            fact("spent", month, "all", total)
+            body.append('<tr class="total"><th scope="row">All spending</th><td class="empty"></td>'
+                        + cell(money(total), "Spent") + '<td class="empty"></td></tr>')
+        return ('<table><thead><tr><th scope="col">Category</th><th scope="col">Budget</th>'
+                '<th scope="col">Spent</th><th scope="col">Result</th></tr></thead><tbody>'
+                + "".join(body) + "</tbody></table>")
+
+    out = []
+    # 1. The current month
+    out.append(f'<p class="muted">{day_name(today)}. All amounts are in {HOME_CURRENCY}.</p>')
+    n_now = budgets_checked([now])
+    if not n_now:
+        out.append(f"<h1>There is no budget to check for {month_name(now)}</h1>")
+    else:
+        o_now = overs(now)
+        if o_now:
+            total = sum((v for _, v in o_now), ZERO)
+            fact("over_budget_sum", now, "all", total)
+            out.append(f'<h1>{month_name(now)}: you are already over budget by '
+                       f'<span class="bad">{money(total)}</span></h1>')
+            out.append(f"<p>You are over in {len(o_now)} of {plural(n_now, 'budget')}: "
+                       + join(f"<strong>{label(c)}</strong> by {money(v)}" for c, v in o_now)
+                       + ". The month is not finished, so this can still grow.</p>")
+        else:
+            out.append(f"<h1>{month_name(now)}: you are not over budget so far</h1>"
+                       "<p>The month is not finished.</p>")
+    if now in months:
+        out.append(month_table(now))
+
+    # 2. Earlier months
+    n_past = budgets_checked(past)
+    if n_past:
+        by_cat = defaultdict(list)
+        for m in past:
+            for c, v in overs(m):
+                by_cat[c].append((v, m))
+        total = sum((v for hits in by_cat.values() for v, _ in hits), ZERO)
+        span = month_name(past[0]) + (f" to {month_name(past[-1])}" if len(past) > 1 else "")
+        fact("over_budget_sum", "finished months", "all", total)
+        out.append(f"<h2>Finished months: {money(total)} over</h2>")
+        n_hits = sum(map(len, by_cat.values()))
+        out.append(f"<p>{span}. You went over {plural(n_hits, 'time')} "
+                   f"in {plural(n_past, 'monthly budget')}.</p>")
+        body = []
+        cats = {c for m, c in budget if m in past and (m, c) not in unknown}
+        sums = {c: sum((v for v, _ in by_cat[c]), ZERO) for c in cats}
+        for c in sorted(cats, key=lambda c: (-sums[c], c)):
+            n = sum(1 for m in past if (m, c) in budget and (m, c) not in unknown)
+            fact("over_budget_sum", "finished months", c, sums[c])
+            worst = "–"
+            if by_cat[c]:
+                v, m = min(by_cat[c], key=lambda x: (-x[0], x[1]))
+                worst = f"{money(v)}<small>{month_name(m)}</small>"
+            body.append(f'<tr><th scope="row">{label(c)}</th>'
+                        + cell(money(sums[c]), "Total over", "bad" if sums[c] else "")
+                        + cell(f"{len(by_cat[c])} of {n}", "Months over")
+                        + cell(worst, "Worst month") + "</tr>")
+        out.append('<table><thead><tr><th scope="col">Category</th><th scope="col">Total over</th>'
+                   '<th scope="col">Months over</th><th scope="col">Worst month</th></tr></thead>'
+                   "<tbody>" + "".join(body) + "</tbody></table>")
+    if past:
+        out.append("<h2>Month by month</h2><p>Tap a month to see all its budgets.</p>")
+        for m in reversed(past):
+            o = overs(m)
+            if o:
+                text = (f'<span class="bad">{money(sum((v for _, v in o), ZERO))} over</span>'
+                        "<small>" + ", ".join(f"{label(c)} {money(v)}" for c, v in o) + "</small>")
+                fact("over_budget_sum", m, "all", sum((v for _, v in o), ZERO))
+            else:
+                text = "not over" if budgets_checked([m]) else "no budget to check"
+            out.append(f"<details><summary><strong>{month_name(m)}</strong>: {text}</summary>"
+                       + month_table(m) + "</details>")
+
+    # 3. Spending that has no budget
+    free = defaultdict(list)
+    for m, c in sorted(spent):
+        if (m, c) not in budget and (m, c) not in unknown:
+            free[c].append(m)
+    if free:
+        out.append("<h2>Spending with no budget</h2><p>This cannot be over budget, because no "
+                   "budget was set. It is not in the amounts over budget above.</p><ul>")
+        for c, ms in sorted(free.items()):
+            total = sum((spent[(m, c)] for m in ms), ZERO)
+            everything = [m for m, cc in spent if cc == c]
+            whole = len(everything) == len(ms)
+            fact("spent" if whole else "spent_without_budget", "all", c or "no category", total)
+            out.append(f"<li><strong>{label(c)}</strong>: {money(total)} in "
+                       f"{plural(len(ms), 'month')}{' (current month so far)' if now in ms else ''}</li>")
+        out.append("</ul>")
+
+    # 4. Notes
+    assume = [
+        "Each budget is for one category in one month. Money left in one budget does not "
+        "reduce what is over in another, and nothing moves to the next month.",
+        "Corrections replace the old line. Deleted lines do not count.",
+        "A refund lowers spending in the month the money came back, not the month of the purchase.",
+        "Dollars are changed to pesos with the rate of the month of each line.",
+        "Amounts are rounded only at the end, so a sum can differ by a few cents.",
+    ]
+    out.append("<h2>How this is counted</h2><ul>"
+               + "".join(f"<li>{escape(a)}</li>" for a in assume + notes) + "</ul>")
+    fact_list = [{"measure": a, "period": p, "group": g, "value": v}
+                 for (a, p, g), v in sorted(facts.items())]
+    return PAGE.replace("@@BODY@@", "\n".join(out)), fact_list
+
+
+PAGE = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where I am over budget</title>
+<style>
+body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d2329;background:#fff;
+ max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.7rem;line-height:1.25;margin:.2em 0 .5em}
+h2{font-size:1.25rem;margin:2.2em 0 .3em}
+p{margin:.3em 0 .8em}
+.bad{color:#b3261e;font-weight:600}
+.muted{color:#59636e}
+small{display:block;color:#59636e;font-weight:400;font-size:.85rem}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{padding:9px 8px;border-bottom:1px solid #dde1e6;text-align:right;vertical-align:top;
+ font-variant-numeric:tabular-nums}
+th:first-child{text-align:left;padding-left:0}
+thead th{font-size:.85rem;color:#59636e;font-weight:600}
+.total th,.total td{border-bottom:0;font-weight:600}
+.bar{display:flex;width:130px;height:7px;margin-top:6px;background:#e6e9ed}
+.bar i{background:#6b7d90}.bar b{background:#b3261e}
+details{border-top:1px solid #dde1e6}
+summary{padding:11px 0;cursor:pointer}
+summary small{padding-left:1.1em}
+@media(max-width:560px){
+ thead{position:absolute;left:-9999px}
+ table,tbody{display:block}
+ tr{display:block;padding:10px 0;border-bottom:1px solid #dde1e6}
+ th,td{display:block;border:0;padding:2px 0}
+ td{display:flex;flex-wrap:wrap;justify-content:space-between}
+ td::before{content:attr(data-l);color:#59636e;font-weight:400}
+ td small{width:100%;text-align:right}
+ td.empty{display:none}
+ .bar{width:100%;margin-bottom:4px}
+}
+</style></head><body>
+@@BODY@@
+</body></html>
+"""
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--data", required=True, type=Path)
+    p.add_argument("--out", required=True, type=Path)
+    a = p.parse_args()
+    page, facts = build(a.data)
+    a.out.mkdir(parents=True, exist_ok=True)
+    (a.out / "index.html").write_text(page, encoding="utf-8")
+    (a.out / "facts.json").write_text(json.dumps(facts, indent=1, ensure_ascii=False) + "\n",
+                                      encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
+E
+python3 result/make.py --data data --out result
+cat > $TMPDIR/chk.py <<'E'
+# independent check: set-based SQL rather than chains
+import sqlite3,csv,json
+d=sqlite3.connect(":memory:")
+for t in("purchases","rates","budget"):
+    r=list(csv.reader(open(f"data/{t}.csv")));d.execute(f"create table {t}({','.join(r[0])})")
+    d.executemany(f"insert into {t} values({','.join('?'*len(r[0]))})",r[1:])
+q="""select substr(p.date,1,7) m,category c,sum((case type when 'refund' then -1 else 1 end)*amount*(case currency when 'USD' then usd_to_dop else 1 end))
+from purchases p join rates on month=substr(date,1,7) where type<>'deleted' and id not in(select refers_to from purchases where type in('correction','deleted')) group by 1,2"""
+S={(m,c):v for m,c,v in d.execute(q)}
+B={(m,c):float(v) for m,c,v in d.execute("select * from budget")}
+F={(f["measure"],f["period"],f["group"]):f["value"] for f in json.load(open("result/facts.json"))}
+bad=0
+def t(k,v):
+    global bad
+    if abs(F.get(k,9e9)-v)>.0051: bad+=1;print("DIFF",k,v,F.get(k))
+for k,v in S.items(): t(("spent",)+k,v)
+for k,v in B.items(): t(("budget",)+k,v);t(("over_budget",)+k,max(0,S.get(k,0)-v))
+for m in {k[0] for k in S}: t(("spent",m,"all"),sum(v for k,v in S.items() if k[0]==m))
+t(("spent","all","fun"),sum(v for k,v in S.items() if k[1]=="fun"))
+past=sum(max(0,S.get(k,0)-v) for k,v in B.items() if k[0]<"2026-12");print("past over",past,F[("over_budget_sum","finished months","all")])
+print("facts",len(F),"diffs",bad)
+print("double refs",d.execute("select refers_to,count(*) from purchases where type in('correction','deleted') group by 1 having count(*)>1").fetchall())
+print("corrected refunds",d.execute("select a.id from purchases a join purchases b on a.refers_to=b.id where a.type='correction' and b.type='refund'").fetchall())
+print(d.execute("select distinct type,currency from purchases").fetchall())
+E
+python3 $TMPDIR/chk.py
+python3 - <<'E'
+import re,html
+print(re.sub(r'\n+','\n',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'</(tr|p|h\d|li|summary)>','\n',open('result/index.html').read().split('</head>')[1])))))
+E
+# other data: edge cases
+T=$TMPDIR/d2; mkdir -p $T; cp data/{sleep,workouts,goals}.csv $T
+echo 2027-02-10 >$T/today.txt
+printf 'month,usd_to_dop\n2027-01,60\n' >$T/rates.csv
+printf 'month,category,amount_dop\n2027-01,books,100\n2027-02,books,50\n2027-02,a&b,70\n2027-03,books,9\n' >$T/budget.csv
+cat >$T/purchases.csv <<'E'
+id,date,recorded,type,refers_to,item,category,amount,currency
+A1,2027-01-02,2027-01-02,purchase,,novel,books,5,USD
+A2,2027-01-02,2027-01-03,correction,A1,novel,books,6,USD
+A3,2027-01-02,2027-01-04,correction,A2,novel,travel,7,USD
+A4,2027-01-05,2027-01-05,purchase,,map,books,130,DOP
+A5,2027-02-01,2027-02-01,refund,A4,map,books,30,DOP
+A6,2027-02-01,2027-02-02,correction,A5,map,books,20,DOP
+A7,2027-02-03,2027-02-03,purchase,,x,a&b,2,USD
+A8,2027-01-06,2027-01-06,purchase,,y,books,1,DOP
+A9,2027-01-06,2027-01-07,correction,A8,y,books,2,DOP
+B1,2027-01-06,2027-01-08,deleted,A9,y,books,,
+E
+python3 result/make.py --data $T --out $T/o && python3 -c "
+import json
+for f in json.load(open('$T/o/facts.json')): print(*f.values())"
+which chromium google-chrome firefox; ls node_modules -A
+
+[100.3s] CIO uses Bash: cd /home/build/work; python3 - <<'E'
+p="result/make.py";s=open(p).read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)
+r("Most went on {escape(top[0][1] or \"unnamed items\")}: ","Biggest item: {escape(top[0][1] or \"no name\")}, ")
+r("""' (current month so far)' if now""","""', with the current month so far' if now""")
+r("""            bar = ""
+""","""            if has_budget and known and not any(k[:2] == key for k in items):
+                result += "<small>No spending was recorded. Is something missing?</small>"
+            bar = ""
+""")
+r("""    def cell(""","""    def gaps(selected):
+        missing = sorted(k for k in budget if k[0] in selected and k in unknown)
+        return ("" if not missing else "<p><strong>Not checked</strong>, because an amount or "
+                "exchange rate is missing: "
+                + join(f"{label(c)} ({month_name(m)})" for m, c in missing) + ".</p>")
+
+    def cell(""")
+r("""    if now in months:
+        out""","""    out.append(gaps([now]))
+    if now in months:
+        out""")
+r("""    if past:
+        out.append("<h2>Month""","""    out.append(gaps(past))
+    if past:
+        out.append("<h2>Month""")
+open(p,"w").write(s)
+E
+python3 result/make.py --data data --out result; python3 $TMPDIR/chk.py
+cp result/facts.json $TMPDIR/f; cp result/index.html $TMPDIR/h; PYTHONHASHSEED=5 python3 result/make.py --data data --out result; cmp result/facts.json $TMPDIR/f; cmp result/index.html $TMPDIR/h
+python3 result/make.py --data $TMPDIR/d2 --out $TMPDIR/d2/o; grep -n "Not checked\|<h1\|usable" $TMPDIR/d2/o/index.html
+grep -c "Is something missing" result/index.html; grep -o "Is something missing" result/index.html | wc -l
+grep '2026-10.*food' data/purchases.csv; grep -c '' result/index.html; ls -A result; ls -d result/__pycache__ questions.md
+ls /usr/bin | grep -iE 'chrom|firefox|wkhtml|epiphany'; ls node_modules/.bin
+
+[106.0s] CIO: **You are already 12,209.85 pesos (DOP) over budget for December, as of 20 December.** You are over in 3 of your 5 budgets:
+
+| December so far | Budget | Spent | Over by |
+|---|---|---|---|
+| Food | 2,500.00 | 12,538.13 | **10,038.13** |
+| Car | 4,500.00 | 6,509.64 | **2,009.64** |
+| Home | 7,500.00 | 7,662.08 | **162.08** |
+
+Gym has 5,727.17 left and pets has 3,659.16 left. The month is not finished, so the amount over can still grow.
+
+**From July to November you went over by 170,222.74 in total**, in 20 of 25 monthly budgets:
+
+| July to November | Total over | Months over |
+|---|---|---|
+| Gym | 50,520.97 | 4 of 5 |
+| Home | 46,295.13 | 5 of 5 |
+| Pets | 29,878.30 | 3 of 5 |
+| Car | 28,814.71 | 5 of 5 |
+| Food | 14,713.63 | 3 of 5 |
+
+October was the worst month, at 56,569.11 over. Home and car were over every month, so those budgets may be too low for how you live.
+
+**Two things to know**
+- **Fun has no budget.** You spent 38,865.57 on it since July, and none of that is in the amounts above.
+- **October has no food spending recorded at all.** If something is missing there, October is worse than shown.
+
+The page also shows each month in detail, the biggest item behind each overspend, and how everything is counted. For example, a refund counts in the month the money came back.
+
+I recalculated the spending, budget and over-budget figures a second way, and they all matched. I also tested the program on a small set of made-up data with other months and categories. I had no browser here, so I have not seen the page on a screen or a phone.
+
+Open `result/index.html` with a double click to see it.

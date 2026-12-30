@@ -1,0 +1,560 @@
+[1.9s] CIO uses Bash: cat data/data-guide.md house-rules.md; ls -laR . | head -60; wc data/*; for f in data/*; do echo "== $f"; head -15 "$f"; done
+
+[5.0s] CIO uses Bash: cat data/budget.csv; grep -vE ',purchase,' data/purchases.csv; tail -30 data/purchases.csv; cut -d, -f4,7,9 data/purchases.csv | sort | uniq -c; cut -c1-200 data/purchases.csv | awk -F, 'NR>1{print substr($2,1,7),substr($3,1,7)}' | sort | uniq -c; cut -d, -f1 data/purchases.csv | sort | uniq -d; awk -F, 'NF!=9 || $8<=0' data/purchases.csv; file data/*
+awk -F, 'NR==FNR{l[$1]=$0;next} $5!=""{print $0"  <<  "l[$5]}' data/purchases.csv data/purchases.csv
+
+[22.1s] CIO: The data is clear enough that I don't need to ask you anything. I'll calculate the figures independently first, then write the plan answers.
+
+[26.5s] CIO uses Bash: cat > $TMPDIR/check.py <<'E'
+# independent check: walk forward, cancel by id (different method from make.py)
+import csv,sys
+from collections import defaultdict
+from decimal import Decimal as D
+d=sys.argv[1]
+R=lambda f:list(csv.DictReader(open(f"{d}/{f}")))
+rate={r['month']:D(r['usd_to_dop']) for r in R('rates.csv')}
+p=R('purchases.csv'); gone={r['refers_to'] for r in p if r['type'] in('correction','deleted')}
+s=defaultdict(D)
+for r in p:
+    if r['id'] in gone or r['type']=='deleted': continue
+    v=D(r['amount'])*(rate[r['date'][:7]] if r['currency']=='USD' else 1)
+    s[r['date'][:7],r['category']]+= -v if r['type']=='refund' else v
+b={(r['month'],r['category']):D(r['amount_dop']) for r in R('budget.csv')}
+if __name__=='__main__':
+    for k in sorted(set(s)|set(b)):
+        print(*k,round(s[k],2),b.get(k),round(max(D(0),s[k]-b[k]),2) if k in b else 'no budget')
+    for m in sorted({k[0] for k in b}):print(m,'total over',round(sum(max(D(0),s[k]-b[k]) for k in b if k[0]==m),2),'net',round(sum(s[k]-b[k] for k in b if k[0]==m),2))
+    for c in sorted({k[1] for k in b}):print(c,[str(round(max(D(0),s[k]-b[k]),2)) for k in sorted(b) if k[1]==c])
+    print('all',round(sum(s.values()),2))
+E
+python3 $TMPDIR/check.py data
+
+[96.1s] CIO uses Bash: mkdir -p result; cat > answers-1.md <<'E'
+# Answers before the build: the objective and the plan
+
+Objective: "show me where I am over budget and by how much."
+Plan: one page. On top, the categories over budget this month so far, with the amount. Then the finished months, by category and by month. Then the detail for each month. No question to the CEO is needed.
+
+## CFO
+- **One currency, right rate?** Everything goes to DOP. A US dollar line uses the rate of the month of its own date; a refund uses the month of the refund, not of the purchase. If a rate is missing, the amount is shown as "cannot be calculated", not guessed.
+- **Corrections, deleted lines, refunds, double counting?** Each purchase and all lines that refer to it form one chain; only the last word counts. One July line is corrected twice (P0005, P0006, P0168), so chains must be followed. A November purchase is corrected in December and must stay in November. Refunds are separate negative amounts: 9 of them, some in a later month than the purchase.
+- **Current month?** December has data to the 20th. It gets its own block, "so far". It is not added to the finished months. It is compared only with its own budget. An amount already over is a fact, but "within budget" is not yet final. No forecast: buying is too irregular.
+- **Missing budget?** "fun" never has a budget. It is shown as "no budget", with what was spent, and is never counted as over or as zero.
+- **Do parts add up?** Total over = sum of the categories that are over. Money left in one category does not cancel this; that must be said. I check with a second program that uses another method.
+- **Numbers that matter most?** (1) over so far this month: 12,209.85, of which food is 10,038.13; (2) gym over 50,521.07 in five finished months, the largest; (3) car and home are over in all five finished months.
+
+## CMO
+- **Question and ten seconds?** "Where, and by how much?" The top must give the total and the category names with amounts, largest first.
+- **Measure defined and right?** Over budget = spent minus budget, 0 if below. It is right for the question. Percent alone would mislead with small budgets, so amounts lead.
+- **Enough days? Link or cause?** Five finished months are enough to say "over in 5 of 5", not to explain why. The page can name the largest item in a category but gives no cause.
+- **Missing days?** Sleep has gaps but is not used here. Food in October has no purchases at all: this may be a real zero or missing records, so the page must say it.
+- **Fair comparison, right chart?** Finished months only with finished months. Sorted horizontal bars for the categories; a table for month by category.
+- **What can go?** Sleep, workouts, goals, trends, forecasts, pie charts, a full list of purchases.
+
+## Decision
+All of these go into the build. Percent over is left out.
+E
+cat > result/make.py <<'E'
+#!/usr/bin/env python3
+"""Budget page. Usage: python3 make.py --data <data folder> --out <folder>"""
+import argparse
+import calendar
+import csv
+import json
+from collections import defaultdict
+from datetime import date
+from decimal import Decimal, ROUND_HALF_UP
+from html import escape
+from pathlib import Path
+
+ZERO = Decimal(0)
+MONTHS = ("January February March April May June July August September "
+          "October November December").split()
+
+
+def cents(x):
+    return x.quantize(Decimal("0.01"), ROUND_HALF_UP) + ZERO  # + ZERO: no "-0.00"
+
+
+def money(x):
+    return "cannot be calculated" if x is None else f"{cents(x):,.2f}"
+
+
+def month_name(m):
+    return f"{MONTHS[int(m[5:7]) - 1]} {m[:4]}"
+
+
+def join(words):
+    words = [escape(w) for w in words]
+    return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
+
+
+def plural(n, one, many):
+    return f"{n} {one if n == 1 else many}"
+
+
+def rows(folder, name):
+    with open(folder / name, encoding="utf-8-sig", newline="") as f:
+        return [{k: (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(f)]
+
+
+def valid_lines(lines, problems):
+    """Follow each chain of corrections; only its last line counts."""
+    by_id = {r["id"]: r for r in lines}
+
+    def root_of(r):
+        depth, seen = 0, {r["id"]}
+        while r["type"] in ("correction", "deleted"):
+            r = by_id.get(r["refers_to"])
+            if r is None or r["id"] in seen:
+                return None, depth
+            seen.add(r["id"])
+            depth += 1
+        return r["id"], depth
+
+    chains = defaultdict(list)
+    for pos, r in enumerate(lines):
+        root, depth = root_of(r)
+        if root is None:
+            problems.append(f"Line {r['id']} changes a line that does not exist. It is not counted.")
+            continue
+        chains[root].append((r["recorded"], depth, pos, r))
+    for root, chain in chains.items():
+        last = max(chain, key=lambda c: c[:3])[3]
+        if last["type"] != "deleted":
+            # a corrected refund is still a refund
+            yield last, (-1 if by_id[root]["type"] == "refund" else 1)
+
+
+def load(folder):
+    problems = []
+    today = date.fromisoformat((folder / "today.txt").read_text(encoding="utf-8-sig").strip())
+    rates = {r["month"]: Decimal(r["usd_to_dop"]) for r in rows(folder, "rates.csv") if r["usd_to_dop"]}
+    budget = {}
+    for r in rows(folder, "budget.csv"):
+        key = (r["month"], r["category"])
+        if key in budget:
+            problems.append(f"There are two budgets for {key[1]} in {month_name(key[0])}. The last one is used.")
+        if r["amount_dop"]:
+            budget[key] = Decimal(r["amount_dop"])
+    spent = defaultdict(Decimal)   # (month, category) -> exact DOP, None if unknown
+    items = defaultdict(Decimal)   # (month, category, item) -> exact DOP
+    for r, sign in valid_lines(rows(folder, "purchases.csv"), problems):
+        month, key = r["date"][:7], (r["date"][:7], r["category"])
+        if r["date"] > today.isoformat():
+            problems.append(f"Line {r['id']} has a date after today. It is not counted.")
+            continue
+        rate = Decimal(1) if r["currency"] == "DOP" else rates.get(month) if r["currency"] == "USD" else None
+        if rate is None or not r["amount"]:
+            problems.append(f"Line {r['id']} has no usable amount or exchange rate, so "
+                            f"{r['category']} in {month_name(month)} cannot be calculated.")
+            spent[key] = None
+            continue
+        value = sign * Decimal(r["amount"]) * rate
+        items[(month, r["category"], r["item"])] += value
+        if spent[key] is not None:
+            spent[key] += value
+    return today, budget, dict(spent), items, problems
+
+
+CSS = """
+:root{color-scheme:light}*{box-sizing:border-box}
+body{margin:0;background:#f5f5f2;color:#1d2529;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.2rem;margin:0 0 6px}p{margin:6px 0}
+section{background:#fff;border:1px solid #dcdeda;border-radius:8px;padding:18px;margin:16px 0}
+.big{font-size:2.3rem;font-weight:700;line-height:1.15;margin:6px 0}.over{color:#a92a1b;font-weight:600}
+.big.over{font-weight:700}.soft{color:#59646a;font-size:.92rem}
+.row{padding:10px 0;border-top:1px solid #e8e9e5}.line{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.bar{height:10px;background:#c0503f;border-radius:2px;margin:5px 0;min-width:2px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.92rem}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid #e8e9e5;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}thead th{color:#59646a;font-weight:600}
+tr.sum td{font-weight:700;border-top:2px solid #b9beb9}summary{cursor:pointer;padding:9px 0;font-weight:600}
+ul{padding-left:20px;margin:6px 0}
+"""
+
+
+def build(folder):
+    today, budget, spent, items, problems = load(folder)
+    now = today.isoformat()[:7]
+    facts = {}
+
+    def note(measure, period, group, value):
+        if value is not None:
+            facts[(measure, period, group)] = float(cents(value))
+        return money(value)
+
+    def get_spent(m, c):
+        return spent.get((m, c), ZERO)
+
+    def over(m, c):
+        """None when it cannot be calculated. Call only where a budget exists."""
+        s = get_spent(m, c)
+        return None if s is None else max(ZERO, s - budget[m, c])
+
+    def total(values):
+        values = list(values)
+        return None if None in values else sum(values, ZERO)
+
+    def budgeted(m):
+        return sorted(c for mm, c in budget if mm == m)
+
+    def ranked(m):
+        return sorted(budgeted(m), key=lambda c: (-(over(m, c) or ZERO), c))
+
+    def unbudgeted(m):
+        return sorted(c for mm, c in spent if mm == m and (m, c) not in budget)
+
+    months = sorted({m for m, _ in [*budget, *spent] if m <= now} | {now})
+    done = [m for m in months if m < now]
+    done_b = [m for m in done if budgeted(m)]
+    days = calendar.monthrange(today.year, today.month)[1]
+    day_name = f"{today.day} {month_name(now)}"
+    out = []
+    add = out.append
+
+    # ---- this month
+    add("<h1>Where you are over budget</h1>")
+    add(f'<p class="soft">All amounts are in Dominican pesos (DOP). Data up to {day_name}.</p>')
+    add(f"<section><h2>This month so far: {month_name(now)}</h2>")
+    cats = ranked(now)
+    hot = [c for c in cats if over(now, c)]
+    unknown = [c for c in cats if over(now, c) is None]
+    left = days - today.day
+    if not cats:
+        add("<p><b>No budget is set for this month</b>, so nothing can be over budget.</p>")
+    else:
+        t = total(over(now, c) for c in cats)
+        if t is None:
+            add('<p class="big">Total cannot be calculated</p>')
+        elif hot:
+            add(f'<p class="big over">{money(t)} over</p>')
+        else:
+            add('<p class="big">Not over budget</p>')
+        if hot:
+            add(f"<p>You are already over in <b>{join(hot)}</b>: "
+                f"{len(hot)} of {plural(len(cats), 'category', 'categories')} with a budget.</p>")
+        add(f'<p class="soft">The month is not finished: {today.day} of {days} days, '
+            f"{plural(left, 'day', 'days')} left. The budgets are for the full month.</p>")
+        top = max([over(now, c) for c in hot], default=ZERO)
+        for c in hot:
+            o = over(now, c)
+            add(f'<div class="row"><div class="line"><span>{escape(c)}</span>'
+                f'<span class="over">{note("over_budget", now, c, o)} over</span></div>'
+                f'<div class="bar" style="width:{float(o / top * 100):.1f}%"></div>'
+                f'<div class="soft">Spent {note("spent", now, c, get_spent(now, c))}, '
+                f'budget {note("budget", now, c, budget[now, c])}.')
+            best = min(((-v, i) for (m, cc, i), v in items.items() if (m, cc) == (now, c)), default=None)
+            if best:
+                add(f"Largest item: {escape(best[1])}, {money(-best[0])}.")
+            add("</div></div>")
+        for c in unknown:
+            add(f'<div class="row">{escape(c)}: cannot be calculated. See the notes below.</div>')
+        cool = [c for c in cats if c not in hot and c not in unknown]
+        if cool:
+            add('<div class="row"><b>Not over so far</b><ul>')
+            for c in cool:
+                note("over_budget", now, c, ZERO)
+                add(f"<li>{escape(c)}: {money(budget[now, c] - get_spent(now, c))} left "
+                    f'(spent {note("spent", now, c, get_spent(now, c))}, '
+                    f'budget {note("budget", now, c, budget[now, c])})</li>')
+            add("</ul></div>")
+    if unbudgeted(now):
+        add('<div class="row"><b>No budget set</b>, so it cannot be over or under<ul>')
+        for c in unbudgeted(now):
+            add(f'<li>{escape(c)}: spent {note("spent", now, c, get_spent(now, c))}</li>')
+        add("</ul></div>")
+    add("</section>")
+
+    # ---- finished months by category
+    if done_b:
+        span = month_name(done_b[0]) if len(done_b) == 1 else f"{month_name(done_b[0])} to {month_name(done_b[-1])}"
+        stats = []
+        for c in sorted({c for m in done_b for c in budgeted(m)}):
+            ms = [m for m in done_b if (m, c) in budget]
+            stats.append((c, total(over(m, c) for m in ms), sum(1 for m in ms if over(m, c)), len(ms)))
+        stats.sort(key=lambda s: (-(s[1] or ZERO), s[0]))
+        grand = total(s[1] for s in stats)
+        n = len(done_b)
+        add(f"<section><h2>Finished months: {span}</h2>")
+        add(f'<p class="big{" over" if grand else ""}">'
+            + ("Total cannot be calculated" if grand is None else f"{money(grand)} over") + "</p>")
+        add(f"<p>This is the total for {plural(n, 'finished month', 'finished months')}. This month is not in it.</p>")
+        always = [s[0] for s in stats if s[2] == s[3] == n]
+        if always and n > 1:
+            add(f"<p><b>Over in every finished month: {join(always)}.</b> "
+                "For these, the spending or the budget has to change.</p>")
+        top = max((s[1] or ZERO for s in stats), default=ZERO)
+        for c, o, k, of in stats:
+            add(f'<div class="row"><div class="line"><span>{escape(c)}</span>'
+                f'<span{" class=over" if o else ""}>{money(o)}{"" if o is None else " over"}</span></div>')
+            if o:
+                add(f'<div class="bar" style="width:{float(o / top * 100):.1f}%"></div>')
+            add(f'<div class="soft">Over in {k} of {plural(of, "month", "months")} with a budget.</div></div>')
+        add("</section>")
+
+    # ---- month by category
+    show = [m for m in reversed(months) if budgeted(m)]
+    if show:
+        cols = sorted({c for m in show for c in budgeted(m) + unbudgeted(m)})
+        add("<section><h2>How much over, month by month</h2>")
+        add('<p class="soft">0.00 means not over budget. "No budget" means no budget was set.</p>')
+        add('<div class="scroll"><table><thead><tr><th>Month</th><th>Total over</th>'
+            + "".join(f"<th>{escape(c)}</th>" for c in cols) + "</tr></thead><tbody>")
+        for m in show:
+            t = total(over(m, c) for c in budgeted(m))
+            add(f"<tr><td>{month_name(m)}{' (so far)' if m == now else ''}</td><td><b>{money(t)}</b></td>")
+            for c in cols:
+                if (m, c) in budget:
+                    o = over(m, c)
+                    add(f'<td{" class=over" if o else ""}>{note("over_budget", m, c, o)}</td>')
+                else:
+                    add('<td class="soft">no budget</td>')
+            add("</tr>")
+        add("</tbody></table></div></section>")
+
+    # ---- detail
+    add("<section><h2>Spent and budget for each month</h2><p class=\"soft\">Tap a month to open it.</p>")
+    for m in reversed(months):
+        add(f"<details><summary>{month_name(m)}{' (so far, not finished)' if m == now else ''}</summary>"
+            '<div class="scroll"><table><thead><tr><th>Category</th><th>Spent</th><th>Budget</th><th>Over</th>'
+            "</tr></thead><tbody>")
+        for c in ranked(m):
+            o = over(m, c)
+            add(f'<tr><td>{escape(c)}</td><td>{note("spent", m, c, get_spent(m, c))}</td>'
+                f'<td>{note("budget", m, c, budget[m, c])}</td>'
+                f'<td{" class=over" if o else ""}>{note("over_budget", m, c, o)}</td></tr>')
+        for c in unbudgeted(m):
+            add(f'<tr><td>{escape(c)}</td><td>{note("spent", m, c, get_spent(m, c))}</td>'
+                '<td class="soft">no budget</td><td class="soft">no budget</td></tr>')
+        everything = total(v for (mm, _), v in spent.items() if mm == m)
+        t = total(over(m, c) for c in budgeted(m)) if budgeted(m) else None
+        add(f'<tr class="sum"><td>All</td><td>{note("spent", m, "all", everything)}</td><td></td>'
+            f'<td>{money(t) if budgeted(m) else "no budget"}</td></tr></tbody></table></div></details>')
+    add("</section>")
+
+    # ---- notes
+    add("<section><h2>How this is calculated</h2><ul>")
+    add("<li>Over budget is what you spent minus the budget. It is 0.00 when you spent less.</li>")
+    add("<li>A total over budget adds only the categories that are over. "
+        "Money left in one category does not pay for another.</li>")
+    add("<li>Corrections replace the old line, and deleted lines do not count. "
+        "A corrected purchase stays in the month of the purchase.</li>")
+    add("<li>A refund lowers the spending of the month when the money came back.</li>")
+    add("<li>Dollars are changed to pesos with the rate of the month of each line.</li>")
+    add("<li>Amounts are rounded only at the end, so a total can differ by 0.01 or 0.02 from its parts.</li>")
+    empty = [(m, c) for m in done for c in budgeted(m) if (m, c) not in spent]
+    if empty:
+        add("<li><b>Please check:</b> there is a budget but no purchase at all for "
+            + join([f"{c} in {month_name(m)}" for m, c in empty])
+            + ". It counts as 0.00 spent. If purchases are missing, the real amount is higher.</li>")
+    for p in problems:
+        add(f"<li><b>Problem in the data:</b> {escape(p)}</li>")
+    add("</ul></section>")
+
+    page = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            f"<title>Where you are over budget</title><style>{CSS}</style></head><body><main>\n"
+            + "\n".join(out) + "\n</main></body></html>\n")
+    listing = [{"measure": k[0], "period": k[1], "group": k[2], "value": v} for k, v in sorted(facts.items())]
+    return page, listing
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Make the budget page.")
+    ap.add_argument("--data", required=True, type=Path)
+    ap.add_argument("--out", required=True, type=Path)
+    a = ap.parse_args()
+    page, listing = build(a.data)
+    a.out.mkdir(parents=True, exist_ok=True)
+    (a.out / "index.html").write_text(page, encoding="utf-8")
+    (a.out / "facts.json").write_text(json.dumps(listing, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
+E
+python3 result/make.py --data data --out result
+cat > $TMPDIR/cmp.py <<'E'
+import sys,json,re,html
+sys.argv=[sys.argv[0],*sys.argv[1:]]
+from check import s,b,D
+from decimal import ROUND_HALF_UP
+q=lambda x:float(D(x).quantize(D('0.01'),ROUND_HALF_UP))
+f=json.load(open(sys.argv[2]+'/facts.json'));t=re.sub('<[^>]+>',' ',open(sys.argv[2]+'/index.html').read())
+bad=0
+for x in f:
+    k=(x['period'],x['group'])
+    if x['measure']=='spent': e=s.get(k,D(0)) if k[1]!='all' else sum(v for kk,v in s.items() if kk[0]==k[0])
+    elif x['measure']=='budget': e=b[k]
+    else: e=max(D(0),s[k]-b[k])
+    if q(e)!=x['value'] or f"{x['value']:,.2f}" not in t: bad+=1;print('BAD',x,q(e))
+print(len(f),'facts, bad',bad)
+E
+python3 $TMPDIR/cmp.py data result
+python3 -c "
+import re;print(re.sub(r'\n\s*\n+','\n',re.sub('<[^>]+>',' ',re.sub('<style>.*?</style>','',open('result/index.html').read(),flags=re.S)))[:5000])"
+which chromium google-chrome firefox; ls node_modules ~/.cache/ms-playwright 2>/dev/null
+
+[96.3s] error: Exit code 2
+102 facts, bad 0
+ 
+     Where you are over budget    
+ Where you are over budget 
+ All amounts are in Dominican pesos (DOP). Data up to 20 December 2026. 
+  This month so far: December 2026 
+ 12,209.85 over 
+ You are already over in  food, car and home : 3 of 5 categories with a budget. 
+ The month is not finished: 20 of 31 days, 11 days left. The budgets are for the full month. 
+   food  10,038.13 over     Spent 12,538.13, budget 2,500.00.
+Largest item: dinner, 8,616.28.
+   car  2,009.64 over     Spent 6,509.64, budget 4,500.00.
+Largest item: fuel, 3,380.35.
+   home  162.08 over     Spent 7,662.08, budget 7,500.00.
+Largest item: lamp, 7,662.08.
+  Not over so far  
+ gym: 5,727.17 left (spent 2,272.83, budget 8,000.00) 
+ pets: 3,659.16 left (spent 2,840.84, budget 6,500.00) 
+  No budget set , so it cannot be over or under 
+ fun: spent 5,173.65 
+  Finished months: July 2026 to November 2026 
+ 170,222.74 over 
+ This is the total for 5 finished months. This month is not in it. 
+  Over in every finished month: home and car.  For these, the spending or the budget has to change. 
+   gym  50,520.96 over  
+ Over in 4 of 5 months with a budget.  
+   home  46,295.14 over  
+ Over in 5 of 5 months with a budget.  
+   pets  29,878.30 over  
+ Over in 3 of 5 months with a budget.  
+   car  28,814.71 over  
+ Over in 5 of 5 months with a budget.  
+   food  14,713.63 over  
+ Over in 3 of 5 months with a budget.  
+  How much over, month by month 
+ 0.00 means not over budget. "No budg
+
+[110.2s] CIO uses Bash: sed -i 's/50,521.07/50,520.96/' answers-1.md
+python3 - <<'E'
+p='result/make.py';t=open(p).read()
+def r(a,b):
+    global t
+    assert t.count(a)==1,a
+    t=t.replace(a,b)
+r("""        return None if s is None else max(ZERO, s - budget[m, c])
+""","""        if s is None:
+            return None
+        o = s - budget[m, c]
+        return o if cents(o) > 0 else ZERO
+""")
+r("can differ by 0.01 or 0.02 from its parts","can differ by a few cents from its parts")
+open(p,'w').write(t)
+E
+python3 result/make.py --data data --out result && python3 $TMPDIR/cmp.py data result
+A=$TMPDIR/a; B=$TMPDIR/b; mkdir -p $A $B
+echo 2027-02-28 >$A/today.txt
+printf 'month,usd_to_dop\n2027-01,60\n' >$A/rates.csv
+printf 'month,category,amount_dop\n2027-01,"R&D <x>",100\n2027-01,trips,50\n2027-02,trips,500\n2027-02,books,10\n2027-03,trips,9\n' >$A/budget.csv
+cat >$A/purchases.csv <<'E'
+id,date,recorded,type,refers_to,item,category,amount,currency
+A1,2027-01-02,2027-01-02,purchase,,x,"R&D <x>",10,USD
+A3,2027-01-02,2027-01-03,correction,A2,x,"R&D <x>",5,USD
+A2,2027-01-02,2027-01-03,correction,A1,x,"R&D <x>",7,USD
+A4,2027-01-05,2027-01-05,purchase,,y,trips,90,DOP
+A5,2027-01-06,2027-01-06,correction,A4,y,trips,80,DOP
+A6,2027-01-07,2027-01-07,deleted,A5,y,trips,,
+A7,2027-01-08,2027-01-08,refund,A1,x,"R&D <x>",50,DOP
+A8,2027-01-09,2027-01-09,correction,A7,x,"R&D <x>",60,DOP
+A9,2027-02-09,2027-02-09,purchase,,b,books,3,USD
+B1,2027-02-09,2027-02-09,purchase,,t,trips,400,DOP
+E
+cp $A/* $B/; head -1 $A/budget.csv >$B/budget.csv
+for d in $A $B; do python3 result/make.py --data $d --out $d/out && cat $d/out/facts.json | tr -d '\n'; echo; python3 -c "
+import re,sys;print(re.sub(r'\s*\n\s*','\n',re.sub('<[^>]+>',' ',re.sub('<style>.*?</style>','',open(sys.argv[1]).read(),flags=re.S))))" $d/out/index.html|head -60; done
+PYTHONHASHSEED=5 python3 result/make.py --data data --out $TMPDIR/r2 && diff -r $TMPDIR/r2/index.html result/index.html && diff $TMPDIR/r2/facts.json result/facts.json && echo same
+grep -nE '2026|food|gym|http' result/make.py; ls result
+python3 - <<'E'
+from html.parser import HTMLParser
+st=[]
+class P(HTMLParser):
+    def handle_starttag(s,t,a):
+        if t!='meta': st.append(t)
+    def handle_endtag(s,t): assert st.pop()==t,(t,s.getpos())
+P().feed(open('result/index.html').read()); print('html balanced',st)
+E
+
+[115.6s] CIO: Edge cases behave correctly. Now the draft review, plus the two changes that come out of it.
+
+[124.4s] CIO uses Bash: cat > answers-2.md <<'E'
+# Answers about the draft
+
+## CFO
+- **One currency, right rate?** Yes. All 102 facts match a second program that uses another method. A test with a missing rate shows "cannot be calculated" and leaves the number out of facts.json.
+- **Corrections, deleted lines, refunds, double counting?** Yes. Tests also passed for a correction of a correction in the wrong file order, a deleted correction and a corrected refund.
+- **Current month?** Marked "so far", with 20 of 31 days. It is not in the total of the finished months. "Not over so far" does not promise the final result.
+- **Missing budget?** "fun" says "no budget" everywhere and has no budget or over_budget fact.
+- **Do parts add up?** Yes: by month and by category the finished months both give 170,222.74. Shown parts can differ by a cent because rounding is at the end; the page says so.
+- **Numbers that matter most?** 12,209.85 over this month, 10,038.13 of it food; gym 50,520.96 over in the finished months. All stand near the top.
+
+## CMO
+- **Ten seconds?** Yes. Total, then category names, then amounts, largest first.
+- **Measure defined and right?** Yes, in the notes. The rule that money left does not cancel an overspend is there too.
+- **Enough days? Link or cause?** "Over in 5 of 5" is a count, not a cause. "Largest item" only says where the money went.
+- **Missing days?** The warning about food in October was only at the bottom, but the 0.00 is in the monthly table. **Change:** put the warning next to the table. **Change:** say "no purchase that counts", because deleted purchases may exist.
+- **Fair comparison, right chart?** Bars are sorted and start at zero. The two bar groups have different scales, but they are in separate blocks and every bar has its number.
+- **What can go?** The detail tables are folded away. Nothing else is removed.
+
+Not tested: how the page looks in a real browser, because none is available here. The HTML structure was checked.
+E
+python3 - <<'E'
+p='result/make.py';t=open(p).read()
+def r(a,b):
+    global t
+    assert t.count(a)==1,a
+    t=t.replace(a,b)
+blk=t[t.index("    empty = [(m, c)"):t.index("    for p in problems:")]
+t=t.replace(blk,"")
+blk=blk.replace("no purchase at all for","no purchase that counts for").replace('"<li><b>','"<p><b>').replace("higher.</li>","higher.</p>")
+blk="".join("    "+l+"\n" for l in blk.splitlines())
+r('''        add("</tbody></table></div></section>")
+''','''        add("</tbody></table></div>")
+'''+blk+'''        add("</section>")
+''')
+open(p,'w').write(t)
+E
+python3 result/make.py --data data --out result && python3 $TMPDIR/cmp.py data result
+for d in a b; do python3 result/make.py --data $TMPDIR/$d --out $TMPDIR/$d/out && echo ok; done
+grep -n "Please check" -A1 result/index.html; ls -a result
+
+[129.9s] CIO: **You are 12,209.85 DOP over budget so far this month** (1–20 December), in three of your five categories with a budget:
+
+| Category | Over (DOP) | Spent (DOP) | Budget (DOP) |
+|---|---|---|---|
+| food | **10,038.13** | 12,538.13 | 2,500.00 |
+| car | **2,009.64** | 6,509.64 | 4,500.00 |
+| home | **162.08** | 7,662.08 | 7,500.00 |
+
+Gym and pets are not over so far, but there are 11 days left. Most of the food spending is dinners: 8,616.28.
+
+**From July to November you went 170,222.74 DOP over in total:**
+
+| Category | Over (DOP) | Months over |
+|---|---|---|
+| gym | 50,520.96 | 4 of 5 |
+| home | 46,295.14 | 5 of 5 |
+| pets | 29,878.30 | 3 of 5 |
+| car | 28,814.71 | 5 of 5 |
+| food | 14,713.63 | 3 of 5 |
+
+These totals add up only the overspending. Money left in one category does not cancel it in another.
+
+**What to decide:** home and car went over in every finished month, so either the spending or the budget has to change.
+
+**Two things to know:**
+- **"fun" has no budget**, so it cannot be over. You have spent 5,173.65 on it this month.
+- **October shows no food purchases at all.** If some were not recorded, the real overspending may be higher.
+
+I checked every spending and budget figure with a second, separate calculation, and they all match. I could not view the page in a real browser here, so take a quick look at it on your phone.
+
+Open `result/index.html` for the full page, with every month in detail.

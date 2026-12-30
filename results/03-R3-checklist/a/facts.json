@@ -1,0 +1,92 @@
+[
+ {
+  "measure": "trained_after_bad_night",
+  "period": "all",
+  "group": "all",
+  "value": 12.77
+ },
+ {
+  "measure": "trained_after_other_night",
+  "period": "all",
+  "group": "all",
+  "value": 50.43
+ },
+ {
+  "measure": "workouts",
+  "period": "all",
+  "group": "all",
+  "value": 80
+ },
+ {
+  "measure": "trained_after_bad_night",
+  "period": "2026-07",
+  "group": "all",
+  "value": 12.5
+ },
+ {
+  "measure": "trained_after_other_night",
+  "period": "2026-07",
+  "group": "all",
+  "value": 61.9
+ },
+ {
+  "measure": "trained_after_bad_night",
+  "period": "2026-08",
+  "group": "all",
+  "value": 14.29
+ },
+ {
+  "measure": "trained_after_other_night",
+  "period": "2026-08",
+  "group": "all",
+  "value": 34.78
+ },
+ {
+  "measure": "trained_after_bad_night",
+  "period": "2026-09",
+  "group": "all",
+  "value": 11.11
+ },
+ {
+  "measure": "trained_after_other_night",
+  "period": "2026-09",
+  "group": "all",
+  "value": 61.11
+ },
+ {
+  "measure": "trained_after_bad_night",
+  "period": "2026-10",
+  "group": "all",
+  "value": 12.5
+ },
+ {
+  "measure": "trained_after_other_night",
+  "period": "2026-10",
+  "group": "all",
+  "value": 52.38
+ },
+ {
+  "measure": "trained_after_bad_night",
+  "period": "2026-11",
+  "group": "all",
+  "value": 11.11
+ },
+ {
+  "measure": "trained_after_other_night",
+  "period": "2026-11",
+  "group": "all",
+  "value": 52.63
+ },
+ {
+  "measure": "trained_after_bad_night",
+  "period": "2026-12",
+  "group": "all",
+  "value": 16.67
+ },
+ {
+  "measure": "trained_after_other_night",
+  "period": "2026-12",
+  "group": "all",
+  "value": 38.46
+ }
+]

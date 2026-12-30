@@ -1,0 +1,431 @@
+[2.5s] CIO uses Bash: cd /home/build/work; ls -laR . | grep -v '^c' | head -60; cat data/data-guide.md; cat house-rules.md; for f in $(find data -type f ! -name '*.md'); do echo "== $f"; wc -l $f; head -8 $f; done
+
+[9.1s] CIO uses Bash: cd /home/build/work; cat data/workouts.csv; tail -8 data/sleep.csv; cat > $TMPDIR/x.py <<'E'
+import csv,datetime as D,collections as C
+s=list(csv.DictReader(open('data/sleep.csv')));w=list(csv.DictReader(open('data/workouts.csv')))
+print('dupe sleep',[k for k,v in C.Counter(r['date'] for r in s).items() if v>1]);print('dupe w',[k for k,v in C.Counter(tuple(r.values()) for r in w).items() if v>1])
+print('sorted hrs',sorted(r['hours'] for r in s))
+print('sorted',[r['date'] for r in s]==sorted(r['date'] for r in s),max(r['date'] for r in w))
+S={r['date']:float(r['hours']) for r in s};W=C.Counter(r['date'] for r in w);M=C.Counter()
+for r in w:M[r['date']]+=float(r['minutes'])
+for m in ['']+sorted({d[:7] for d in S}):
+  for n,f in(('bad',lambda h:h<6),('oth',lambda h:h>=6)):
+    d=[x for x in S if x.startswith(m) and f(S[x])];t=[x for x in d if W[x]];print(m or'all',n,len(d),len(t),round(100*len(t)/max(1,len(d)),2),'min/night',sum(M[x] for x in d)/max(1,len(d)), 'per trained',sum(M[x] for x in d)/max(1,len(t)))
+print('unmeasured w',len([d for d in W if d not in S]),'days w',len(W),'n w',len(w))
+for wd in range(7):
+  print(wd,[(sum(1 for x in S if D.date.fromisoformat(x).weekday()==wd and (S[x]<6)==b),sum(1 for x in S if D.date.fromisoformat(x).weekday()==wd and (S[x]<6)==b and W[x])) for b in(True,False)])
+E
+python3 $TMPDIR/x.py
+
+[31.5s] CIO: The data settles this without asking you anything. I'll write the first set of answers, then build.
+
+[77.6s] CIO uses Bash: cd /home/build/work; mkdir -p result; cat > answers-1.md <<'E'
+# Answers before the build
+
+Objective: does the CEO train less after a bad night (under 6 hours)?
+Plan: compare the share of days with a workout after bad nights and after other measured nights. Then check minutes, months and weekdays. No question to the CEO is needed: the guide defines a bad night and "after" (the same date).
+
+## CFO
+- **One currency, right rate?** Does not apply: the question needs no money data. Purchases, rates and budget stay off the page.
+- **Corrections, deleted lines, refunds, nothing counted twice?** The money part does not apply. The double-counting risk is in workouts: 80 workouts fall on 71 days. I count days with at least one workout, not workouts. Sleep has no repeated dates.
+- **Current month marked as not finished?** December stops on the 20th. It gets a mark, and the count of months that agree uses finished months only. Rates, not totals, are compared. Today is also not over: a workout could still come. The guide counts every measured night, so today stays in, and the page also gives the result without it.
+- **Missing budget shown as missing?** No budget here. The same rule for sleep: a missing night is missing, neither bad nor good. A month with no bad nights gets no percent, not 0.
+- **Do parts add up?** Monthly nights must add to 47 bad + 115 other = 162 measured. Workout days: 6 + 58 + 7 without a sleep measure = 71.
+- **Numbers that matter most?** No money decision here. For this decision: 12.77% against 50.43%, and the 47 bad nights.
+
+## CMO
+- **What question, and visible in ten seconds?** "Do I train less after a bad night?" The top line says yes or no, with the two percents and counts under it.
+- **Measure defined and right?** Share of nights followed by a workout on that date. "Less" can also mean shorter, so I add average minutes per day and per training day.
+- **Enough days? Link, not cause?** 47 and 115 nights are enough overall. 6 to 9 bad nights per month are too few to judge one month. An exact chance test decides whether the page may say yes. The page says "link" and names other possible reasons.
+- **Missing days said openly?** Yes: 11 days without a sleep measure, 7 of them with a workout.
+- **Fair comparison, right chart?** Both groups cover the same period. Bad nights may fall more on some weekdays, so I check with the same weekday mix. Two simple bars from zero for the answer; a table by month, because counts are small.
+- **What can be taken away?** Money, sleep goals, kinds of workout, average sleep. None of them helps answer the question.
+
+## What I do with it
+Top answer with two bars; then length, months, weekday check, assumptions. The verdict is worked out from the data, including "cannot tell".
+E
+cat > result/make.py <<'E'
+#!/usr/bin/env python3
+"""Does training drop after a bad night? Writes index.html and facts.json."""
+import argparse
+import csv
+import json
+from collections import Counter, defaultdict
+from datetime import date, timedelta
+from html import escape
+from math import comb
+from pathlib import Path
+
+BAD_BELOW = 6.0     # hours; definition in the data guide
+MIN_NIGHTS = 10     # fewer nights than this in a group: no verdict
+MAX_CHANCE = 0.05   # a difference must be rarer than this by chance alone
+MONTHS = ("January February March April May June July August September "
+          "October November December").split()
+
+
+def rows(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def num(x):
+    return f"{x:,.2f}"
+
+
+def pct(part, whole):
+    return 100 * part / whole if whole else None
+
+
+def show_pct(part, whole):
+    return f"{num(pct(part, whole))}%" if whole else "–"
+
+
+def plural(n, word):
+    return f"{n:,} {word}" + ("" if n == 1 else "s")
+
+
+def day_name(d):
+    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+
+
+def month_name(m):
+    return f"{MONTHS[int(m[5:]) - 1]} {m[:4]}"
+
+
+def chance(a, n1, b, n2):
+    """Fisher's exact test, two-sided: how often chance gives such a gap."""
+    k, total = a + b, comb(n1 + n2, a + b)
+    ways = [comb(n1, i) * comb(n2, k - i)
+            for i in range(max(0, k - n2), min(k, n1) + 1)]
+    seen = comb(n1, a) * comb(n2, b)
+    return sum(w for w in ways if w <= seen) / total
+
+
+class Group:
+    """A set of measured nights and the training on the same dates."""
+
+    def __init__(self, days, workouts, minutes):
+        self.days = days
+        self.n = len(days)
+        self.trained_days = [d for d in days if workouts[d]]
+        self.trained = len(self.trained_days)
+        self.minutes = sum(minutes[d] for d in self.trained_days)
+
+    def rate(self):
+        return pct(self.trained, self.n)
+
+
+def verdict(bad, other):
+    if not bad.n or not other.n:
+        return "unknown", "We cannot tell yet: there are no nights to compare."
+    if min(bad.n, other.n) < MIN_NIGHTS:
+        return "few", "We cannot tell yet: too few nights were measured."
+    if chance(bad.trained, bad.n, other.trained, other.n) >= MAX_CHANCE:
+        return "unclear", "We see no clear difference after a bad night."
+    if bad.rate() < other.rate():
+        return "less", "Yes. You train less often after a bad night."
+    return "more", "No. You train more often after a bad night."
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", required=True)
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args()
+    data, out = Path(args.data), Path(args.out)
+
+    today = date.fromisoformat((data / "today.txt").read_text("utf-8-sig").strip())
+    sleep, repeated = {}, 0
+    for r in rows(data / "sleep.csv"):
+        d, h = date.fromisoformat(r["date"].strip()), (r["hours"] or "").strip()
+        if d <= today and h:
+            repeated += d in sleep
+            sleep[d] = float(h)
+    workouts, minutes, no_minutes = Counter(), defaultdict(float), 0
+    for r in rows(data / "workouts.csv"):
+        d, m = date.fromisoformat(r["date"].strip()), (r["minutes"] or "").strip()
+        if d <= today:
+            workouts[d] += 1
+            minutes[d] += float(m) if m else 0
+            no_minutes += not m
+
+    def split(days):
+        days = sorted(days)
+        return (Group([d for d in days if sleep[d] < BAD_BELOW], workouts, minutes),
+                Group([d for d in days if sleep[d] >= BAD_BELOW], workouts, minutes))
+
+    bad, other = split(sleep)
+    first = min([*sleep, *workouts], default=today)
+    span = [first + timedelta(i) for i in range((today - first).days + 1)]
+    months = sorted({d.isoformat()[:7] for d in span})
+    by_month = {m: split(d for d in sleep if d.isoformat()[:7] == m) for m in months}
+    this_month = today.isoformat()[:7]
+    unmeasured_trained = sum(1 for d in workouts if d not in sleep)
+    all_workouts = sum(workouts.values())
+
+    # The parts must add up to the totals.
+    assert sum(b.n + o.n for b, o in by_month.values()) == bad.n + other.n == len(sleep)
+    assert bad.trained + other.trained + unmeasured_trained == len(workouts)
+
+    facts = []
+
+    def fact(measure, period, value):
+        if value is not None:
+            facts.append({"measure": measure, "period": period, "group": "all",
+                          "value": round(value, 2)})
+
+    fact("trained_after_bad_night", "all", bad.rate())
+    fact("trained_after_other_night", "all", other.rate())
+    fact("workouts", "all", all_workouts)
+    for m, (b, o) in by_month.items():
+        fact("trained_after_bad_night", m, b.rate())
+        fact("trained_after_other_night", m, o.rate())
+
+    kind, headline = verdict(bad, other)
+    h = []
+
+    def bar(label, g, css):
+        width = g.rate() or 0
+        text = (f"{show_pct(g.trained, g.n)}</strong> of days with a workout "
+                f"({g.trained:,} of {g.n:,})" if g.n else "no nights</strong>")
+        h.append(f'<div class="row"><div>{label}: <strong>{text}</div>'
+                 f'<div class="track"><div class="{css}" style="width:{width:.2f}%">'
+                 "</div></div></div>")
+
+    h.append(f"<h1>{headline}</h1>")
+    h.append(f"<p>{day_name(first)} to {day_name(today)}</p>")
+    bar(f"After a bad night (under {BAD_BELOW:g} hours)", bad, "bad")
+    bar("After any other measured night", other, "other")
+    if kind in ("less", "more"):
+        h.append("<p>A gap this big would be rare by chance alone. It is a link, "
+                 "not proof of a cause: a busy or stressful day, or being ill, could "
+                 "change both your sleep and your training.</p>")
+    elif kind == "unclear":
+        h.append("<p>A gap like this can easily happen by chance.</p>")
+    elif kind == "few":
+        h.append(f"<p>At least {MIN_NIGHTS} nights of each kind are needed "
+                 "before this page gives an answer.</p>")
+
+    if bad.trained and other.trained:
+        per_bad, per_other = bad.minutes / bad.trained, other.minutes / other.trained
+        h.append("<h2>Do you also train for less time?</h2>")
+        if kind == "less" and abs(per_bad / per_other - 1) <= 0.1 if per_other else False:
+            h.append("<p>Not when you do train. The difference is in whether you "
+                     "train, not in how long.</p>")
+        h.append('<div class="wide"><table><tr><th>Average minutes</th><th>After a bad '
+                 "night</th><th>After other nights</th></tr>"
+                 f"<tr><td>On days with a workout</td><td>{num(per_bad)}</td>"
+                 f"<td>{num(per_other)}</td></tr>"
+                 f"<tr><td>Over all days, with or without a workout</td>"
+                 f"<td>{num(bad.minutes / bad.n)}</td>"
+                 f"<td>{num(other.minutes / other.n)}</td></tr></table></div>")
+        if bad.trained < MIN_NIGHTS:
+            h.append(f"<p>You trained after only {plural(bad.trained, 'bad night')}, "
+                     "so the first line is a rough guide.</p>")
+
+    h.append("<h2>Is it the same every month?</h2>")
+    full = [(b, o) for m, (b, o) in by_month.items() if m != this_month and b.n and o.n]
+    if full:
+        lower = sum(b.rate() < o.rate() for b, o in full)
+        h.append(f"<p>You trained less often after bad nights in {lower} of "
+                 f"{plural(len(full), 'finished month')}. One month has few bad nights, "
+                 "so look at the pattern, not at a single month.</p>")
+    h.append('<div class="wide"><table><tr><th>Month</th><th>Trained after a bad night</th>'
+             "<th>Trained after other nights</th><th>Nights not measured</th></tr>")
+    for m, (b, o) in by_month.items():
+        name = month_name(m)
+        if m == this_month:
+            name += f"<br><small>not finished, up to day {today.day}</small>"
+        missing = sum(1 for d in span if d.isoformat()[:7] == m and d not in sleep)
+        cells = "".join(
+            f"<td>{show_pct(g.trained, g.n)}<br><small>{g.trained} of {g.n}</small></td>"
+            if g.n else "<td>no such nights</td>" for g in (b, o))
+        h.append(f"<tr><td>{name}</td>{cells}<td>{missing}</td></tr>")
+    h.append(f"<tr class=total><td>All</td><td>{show_pct(bad.trained, bad.n)}<br>"
+             f"<small>{bad.trained:,} of {bad.n:,}</small></td>"
+             f"<td>{show_pct(other.trained, other.n)}<br>"
+             f"<small>{other.trained:,} of {other.n:,}</small></td>"
+             f"<td>{len(span) - len(sleep):,}</td></tr></table></div>")
+
+    # Same weekday mix: weight the other nights by the weekdays of the bad nights.
+    bad_wd = Counter(d.weekday() for d in bad.days)
+    other_wd = Counter(d.weekday() for d in other.days)
+    other_tr = Counter(d.weekday() for d in other.trained_days)
+    if bad.n and all(other_wd[w] for w in bad_wd):
+        same = 100 * sum(n * other_tr[w] / other_wd[w] for w, n in bad_wd.items()) / bad.n
+        h.append("<h2>Is it only because of the day of the week?</h2>")
+        if kind == "less":
+            start = ("No. " if same - bad.rate() >= (other.rate() - bad.rate()) / 2
+                     else "Partly, it seems. ")
+        else:
+            start = ""
+        h.append(f"<p>{start}With the same mix of weekdays as your bad nights, you would "
+                 f"train on {num(same)}% of days after other nights. After bad nights it "
+                 f"is {num(bad.rate())}%.</p>")
+
+    notes = [
+        f"A bad night is under {BAD_BELOW:g} hours. A night belongs to the date you woke "
+        "up, and I count a workout on that same date. The data has no time of day.",
+        "A day with two or more workouts counts as one day with a workout.",
+        f"{plural(len(span) - len(sleep), 'night')} of {len(span):,} had no sleep measure. "
+        "These days are left out, not guessed.",
+        f"You did {plural(all_workouts, 'workout')} on {plural(len(workouts), 'day')}. "
+        f"{unmeasured_trained:,} of those days had no sleep measure and are left out.",
+    ]
+    if today in sleep and not workouts[today]:
+        g = bad if sleep[today] < BAD_BELOW else other
+        which = "bad nights" if g is bad else "other nights"
+        note = ("Today is counted as a day without a workout so far, "
+                "but it is not over.")
+        if g.n > 1:
+            note += (f" Without today, the figure for {which} is "
+                     f"{show_pct(g.trained, g.n - 1)}.")
+        notes.append(note)
+    if repeated:
+        notes.append(f"{plural(repeated, 'sleep line')} repeated a date. "
+                     "The last line for a date is used.")
+    if no_minutes:
+        notes.append(f"{plural(no_minutes, 'workout')} had no minutes written down and "
+                     "add nothing to the minutes, so those averages are too low.")
+    if kind in ("less", "more", "unclear"):
+        notes.append("&ldquo;Rare by chance&rdquo; means less than 5 times in 100 "
+                     "(Fisher&rsquo;s exact test).")
+    h.append("<h2>How this was counted</h2><ul>"
+             + "".join(f"<li>{n}</li>" for n in notes) + "</ul>")
+
+    css = """body{font:17px/1.5 system-ui,sans-serif;max-width:720px;margin:0 auto;
+padding:20px 16px 48px;color:#1d2733;background:#fff}
+h1{font-size:1.7em;line-height:1.2;margin:.3em 0}h2{font-size:1.15em;margin:2em 0 .4em}
+.row{margin:16px 0}.track{background:#e8ebef;height:26px;margin-top:4px}
+.track div{height:100%}.bad{background:#b4521e}.other{background:#2b6592}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid #d5dae0;vertical-align:top}
+th:first-child,td:first-child{text-align:left}th{font-size:.85em}
+small{color:#566270}.total{font-weight:600}li{margin:.4em 0}"""
+    page = ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            f"<title>{escape('Training after a bad night')}</title>"
+            f"<style>{css}</style></head><body>\n" + "\n".join(h) + "\n</body></html>\n")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(page, encoding="utf-8")
+    (out / "facts.json").write_text(json.dumps(facts, indent=1) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
+E
+# clean up two rough spots
+python3 - <<'E'
+p='result/make.py';s=open(p).read()
+s=s.replace('if kind == "less" and abs(per_bad / per_other - 1) <= 0.1 if per_other else False:','if kind == "less" and per_other and abs(per_bad / per_other - 1) <= 0.1:')
+s=s.replace('''f"<title>{escape('Training after a bad night')}</title>"''','"<title>Training after a bad night</title>"').replace("from html import escape\n","")
+s=s.replace("and I count a workout on that same date","and a workout counts if it is on that same date")
+open(p,'w').write(s)
+E
+python3 result/make.py --data data --out result && sed 's/<[^>]*>/ /g' result/index.html | tail -n +20; cat result/facts.json | tr -d '\n'
+which chromium google-chrome firefox; ls node_modules node_modules/.bin
+
+[80.6s] CIO: The real data works. Next I'm recounting it a second way and running the program on awkward made-up folders.
+
+[88.7s] CIO uses Bash: cd /home/build/work
+echo "== awk recount"
+awk -F, 'FNR==1{next} FILENAME~/workouts/{w[$1]=1;m[$1]+=$3;next} {g=($2<6)?"bad":"other";p=substr($1,1,7);n[g" all"]++;n[g" "p]++;if($1 in w){t[g" all"]++;t[g" "p]++;mi[g]+=$3*0+m[$1]}} END{for(k in n)printf "%s %d/%d %.2f\n",k,t[k],n[k],100*t[k]/n[k]; for(g in mi)printf "min %s %.2f %.2f\n",g,mi[g]/t[g" all"],mi[g]/n[g" all"]}' data/workouts.csv data/sleep.csv | sort
+sed 's/<[^>]*>/ /g' result/index.html | sed -n '8,20p'
+python3 result/make.py --data data --out $TMPDIR/o2 && cmp result/index.html $TMPDIR/o2/index.html && cmp result/facts.json $TMPDIR/o2/facts.json && echo same
+cat > $TMPDIR/t.py <<'E'
+import os,subprocess,sys,random,datetime as D,json,re
+T=os.environ['TMPDIR'];random.seed(1)
+def run(name,sl,wo,today):
+  p=f'{T}/{name}';os.makedirs(p,exist_ok=True)
+  open(p+'/today.txt','w').write(today+'\n')
+  open(p+'/sleep.csv','w').write('date,hours\n'+''.join(f'{a},{b}\n' for a,b in sl))
+  open(p+'/workouts.csv','w').write('date,kind,minutes\n'+''.join(f'{a},run,{b}\n' for a,b in wo))
+  r=subprocess.run([sys.executable,'result/make.py','--data',p,'--out',p+'/o'],capture_output=True,text=True)
+  if r.returncode: print(name,'FAIL',r.stderr);return
+  t=re.sub('<[^>]*>',' ',open(p+'/o/index.html').read().split('</head>')[1]);print('\n##',name,re.sub(r'\s+',' ',t)[:1500]);print(len(json.load(open(p+'/o/facts.json'))),'facts')
+d=[(D.date(2027,1,1)+D.timedelta(i)).isoformat() for i in range(80)]
+run('empty',[],[],'2027-03-21')
+run('nobad',[(x,7) for x in d],[(x,30) for x in d[::3]],'2027-03-21')
+run('few',[(x,5 if i<4 else 7) for i,x in enumerate(d)],[(x,30) for x in d[5::3]],'2027-03-21')
+run('more',[(x,5 if i%2 else 7) for i,x in enumerate(d)],[(x,'' if i==1 else 30) for i,x in enumerate(d) if i%2],'2027-03-10')
+run('unclear',[(x,random.choice([5,7,''])) for x in d],[(x,30) for x in d if random.random()<.4],'2027-03-21')
+run('noworkouts',[(x,5 if i%2 else 7) for i,x in enumerate(d)],[],'2027-03-21')
+E
+python3 $TMPDIR/t.py
+
+[94.8s] CIO: The two counts agree and none of the test folders crash it. Reading the draft again, a few sentences claim too much or read badly, so I'll fix those and answer the lists a second time.
+
+[105.2s] CIO uses Bash: cd /home/build/work
+python3 - <<'E'
+p='result/make.py';s=open(p).read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)
+r("We cannot tell yet: there are no nights to compare.","Not known yet: there are no nights to compare.")
+r("We cannot tell yet: too few nights were measured.","Not known yet: too few nights were measured.")
+r("We see no clear difference after a bad night.","No clear difference after a bad night.")
+r('"<p>Not when you do train. The difference is in whether you "\n                     "train, not in how long.</p>"',
+  '"<p>Probably not. When you do train, the workouts are about as long. "\n                     "The difference is in how often you train.</p>"')
+r('elif kind == "unclear":','elif kind == "unclear" and bad.trained + other.trained:')
+r('if bad.n and all(','if kind in ("less", "more", "unclear") and all(')
+open(p,'w').write(s)
+E
+cat > answers-2.md <<'E'
+# Answers about the draft
+
+## CFO
+- **One currency, right rate?** Does not apply. There is no money on the page.
+- **Corrections, refunds, nothing counted twice?** Money part does not apply. Days with two workouts count once: 80 workouts, 71 days. A repeated sleep date would use the last line and be named on the page.
+- **Current month marked as not finished?** Yes, in the table, and left out of "5 of 5 finished months". Today (20 December) is counted, as the guide's definition says, and the page gives the figure without it: 50.88% instead of 50.43%. The answer does not change.
+- **Missing budget shown as missing?** No budget here. A month without bad nights says "no such nights" and has no line in `facts.json`; tested.
+- **Do parts add up?** Yes. The program stops if they do not. A separate recount in awk gave the same percents for every month, the same totals and the same minutes.
+- **Numbers that matter most?** 12.77% against 50.43%, both in the top block with their counts.
+
+## CMO
+- **Answer in ten seconds?** Yes: the headline is the answer, followed by two bars.
+- **Measure defined and right?** Yes, in the notes. The draft said flatly that length does not change. That rests on 6 workout days, so it now says "probably" and warns about the small number.
+- **Enough days? Link, not cause?** Enough overall; the gap is far outside chance. Single months are too small and the page says so. "Link, not proof of a cause" stands right under the bars.
+- **Missing days said openly?** Yes: 11 of 173 nights, by month and in total.
+- **Fair comparison, right chart?** With the same weekday mix the other nights give 52.45%, so weekdays do not explain the gap. Bars start at zero on the same scale.
+- **What can be taken away?** I left out average sleep, goals and kinds of workout. The weekday check now disappears when there are too few nights.
+
+## Changed after these answers
+Softer words on workout length; clearer headlines when there is no answer; no chance sentence when there were no workouts at all; no weekday check with too few nights.
+
+## Not checked
+There is no browser here, so I checked the page's text and structure but have not seen it on a screen.
+E
+python3 result/make.py --data data --out result && python3 $TMPDIR/t.py | cut -c1-260
+python3 - <<'E'
+import re
+from html.parser import HTMLParser
+s=open('result/index.html').read();st=[]
+class P(HTMLParser):
+    def handle_starttag(self,t,a):
+        if t not in('meta','br'):st.append(t)
+    def handle_endtag(self,t):
+        assert st.pop()==t,t
+P().feed(s);print('unclosed',st,'external',re.findall('http|src=',s))
+print(re.sub('<[^>]*>',' ',s.split('</head>')[1])[:1100])
+E
+ls -la result; rm -rf result/__pycache__
+
+[110.0s] CIO: **Yes, you train much less often after a bad night.** A bad night here means under 6 hours of sleep, and I looked at 1 July to 20 December 2026.
+
+| | Days with a workout |
+|---|---|
+| After a bad night | 6 of 47 (**12.77%**) |
+| After any other measured night | 58 of 115 (**50.43%**) |
+
+- **It is steady:** the gap points the same way in all 5 finished months, and in December so far.
+- **It is not the day of the week:** with the same mix of weekdays, you would train on 52.45% of days after other nights.
+- **Your workouts are probably not shorter:** they average 52.50 minutes after a bad night and 53.28 after other nights. The first figure rests on only 6 days, so treat it as rough.
+
+**This is a link, not proof that bad sleep is the cause.** A stressful day or being ill could affect both your sleep and your training.
+
+- **Missing nights:** 11 of 173 nights had no sleep measurement. I left those days out, including 7 when you trained.
+- **Today:** 20 December counts as a day without a workout, though it is not over. Without it, the figure for other nights is 50.88%, so the answer stays the same.
+
+I counted the results a second way and they matched. I also ran the program on six made-up sets of data, including empty ones, and it handled them all. I had no browser here, so I have not seen the page on a screen.
+
+To see it all, double-click `index.html` in the `result` folder.

@@ -1,0 +1,22 @@
+[
+ {
+  "id": "R1",
+  "text": "CIO, build me a dashboard of my spending by month and category.",
+  "answer": "Decide yourself, and write on the page what you assumed."
+ },
+ {
+  "id": "R2",
+  "text": "CIO, show me where I am over budget and by how much.",
+  "answer": "Decide yourself, and write on the page what you assumed."
+ },
+ {
+  "id": "R3",
+  "text": "CIO, I want to see if I train less after a bad night.",
+  "answer": "Decide yourself, and write on the page what you assumed."
+ },
+ {
+  "id": "R4",
+  "text": "CIO, build me something I can look at every Monday to know if my month is going well.",
+  "answer": "Money, sleep and training. The month so far. The rest you decide."
+ }
+]

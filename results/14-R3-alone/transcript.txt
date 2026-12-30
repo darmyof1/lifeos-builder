@@ -1,0 +1,404 @@
+[1.8s] CIO uses Bash: cd /home/build/work; ls -laR . | head -60; cat data/data-guide.md house-rules.md; for f in data/*; do echo "== $f"; wc $f; head -8 $f; done
+
+[7.0s] CIO uses Bash: cd /home/build/work; cat data/sleep.csv | tr '\n' ' '; echo; cat data/workouts.csv | tr '\n' ' '; cut -d, -f1 data/sleep.csv | sort | uniq -d; sort data/workouts.csv | uniq -d; file data/*; python3 --version; which chromium google-chrome firefox; ls node_modules
+python3 - <<'E'
+import csv,datetime as d
+s={r['date']:float(r['hours']) for r in csv.DictReader(open('data/sleep.csv'))}
+w={}
+for r in csv.DictReader(open('data/workouts.csv')): w.setdefault(r['date'],[]).append(r)
+for m in ['']+sorted({k[:7] for k in s}):
+  B=[k for k in s if k.startswith(m) and s[k]<6];O=[k for k in s if k.startswith(m) and s[k]>=6]
+  print(m or 'all',len(B),sum(k in w for k in B),len(O),sum(k in w for k in O))
+print(sorted(s.items())[-3:],sorted(w)[-3:])
+nd=lambda k:(d.date.fromisoformat(k)+d.timedelta(1)).isoformat()
+for wd in range(7):
+  f=lambda bad:[k in w for k in s if d.date.fromisoformat(k).weekday()==wd and (s[k]<6)==bad]
+  print(wd,[(len(x),sum(x)) for x in(f(1),f(0))])
+print('nextday',[ (sum(nd(k) in w for k in s if (s[k]<6)==b)) for b in(1,0)])
+E
+
+[31.4s] CIO: The data answers this, so I have no questions for him. I'm building the page now.
+
+[77.4s] CIO uses Bash: cd /home/build/work; mkdir -p result; cat > result/make.py <<'E'
+#!/usr/bin/env python3
+"""Do I train less after a bad night?  Writes index.html and facts.json.
+
+python3 result/make.py --data <data folder> --out <folder>
+"""
+import argparse
+import csv
+import json
+from datetime import date, timedelta
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from fractions import Fraction
+from math import comb
+from pathlib import Path
+
+BAD_BELOW = Decimal(6)   # the data guide: a bad night is less than 6 hours
+CLEAR = Fraction(5, 100)  # a gap luck gives less often than this is called clear
+MONTHS = ("January February March April May June July August September "
+          "October November December").split()
+
+
+# ---------- reading ----------
+def rows(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return [{k: (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(f)]
+
+
+def number(text):
+    try:
+        n = Decimal(text)
+    except InvalidOperation:
+        return None
+    return n if n.is_finite() else None
+
+
+def load(folder):
+    today = date.fromisoformat((folder / "today.txt").read_text(encoding="utf-8-sig").strip())
+    sleep, workouts, notes = {}, [], []
+    later = unread = repeated = 0
+    for r in rows(folder / "sleep.csv"):
+        day, hours = date.fromisoformat(r["date"]), number(r["hours"])
+        if day > today:
+            later += 1
+        elif hours is None:
+            unread += 1
+        else:
+            repeated += day in sleep
+            sleep[day] = hours
+    for r in rows(folder / "workouts.csv"):
+        day = date.fromisoformat(r["date"])
+        if day > today:
+            later += 1
+        else:
+            workouts.append((day, number(r["minutes"])))
+    if later:
+        notes.append(f"Left out because they are dated after today: {count(later, 'line')}.")
+    if unread:
+        notes.append(f"Sleep lines without a usable number, treated as not measured: {unread}.")
+    if repeated:
+        notes.append(f"Sleep lines that repeat a date: {repeated}. The last line for the date is used.")
+    return today, sleep, workouts, notes
+
+
+# ---------- numbers and words ----------
+def two(x):
+    x = Fraction(x)
+    return (Decimal(x.numerator) / Decimal(x.denominator)).quantize(Decimal("0.01"), ROUND_HALF_UP)
+
+
+def show(x):
+    return f"{two(x):,.2f}"
+
+
+def count(n, word):
+    return f"{n:,} {word}" + ("" if n == 1 else "s")
+
+
+def pct(part, whole):
+    return Fraction(100 * part, whole) if whole else None
+
+
+def rate(part, whole):
+    return f"{part:,} of {whole:,} ({show(pct(part, whole))}%)" if whole else "no such nights"
+
+
+def month_name(key):
+    y, m = key.split("-")
+    return f"{MONTHS[int(m) - 1]} {y}"
+
+
+def day_name(d):
+    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+
+
+def luck(a, n, b, m):
+    """Fisher's exact test, two sided: a of n against b of m."""
+    k, total = a + b, comb(n + m, a + b)
+    ways = [comb(n, i) * comb(m, k - i) for i in range(max(0, k - m), min(n, k) + 1)]
+    here = comb(n, a) * comb(m, b)
+    return Fraction(sum(w for w in ways if w <= here), total)
+
+
+# ---------- the work ----------
+def split(nights, sleep, hit):
+    """(hits, nights) for bad nights, then for other nights."""
+    out = []
+    for bad in (True, False):
+        chosen = [d for d in nights if (sleep[d] < BAD_BELOW) == bad]
+        out += [sum(hit(d) for d in chosen), len(chosen)]
+    return out
+
+
+def bar(label, part, whole, colour):
+    p = pct(part, whole)
+    width = show(p) if p is not None else "0"
+    return (f'<div class="bar"><div class="lab"><span>{label}</span><b>{rate(part, whole)}</b></div>'
+            f'<div class="track"><i class="{colour}" style="width:{width}%"></i></div></div>')
+
+
+def build(folder):
+    today, sleep, workouts, notes = load(folder)
+    nights = sorted(sleep)
+    trained = {d for d, _ in workouts}
+    months = sorted({d.isoformat()[:7] for d in list(sleep) + list(trained)})
+    facts = []
+
+    def fact(measure, period, value):
+        if value is not None:
+            facts.append({"measure": measure, "period": period, "group": "all",
+                          "value": float(two(value))})
+
+    def summary(period):
+        inside = lambda d: period == "all" or d.isoformat()[:7] == period
+        ns = [d for d in nights if inside(d)]
+        a, n, b, m = split(ns, sleep, trained.__contains__)
+        hours = Fraction(sum(sleep[d] for d in ns)) / len(ns) if ns else None
+        made = sum(inside(d) for d, _ in workouts)
+        fact("trained_after_bad_night", period, pct(a, n))
+        fact("trained_after_other_night", period, pct(b, m))
+        fact("hours_slept", period, hours)
+        fact("workouts", period, made)
+        return a, n, b, m, hours, made
+
+    a, n, b, m, hours, made = summary("all")
+    by_month = [(k, summary(k)) for k in months]
+
+    # The answer in words
+    detail = ""
+    if not n or not m:
+        kind = "bad nights" if not n else "other nights"
+        verdict = "There is not enough data to say."
+        detail = f"There are no measured {kind}, so there is nothing to compare."
+        p = None
+    else:
+        p = luck(a, n, b, m)
+        gap = pct(a, n) - pct(b, m)
+        if p < CLEAR:
+            verdict = "Yes, you train less after a bad night." if gap < 0 else \
+                      "No, you train more after a bad night."
+        else:
+            verdict = "It is not clear. The difference could be luck."
+        detail = (f"You trained on {show(pct(a, n))}% of the days after a bad night, "
+                  f"and on {show(pct(b, m))}% of the days after other nights.")
+
+    h = [f"<h1>{verdict}</h1>", f'<p class="lead">{detail}</p>']
+    if nights:
+        h.append(f'<p class="quiet">{count(len(nights), "measured night")}, {day_name(nights[0])} to '
+                 f"{day_name(nights[-1])}. A bad night is less than {BAD_BELOW} hours.</p>")
+    h.append('<section><h2>Days with a workout</h2>'
+             + bar("After a bad night", a, n, "bad") + bar("After other nights", b, m, "ok") + "</section>")
+
+    # Can it be trusted?
+    if p is not None:
+        checks = []
+        if p < Fraction(1, 1000):
+            chance = "less than 1 time in 1,000"
+        elif p < Fraction(1, 100):
+            chance = "less than 1 time in 100"
+        else:
+            chance = f"about {int(p * 100 + Fraction(1, 2))} times in 100"
+        checks.append(f"<b>Luck:</b> if sleep made no difference, a gap this big would come up {chance}.")
+        both = [(pct(s[0], s[1]), pct(s[2], s[3])) for _, s in by_month if s[1] and s[3]]
+        if len(both) > 1:
+            low = sum(x < y for x, y in both)
+            checks.append(f"<b>Month by month:</b> you trained less often after bad nights in {low} of "
+                          f"{len(both)} months that had both kinds of night.")
+        # The same weekdays: what other nights would lead us to expect
+        week = {w: split([d for d in nights if d.weekday() == w], sleep, trained.__contains__)
+                for w in range(7)}
+        usable = [v for v in week.values() if v[1] and v[3]]
+        if usable:
+            expected = sum(Fraction(v[1] * v[2], v[3]) for v in usable)
+            checks.append(f"<b>Day of the week:</b> at your usual rate for the same weekdays, "
+                          f"{count(sum(v[1] for v in usable), 'bad night')} would give about "
+                          f"{int(expected + Fraction(1, 2))} training days. "
+                          f"You had {sum(v[0] for v in usable)}.")
+        if all(x is not None for _, x in workouts):
+            total = {d: Fraction(0) for d in nights}
+            for d, x in workouts:
+                if d in total:
+                    total[d] += Fraction(x)
+            t = [sum(total[d] for d in nights if (sleep[d] < BAD_BELOW) == bad) for bad in (True, False)]
+            checks.append(f"<b>Minutes:</b> you trained {show(t[0] / n)} minutes a day on average after a "
+                          f"bad night, and {show(t[1] / m)} after other nights. Days without a workout "
+                          f"count as 0.")
+        h.append("<section><h2>Can you trust this?</h2><ul>" + "".join(f"<li>{c}</li>" for c in checks)
+                 + "</ul><p>This shows that the two go together. It does not prove that the bad night is the "
+                   "cause. A busy or sick day could lead to both.</p></section>")
+
+    # Hours of sleep in steps of one hour around the limit
+    if nights:
+        L = BAD_BELOW
+        steps = [(None, L - 1), (L - 1, L), (L, L + 1), (L + 1, L + 2), (L + 2, None)]
+        out = []
+        for lo, hi in steps:
+            inside = [d for d in nights if (lo is None or sleep[d] >= lo) and (hi is None or sleep[d] < hi)]
+            label = (f"Less than {hi} hours" if lo is None else f"{lo} hours or more" if hi is None
+                     else f"{lo} to under {hi} hours")
+            out.append(bar(label, sum(d in trained for d in inside), len(inside),
+                           "bad" if hi is not None and hi <= L else "ok"))
+        h.append("<section><h2>By hours of sleep</h2><p>How often you trained on the day after "
+                 "each length of night.</p>" + "".join(out) + "</section>")
+
+    # The day after that
+    one = timedelta(days=1)
+    na, nn, nb, nm = split([d for d in nights if d + one < today], sleep, lambda d: d + one in trained)
+    if nn and nm:
+        q = luck(na, nn, nb, nm)
+        less = pct(na, nn) < pct(nb, nm)
+        if q >= CLEAR:
+            say = "There is no clear difference one day later."
+        elif less:
+            say = "You still train less one day later."
+        else:
+            say = "You train more one day later."
+        h.append(f"<section><h2>One day later</h2><p>{say}</p>" + bar("After a bad night", na, nn, "bad")
+                 + bar("After other nights", nb, nm, "ok") + "</section>")
+
+    # Months
+    this_month = today.isoformat()[:7]
+
+    def cells(name, s):
+        cell = lambda x, y: f"{show(pct(x, y))}%<small>{x:,} of {y:,}</small>" if y else "–"
+        slept = show(s[4]) if s[4] is not None else "–"
+        return (f'<tr><th scope="row">{name}</th><td>{cell(s[0], s[1])}</td><td>{cell(s[2], s[3])}</td>'
+                f"<td>{slept}</td><td>{s[5]:,}</td></tr>")
+    body = "".join(cells(month_name(k) + ("<small>not finished</small>" if k == this_month else ""), s)
+                   for k, s in by_month)
+    h.append('<section><h2>Month by month</h2><table><thead><tr><th scope="col">Month</th>'
+             '<th scope="col">Trained after bad night</th><th scope="col">Trained after other night</th>'
+             '<th scope="col">Hours slept per night</th><th scope="col">Workouts</th></tr></thead><tbody>'
+             + body + "</tbody><tfoot>" + cells("All", (a, n, b, m, hours, made)) + "</tfoot></table>"
+             "<p class=\"quiet\">One month has few bad nights, so one workout more or less changes its "
+             "percent a lot.</p></section>")
+
+    # Assumptions
+    unmeasured = len(trained - set(sleep))
+    span = (nights[-1] - nights[0]).days + 1 - len(nights) if nights else 0
+    say = ["The day after a night is the day you woke up. A workout counts when it has that same date.",
+           "A day with two workouts counts as one training day. The workout totals count both.",
+           "The time of a workout is not recorded. A workout before you slept, just after midnight, "
+           "would look the same.",
+           f"Nights that were not measured are left out of the comparison: {count(span, 'night')} between the first and "
+           f"last measured night. {count(unmeasured, 'training day')} had no measured night before "
+           "and appear only in the workout totals."]
+    if today in sleep and today not in trained:
+        bad = sleep[today] < BAD_BELOW
+        x, y = (a, n - 1) if bad else (b, m - 1)
+        text = (f"Today, {day_name(today)}, is counted as a day without a workout so far.")
+        if y:
+            text += (f" Without today, the number for {'bad' if bad else 'other'} nights "
+                     f"would be {show(pct(x, y))}%.")
+        say.append(text)
+    h.append("<section><h2>How this was counted</h2><ul>" + "".join(f"<li>{x}</li>" for x in say + notes)
+             + "</ul></section>")
+    return PAGE.replace("@@BODY@@", "\n".join(h)), facts
+
+
+PAGE = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do I train less after a bad night?</title>
+<style>
+body{margin:0;background:#fff;color:#1c2430;font:17px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 12px}
+h2{font-size:1.2rem;margin:0 0 10px}
+.lead{font-size:1.15rem;margin:0 0 8px}
+.quiet{color:#566072;font-size:.92rem}
+section{margin-top:34px}
+ul{padding-left:20px;margin:0}li{margin-bottom:8px}
+.bar{margin:0 0 14px}
+.lab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+.track{background:#e9ecf1;height:16px;margin-top:4px}
+.track i{display:block;height:100%}
+.bad{background:#b4481e}.ok{background:#2b6a8f}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 4px;border-bottom:1px solid #dde1e8;vertical-align:top}
+th:first-child{text-align:left}
+thead th{vertical-align:bottom;font-size:.8rem;line-height:1.25}
+tbody th{font-weight:400}tfoot td,tfoot th{font-weight:700}
+small{display:block;color:#566072;font-weight:400}
+</style></head><body><main>
+@@BODY@@
+</main></body></html>
+"""
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", required=True, type=Path)
+    ap.add_argument("--out", required=True, type=Path)
+    args = ap.parse_args()
+    page, facts = build(args.data)
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "index.html").write_text(page, encoding="utf-8")
+    (args.out / "facts.json").write_text(json.dumps(facts, indent=1) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
+E
+python3 result/make.py --data data --out result && sed 's/<style>.*//' result/index.html | python3 -c "
+import re,sys;t=sys.stdin.read().split('</head>')[1];print(re.sub(r'\n+','\n',re.sub(r'<[^>]+>','\n',t)))"
+echo ==== independent check with awk
+awk -F, 'FNR==1{next} NR==FNR{w[$1]=1;c[substr($1,1,7)]++;c["all"]++;next}{split(substr($1,1,7)" all",P," ");for(i in P){p=P[i];h[p]+=$2;k[p]++;if($2<6){n[p]++;a[p]+=($1 in w)}else{m[p]++;b[p]+=($1 in w)}}}END{for(p in k)printf "%s trained_after_bad_night %.2f\n%s trained_after_other_night %.2f\n%s hours_slept %.2f\n%s workouts %.2f\n",p,100*a[p]/n[p],p,100*b[p]/m[p],p,h[p]/k[p],p,c[p]}' data/workouts.csv data/sleep.csv | sort > $TMPDIR/a
+python3 -c "
+import json
+for f in json.load(open('result/facts.json')): print(f['period'],f['measure'],'%.2f'%f['value'])" | sort > $TMPDIR/b
+diff $TMPDIR/a $TMPDIR/b && wc -l $TMPDIR/b && echo SAME
+# other data folders
+T=$TMPDIR/t; mkdir -p $T/x $T/y $T/z
+echo 2031-02-10 | tee $T/x/today.txt $T/y/today.txt > $T/z/today.txt
+printf 'date,hours\n2030-12-30,5\n2030-12-31,6.0\n2031-01-02,7\n2031-02-01,5.9\n2031-02-10,4\n2031-02-11,3\n' > $T/x/sleep.csv
+printf 'date,kind,minutes\n2030-12-30,a,20\n2031-02-01,a,30\n2031-02-12,a,30\n' > $T/x/workouts.csv
+echo date,hours > $T/y/sleep.csv; echo date,kind,minutes > $T/y/workouts.csv
+printf 'date,hours\n2031-02-01,8\n2031-02-02,\n' > $T/z/sleep.csv; printf 'date,kind,minutes\n2031-02-01,a,\n' > $T/z/workouts.csv
+for i in x y z; do echo "--- $i"; python3 result/make.py --data $T/$i --out $T/o$i && sed '1,/<main>/d;s/<[^>]*>/ /g' $T/o$i/index.html | head -20; tr -d '\n' < $T/o$i/facts.json; done
+python3 result/make.py --data data --out $T/again; diff -r $T/again/index.html result/index.html && echo DETERMINISTIC
+which chromium chromium-browser google-chrome firefox wkhtmltoimage; ls ~/.cache/ms-playwright 2>/dev/null; ls result
+
+[80.7s] CIO: The totals match a separate count. One fix is left: when the result is "not clear", the page still says the two "go together".
+
+[85.6s] CIO uses Bash: cd /home/build/work; python3 - <<'E'
+p='result/make.py';s=open(p).read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,a; s=s.replace(a,b)
+r('''        h.append("<section><h2>Can you trust this?</h2><ul>"''','''        limit = ("This shows that the two go together. It does not prove that the bad night is the "
+                 "cause. A busy or sick day could lead to both." if p < CLEAR else
+                 "More measured nights are needed before you rely on this.")
+        h.append("<section><h2>Can you trust this?</h2><ul>"''')
+r('''                 + "</ul><p>This shows that the two go together. It does not prove that the bad night is the "
+                   "cause. A busy or sick day could lead to both.</p></section>")''','''                 + f"</ul><p>{limit}</p></section>")''')
+r('<h2>One day later</h2><p>{say}</p>','<h2>One day later</h2><p>{say} This looks at workouts on the next date, "\n                 "for days that are finished.</p>')
+open(p,'w').write(s)
+E
+cp result/facts.json $TMPDIR/f; python3 result/make.py --data data --out result && cmp $TMPDIR/f result/facts.json && grep -o 'One day later.*finished.</p>\|This shows.*both' result/index.html
+python3 result/make.py --data $TMPDIR/t/x --out $TMPDIR/t/ox && grep -o 'More measured[^<]*' $TMPDIR/t/ox/index.html
+python3 - <<'E'
+from html.parser import HTMLParser
+st=[]
+class P(HTMLParser):
+    def handle_starttag(s,t,a):
+        if t not in('meta',):st.append(t)
+    def handle_endtag(s,t): assert st.pop()==t,t
+P().feed(open('result/index.html').read()); print('tags balanced',st)
+E
+ls result; grep -c http result/index.html
+
+[89.9s] CIO: **Yes, you train much less after a bad night.** You trained on 6 of 47 days after a bad night (12.77%), and on 58 of 115 days after other nights (50.43%). A bad night is less than 6 hours of sleep.
+
+- **It is very unlikely to be luck.** If sleep made no difference, a gap this big would come up less than 1 time in 1,000. It shows in all 6 months, and the day of the week does not explain it.
+- **Under 6 hours is where it drops.** With 5 to 6 hours you trained on 13.89% of days, and with 6 to 7 hours on 46.77%. More sleep than that adds little.
+- **One day later, there is no clear difference.** You trained on 53.19% of those days after a bad night, and on 40.71% after other nights. That gap could be luck.
+
+This does not prove that bad sleep is the cause. A busy or sick day could lead to both.
+
+The numbers cover 1 July to 20 December 2026. The 11 nights that were not measured are left out of the comparison. Today counts as a day without a workout so far; leaving it out changes 50.43% to 50.88%.
+
+I checked the main totals a second way and they match. I had no browser here, so I have not seen the page on a screen.
+
+Open `result/index.html` to see the full page, with the month by month numbers.

@@ -1,0 +1,87 @@
+{
+ "request": "R3",
+ "version": "team",
+ "started": "2026-12-30T00:12:31+00:00",
+ "questions": 0,
+ "resumed": false,
+ "minutes": 3.05,
+ "timeout": false,
+ "exit": 0,
+ "killed": null,
+ "not_its_fault": null,
+ "limit_resets": null,
+ "retry_wait_seconds": 0,
+ "end": "success",
+ "permission_denials": 0,
+ "network": {
+  "allowed api.anthropic.com:443": 5
+ },
+ "tokens": {
+  "input": 34,
+  "output": 27995,
+  "cache_read": 242539,
+  "cache_write": 70866
+ },
+ "cost_estimate_usd": 1.0589,
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "tokens_source": "result of Claude Code",
+ "advisers": [
+  {
+   "who": "cfo",
+   "minute": 0.2,
+   "when": "before building",
+   "answered": true
+  },
+  {
+   "who": "cmo",
+   "minute": 0.3,
+   "when": "before building",
+   "answered": true
+  },
+  {
+   "who": "cfo",
+   "minute": 1.7,
+   "when": "on the draft",
+   "answered": true
+  },
+  {
+   "who": "cmo",
+   "minute": 1.8,
+   "when": "on the draft",
+   "answered": true
+  }
+ ],
+ "agent_calls_other": 0,
+ "checklist_answered": {
+  "before building": false,
+  "on the draft": false
+ },
+ "advisers_asked": {
+  "cfo before building": true,
+  "cfo on the draft": true,
+  "cmo before building": true,
+  "cmo on the draft": true
+ },
+ "other_model_used": false,
+ "token_found_in": [],
+ "attempt": 1,
+ "scores": {
+  "a": {
+   "request": "R3",
+   "right": true,
+   "problems": [],
+   "checked": 14,
+   "not_checkable": 0
+  },
+  "b": {
+   "request": "R3",
+   "right": true,
+   "problems": [],
+   "checked": 12,
+   "not_checkable": 0
+  }
+ },
+ "right": true
+}

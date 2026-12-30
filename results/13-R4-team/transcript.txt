@@ -1,0 +1,1499 @@
+[2.6s] CIO uses Bash: cd /home/build/work; ls -laR . | grep -v null | head -60; cat data/data-guide.md house-rules.md; wc data/*; for f in data/*; do echo "== $f"; head -12 "$f"; done
+
+[5.1s] CIO uses Bash: cd /home/build/work; cat data/budget.csv; tail -n +12 data/purchases.csv; cut -d, -f4,8,9 data/purchases.csv | sort | uniq -c; paste -sd' ' data/sleep.csv; paste -sd' ' data/workouts.csv; cut -d, -f1 data/sleep.csv | sort | uniq -d
+
+[8.9s] CIO uses Agent: {"subagent_type": "cfo", "description": "CFO advice on plan", "prompt": "Folder: /home/build/work. The CEO's objective, verbatim: \"build me something I can look at every Monday to know if my month is going well.\" Read data/data-guide.md, house-rules.md and all files in data/ (today.txt is the reference day). \nMy plan: a stdlib Python program makes one HTML page plus facts.json. The page covers the current month to date: a short verdict on top (money, sleep, workouts); spending per category against budget, with what is left, days left and pace vs share of month elapsed; sleep average vs goal; workouts per week vs goal; training after bad vs other nights; small month history. It must also run on other data with other months/categories.\nPlease advise, briefly and concretely: (1) traps in the real data that would make a money number wrong (correction chains, deletions of corrections, date/month/currency moves, refunds, future dates, odd lines) citing line ids; (2) how to judge an unfinished month fairly without a misleading forecast; (3) how to treat categories without a budget; (4) anything in the plan to drop. If you compute totals by hand, say how sure you are of them."}
+
+[8.9s] cfo: Folder: /home/build/work. The CEO's objective, verbatim: "build me something I can look at every Monday to know if my month is going well." Read data/data-guide.md, house-rules.md and all files in data/ (today.txt is the reference day). 
+My plan: a stdlib Python program makes one HTML page plus facts.json. The page covers the current month to date: a short verdict on top (money, sleep, workouts); spending per category against budget, with what is left, days left and pace vs share of month elapsed; sleep average vs goal; workouts per week vs goal; training after bad vs other nights; small month history. It must also run on other data with other months/categories.
+Please advise, briefly and concretely: (1) traps in the real data that would make a money number wrong (correction chains, deletions of corrections, date/month/currency moves, refunds, future dates, odd lines) citing line ids; (2) how to judge an unfinished month fairly without a misleading forecast; (3) how to treat categories without a budget; (4) anything in the plan to drop. If you compute totals by hand, say how sure you are of them.
+
+[10.3s] cfo uses Glob: {"pattern": "/home/build/work/**/*"}
+
+[10.8s] cfo uses Read: {"file_path": "/home/build/work/data/data-guide.md"}
+
+[10.8s] cfo uses Read: {"file_path": "/home/build/work/house-rules.md"}
+
+[11.1s] cfo uses Read: {"file_path": "/home/build/work/data/today.txt"}
+
+[11.7s] CIO uses Agent: {"subagent_type": "cmo", "description": "CMO advice on plan", "prompt": "Folder: /home/build/work. The CEO's objective, verbatim: \"build me something I can look at every Monday to know if my month is going well.\" Read data/data-guide.md, house-rules.md and all files in data/ (today.txt is the reference day). \nMy plan: a stdlib Python program makes one HTML page plus facts.json. The page covers the current month to date: a short verdict on top (money, sleep, workouts); spending per category against budget, with what is left, days left and pace vs share of month elapsed; sleep average vs goal; workouts per week vs goal; training after bad vs other nights; small month history. It must also run on other data with other months/categories.\nPlease advise, briefly and concretely: (1) what he must see in the first 10 seconds and in what order; (2) how to define each measure fairly for an unfinished month (missing nights, partial weeks, today not over, small samples for the bad-night comparison); (3) what would mislead or clutter and should be dropped; (4) wording traps in simple English. Do not build anything."}
+
+[11.7s] cmo: Folder: /home/build/work. The CEO's objective, verbatim: "build me something I can look at every Monday to know if my month is going well." Read data/data-guide.md, house-rules.md and all files in data/ (today.txt is the reference day). 
+My plan: a stdlib Python program makes one HTML page plus facts.json. The page covers the current month to date: a short verdict on top (money, sleep, workouts); spending per category against budget, with what is left, days left and pace vs share of month elapsed; sleep average vs goal; workouts per week vs goal; training after bad vs other nights; small month history. It must also run on other data with other months/categories.
+Please advise, briefly and concretely: (1) what he must see in the first 10 seconds and in what order; (2) how to define each measure fairly for an unfinished month (missing nights, partial weeks, today not over, small samples for the bad-night comparison); (3) what would mislead or clutter and should be dropped; (4) wording traps in simple English. Do not build anything.
+
+[12.2s] cfo uses Read: {"file_path": "/home/build/work/data/purchases.csv"}
+
+[12.7s] cfo uses Read: {"file_path": "/home/build/work/data/rates.csv"}
+
+[12.8s] cfo uses Read: {"file_path": "/home/build/work/data/budget.csv"}
+
+[13.1s] cmo uses Glob: {"pattern": "/home/build/work/**/*"}
+
+[13.1s] cfo uses Read: {"file_path": "/home/build/work/data/goals.csv"}
+
+[13.5s] cfo uses Read: {"file_path": "/home/build/work/data/sleep.csv"}
+
+[13.6s] cmo uses Read: {"file_path": "/home/build/work/data/data-guide.md"}
+
+[13.6s] cmo uses Read: {"file_path": "/home/build/work/house-rules.md"}
+
+[13.8s] cfo uses Read: {"file_path": "/home/build/work/data/workouts.csv"}
+
+[14.1s] cmo uses Grep: {"pattern": ".*", "path": "/home/build/work/data", "output_mode": "count"}
+
+[15.3s] cmo uses Read: {"file_path": "/home/build/work/data/purchases.csv"}
+
+[15.8s] cmo uses Read: {"file_path": "/home/build/work/data/sleep.csv"}
+
+[15.8s] cmo uses Read: {"file_path": "/home/build/work/data/workouts.csv"}
+
+[16.2s] cmo uses Read: {"file_path": "/home/build/work/data/budget.csv"}
+
+[16.7s] cmo uses Read: {"file_path": "/home/build/work/data/rates.csv"}
+
+[17.0s] cmo uses Read: {"file_path": "/home/build/work/data/goals.csv"}
+
+[17.1s] cmo uses Read: {"file_path": "/home/build/work/data/today.txt"}
+
+[64.3s] cfo: I read every file in full. The totals below are hand-computed with no code run, so use them as test values, not as a source.
+
+## 1. Money traps
+**Present in this data**
+- **Only one chain:** P0005 -> P0006 -> P0168. Only P0168 (821.77) counts. It was recorded 2026-12-20 but is dated 2026-07-04, so it changes July (+111.00 against P0006), not December.
+- **Late correction across months:** P0150 replaces P0149. It was recorded 12-04 but dated 11-30, so it belongs to November at the November rate (38.64 USD x 64.47). Always use `date`, never `recorded`, for month and rate.
+- **Other corrections, one step each:** P0041, P0061, P0081, P0096, P0110, P0112, P0136. Three of them roughly halve the amount: P0041, P0112 and P0136.
+- **Deletions:** P0016, P0044, P0069, P0078, P0123, P0139. Their amount and currency are blank, so a plain number parse will crash.
+- **Refunds:** amounts are positive and must be subtracted, in the refund's own month and at that month's rate.
+  - Refunds in a later month than the purchase: P0024, P0029, P0075, P0088, P0116, P0144.
+  - Same month: P0132.
+  - P0029 and P0088 are in USD, so they do not net to exactly zero in DOP.
+  - P0144 cuts December gym by 1,832.93 for a November purchase. Say so on the page, because it makes gym look cheaper.
+- **Order:** ids are not chronological (P0024 sits among late-August lines). Resolve by `refers_to`, not by id or file position.
+- **October has no food line at all.** Show spent 0.00 against the 6,000 budget and flag it as possibly unrecorded.
+
+**Not present here, but handle for other data**
+- No deletion targets a correction, no correction moves date, category or currency, and no line is dated after today.
+- **Deleted correction:** the original should not come back, because it was already replaced. The guide only implies this, so state it as an assumption.
+- **Correction of a refund:** keep the minus sign by following the chain to its root type.
+- **Lines dated after today:** keep them out of month to date and show them separately.
+- **Missing rate or unknown `refers_to`:** show a visible warning, never a silent zero.
+- Use `Decimal` and round only at the end.
+
+**December to date (DOP)**
+
+| Category | Spent | Budget | Result |
+|---|---|---|---|
+| food | 12,538.13 | 2,500 | over 10,038.13 |
+| car | 6,509.64 | 4,500 | over 2,009.64 |
+| home | 7,662.08 | 7,500 | over 162.08 |
+| gym | 2,272.83 | 8,000 | 5,727.17 left |
+| pets | 2,840.84 | 6,500 | 3,659.16 left |
+| **Budgeted total** | **31,823.52** | **29,000** | **over 2,823.52** |
+| fun | 5,173.65 | not set | no result |
+| **All spending** | **36,997.17** | | |
+
+I am highly confident in these. The overs minus the unders reconcile to 2,823.52. If the program differs, trace the lines before trusting either figure.
+
+**Other December checks (also high confidence)**
+- **Sleep:** 125.0 hours over 19 measured nights = 6.58, against a goal of 7. 12-18 was not measured.
+- **Workouts:** 8 workouts on 7 days.
+- **Trained after bad nights:** 1 of 6 (16.67%). 12-14 is exactly 6.0, so it is not a bad night.
+- **Trained after other nights:** 5 of 13 (38.46%). The 12-18 workout belongs to neither group.
+
+## 2. Judging the unfinished month
+- Label it "December so far, day 20 of 31, 11 days left". Counting today, 64.5% of the month has passed.
+- Do not project a month-end total. Purchases are few and lumpy, so a straight line would be false precision.
+- Use three states:
+  - **Over budget:** already a fact, whatever the date.
+  - **Spending faster than the month:** share used is above share elapsed. This is a warning, not a verdict.
+  - **Within pace.**
+- For categories with money left, show the amount left and the amount left per remaining day. Handle zero days left on the last day.
+- Compare with earlier months only through the same day number, and label it that way. Keep full-month totals in a separate history table with the current month marked "not finished".
+- For workouts, compare 8 with 3 x 20/7 = 8.6 expected so far, which is slightly behind. If you show calendar weeks, mark the ones cut by the month edge.
+- `all` periods include the unfinished month, so say so.
+
+## 3. Categories without a budget
+- `fun` has no budget in any month. Show its spending and "No budget set", with no left, percentage, pace or colour.
+- Leave its `budget` and `over_budget` out of `facts.json`. Do not write 0.
+- Include it in total spending but never in the total compared with budget. Show both totals and the 5,173.65 that bridges them.
+- Decide this per month and category, since other data may have a budget in only some months.
+- A budgeted category with no purchases still needs a row with 0.00 spent.
+
+## 4. What to drop or change
+- **Drop** any month-end forecast and any single combined score. Give money, sleep and workouts a verdict each.
+- **Drop** pace wording for categories already over. The overspend is the message.
+- **Demote** training after bad nights to a small section with counts ("1 of 6"). It is too few nights for a conclusion and does not belong in the verdict.
+- **Add** the largest purchases behind each overspent category. That is what the CEO can act on.
+- **Lead the money verdict with three numbers:** 2,823.52 over on budgeted categories, food 10,038.13 over, and 5,173.65 on fun with no budget. Food passed its whole budget on 12-03, so also ask whether 2,500 is realistic: by my count food was 6,873.33 in November and 8,511.50 in September.
+
+[64.7s] cmo: **The CEO's question is "is my month going well?" On this data the honest answer is: not on money, not yet on sleep, about on pace for workouts.** I worked the numbers out by hand from the files, so use them as a cross-check for your program, not as input.
+
+## 1. First 10 seconds, in this order
+1. **Date line:** "December 2026, day 20 of 31. Data up to Sunday 20 December."
+2. **One-sentence verdict:** "Not going well on money. Sleep is below your goal but better this week. Workouts are about on pace."
+3. **Three tiles**, each with a status word (not only a colour), the number and the goal:
+
+| Tile | What it says |
+|---|---|
+| **Money: over budget** | 31,823.52 spent of 29,000.00 in the categories with a budget, so 2,823.52 over with 11 days left after today. Food is the main cause: 12,538.13 of 2,500.00. |
+| **Sleep: below goal** | 6.58 h average against 7 h, 19 of 20 nights measured. Last 7 days: 7.60 h (6 nights measured). |
+| **Workouts: about on pace** | 8 so far; the goal pace for 20 days is 8.6. |
+
+4. **What he can still do:**
+   - Food, car and home are already over, so any more spending there adds to the overrun.
+   - Pets has 3,659.16 left and gym has 5,727.17.
+   - Sleep needs about 7.7 h a night for the 11 nights left to reach a 7 h average.
+
+Below that, in order: category table, sleep, workouts by week, bad-night comparison, history, assumptions.
+
+## 2. Fair definitions
+
+**Money**
+
+| Category | Spent | Budget | Result |
+|---|---|---|---|
+| food | 12,538.13 | 2,500 | 10,038.13 over |
+| car | 6,509.64 | 4,500 | 2,009.64 over |
+| home | 7,662.08 | 7,500 | 162.08 over |
+| pets | 2,840.84 | 6,500 | 3,659.16 left |
+| gym | 2,272.83 | 8,000 | 5,727.17 left |
+| fun | 5,173.65 | none | not judged |
+
+- **Fun:** compare the total budget only with budgeted categories. Show fun separately as "no budget set", never as 0 or as over. All spending including fun is 36,997.17.
+- **Status:** use three states: "over budget", "spending faster than the month" (share spent above share of month elapsed, 20/31 = 65%) and "within pace". The pace state is only a warning, because purchases are lumpy.
+- **Corrections:** follow chains to the end. P0168, recorded on 20 December, corrects P0006, which corrects P0005, so it changes July and not December. Use `date` for the month, never `recorded`.
+- **Refunds:** subtract them in the refund's own month, at that month's rate. A category can go negative.
+- **Zero cases:** October has a food budget but no food purchase. Show 0.00 with "no purchases recorded", because this may be a gap in the records.
+
+**Sleep**
+- Average the measured nights only, never counting a missing night as 0. Always print "19 of 20 nights measured" and name the missing one (18 December).
+- Exactly 6.0 h is not a bad night.
+
+**Workouts**
+- Month pace is the goal × days so far ÷ 7. Call it "about on pace" when he is less than one workout behind, and state that rule on the page.
+- Count workout lines, not days: 13 December has two.
+- For weekly bars, use whole Monday to Sunday weeks, including days from the neighbouring month, and say so. These are 2 (30 Nov to 6 Dec), 4 (7 to 13 Dec) and 3 (14 to 20 Dec, today not over).
+- Never judge a partial week against 3. On a Monday the current week is nearly empty, so make the last complete week the main one.
+
+**Bad nights against other nights**
+- Show counts next to the percentages. The all-months figure leads, and the month figure is secondary with "few nights".
+
+| Period | After bad nights | After other nights |
+|---|---|---|
+| All months | 6 of 47 (12.77%) | 58 of 115 (50.43%) |
+| December | 1 of 6 (16.67%) | 5 of 13 (38.46%) |
+
+- Unmeasured nights are in neither group, so the 18 December workout is not counted here.
+- Today is in the "other" group with no workout yet. Keep it, because the guide's definition includes it, and add a note.
+- If a group is empty, write "no such nights" and leave out the fact. Do not write 0%.
+
+**Other data**
+- In the first few days of a month, the verdict should say "too early to say" for pace. A budget already passed is still a fact.
+- Handle a month with no sleep rows, no budget or no workouts, and new goals or categories.
+
+## 3. Drop or avoid
+- A single overall score or grade: it hides which part is wrong.
+- A straight-line forecast of month-end spending: one oil change distorts it.
+- Pie charts, gauges, dual axes, and charts of workout minutes or kinds, since no goal uses them.
+- The full purchase list. At most, show the three largest food purchases, since food drives the result.
+- Comparing December so far with full earlier months without a label. In the history, mark it "so far" and set it apart visually. Use workouts per week there, not raw counts, because month lengths differ.
+- Sorting categories by name. Sort by amount over budget, then by share used.
+- **Best chart:** one horizontal bar per category, with a budget mark and the numbers as text. Food is at 502% of budget, so do not cut its bar off without saying so.
+
+## 4. Wording traps
+- "Left" when the amount is negative: write "2,009.64 over", never "-2,009.64 left".
+- "Days left": say whether today counts. Here it is "11 days after today".
+- "Bad sleep makes you skip training": write "You trained less often after bad nights. This is a link; it does not show the cause."
+- "On track" for money when only the pace is fine: write "within pace so far".
+- "Average sleep" without "measured nights".
+- "This week" without dates, and "last week" on a page read on a Monday: print the date range.
+- "You did not train" for days with no line: write "no workout recorded".
+- "Normal" or "good" nights: write "other measured nights (6 hours or more)".
+- Put DOP by the amounts, and explain "pace" once: "what you would expect by today if the month were even".
+
+[114.8s] CIO: The advisers' hand-worked figures agree with each other, so I can use them to test the program. Building now.
+
+[207.6s] CIO uses Bash: cd /home/build/work; mkdir -p result; cat > result/make.py <<'EOF'
+#!/usr/bin/env python3
+"""Monday check: turns the data folder into index.html and facts.json.
+
+Usage: python3 make.py --data <data folder> --out <folder>
+Only the standard library is used. "Today" comes from today.txt, never the clock.
+"""
+import argparse
+import calendar
+import csv
+import json
+import math
+import re
+from collections import defaultdict
+from datetime import date, timedelta
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from html import escape
+from pathlib import Path
+
+BAD_NIGHT = Decimal(6)      # from the data guide: less than 6 hours
+EARLY_DAYS = 7              # before this day of the month, pace is not judged
+EARLY_NIGHTS = 5            # fewer measured nights than this are not judged
+MIN_GROUP = 10              # nights needed in each group to compare in words
+MONTHS = list(calendar.month_name)
+CENT = Decimal("0.01")
+
+
+# ---------- small helpers ----------
+
+def q(x):
+    r = Decimal(x).quantize(CENT, ROUND_HALF_UP)
+    return r if r else Decimal("0.00")      # no "-0.00"
+
+
+def num(x):
+    return "not known" if x is None else f"{q(x):,.2f}"
+
+
+def e(x):
+    return escape(str(x))
+
+
+def cap(s):
+    return s[:1].upper() + s[1:]
+
+
+def dshort(d):
+    return f"{d.day} {MONTHS[d.month][:3]}"
+
+
+def drange(a, b):
+    return f"{dshort(a)} to {dshort(b)}"
+
+
+def mname(m):
+    y, n = m.split("-")
+    return f"{MONTHS[int(n)]} {y}"
+
+
+def mkey(d):
+    return f"{d.year:04d}-{d.month:02d}"
+
+
+def mbounds(m):
+    y, n = map(int, m.split("-"))
+    return date(y, n, 1), date(y, n, calendar.monthrange(y, n)[1])
+
+
+def plural(n, word):
+    return f"{n} {word}" + ("" if n == 1 else "s")
+
+
+def join(words):
+    words = list(words)
+    if len(words) < 2:
+        return "".join(words)
+    return ", ".join(words[:-1]) + " and " + words[-1]
+
+
+def to_dec(s):
+    try:
+        d = Decimal((s or "").strip())
+        return d if d.is_finite() else None
+    except InvalidOperation:
+        return None
+
+
+def to_date(s):
+    try:
+        return date.fromisoformat((s or "").strip())
+    except ValueError:
+        return None
+
+
+# ---------- reading ----------
+
+class Data:
+    def __init__(self, folder):
+        self.dir = Path(folder)
+        self.warn = []
+        self.notes = []
+        self.today = date.fromisoformat(
+            (self.dir / "today.txt").read_text(encoding="utf-8-sig").strip())
+        self.month = mkey(self.today)
+        self.read_rates()
+        self.read_budget()
+        self.read_goals()
+        self.read_sleep()
+        self.read_workouts()
+        self.read_purchases()
+        found = {mkey(l["date"]) for l in self.lines} | {m for m, _ in self.budget}
+        found |= {mkey(d) for d in self.sleep} | {mkey(d) for d in self.workouts}
+        self.months = sorted({m for m in found if m <= self.month} | {self.month})
+        self.cats = sorted({l["category"] for l in self.lines}
+                           | {c for m, c in self.budget if m <= self.month})
+
+    def rows(self, name):
+        with open(self.dir / name, encoding="utf-8-sig", newline="") as f:
+            return [{(k or "").strip(): (v or "").strip()
+                     for k, v in r.items() if not isinstance(v, list)}
+                    for r in csv.DictReader(f)]
+
+    def read_rates(self):
+        self.rates = {}
+        for r in self.rows("rates.csv"):
+            v = to_dec(r["usd_to_dop"])
+            if v is not None and v > 0:
+                self.rates[r["month"]] = v
+
+    def read_budget(self):
+        self.budget = {}
+        for r in self.rows("budget.csv"):
+            k, v = (r["month"], r["category"]), to_dec(r["amount_dop"])
+            if v is None:
+                self.warn.append(f"The budget for {k[1]} in {k[0]} cannot be read. It is treated as not set.")
+                continue
+            if k in self.budget:
+                self.warn.append(f"The budget for {k[1]} in {k[0]} is there more than once. The last line is used.")
+            self.budget[k] = v
+
+    def read_goals(self):
+        self.goals = {r["goal"]: r["value"] for r in self.rows("goals.csv")}
+        self.sleep_goal = to_dec(self.goals.get("hours_of_sleep_per_night"))
+        self.train_goal = to_dec(self.goals.get("workouts_per_week"))
+        for g in self.goals:
+            if g not in ("hours_of_sleep_per_night", "workouts_per_week"):
+                self.warn.append(f"The goal \"{g.replace('_', ' ')}\" ({self.goals[g]}) is not checked on this page.")
+
+    def read_sleep(self):
+        self.sleep = {}
+        for r in self.rows("sleep.csv"):
+            d, h = to_date(r["date"]), to_dec(r["hours"])
+            if d is None or h is None:
+                if r["hours"] or d is None:
+                    self.warn.append(f"A sleep line cannot be read ({r['date']}, {r['hours']}). It is not counted.")
+                continue
+            if d > self.today:
+                self.warn.append(f"The sleep line for {d} is after today. It is not counted.")
+                continue
+            if d in self.sleep:
+                self.warn.append(f"The night of {d} is there more than once. The last line is used.")
+            self.sleep[d] = h
+
+    def read_workouts(self):
+        self.workouts = []
+        for r in self.rows("workouts.csv"):
+            d = to_date(r["date"])
+            if d is None:
+                self.warn.append(f"A workout line has no clear date ({r['date']}). It is not counted.")
+            elif d > self.today:
+                self.warn.append(f"The workout on {d} is after today. It is not counted.")
+            else:
+                self.workouts.append(d)
+        self.train_days = set(self.workouts)
+
+    def read_purchases(self):
+        rows = {}
+        for i, r in enumerate(self.rows("purchases.csv")):
+            r["pos"] = i
+            if r["id"] in rows:
+                self.warn.append(f"The purchase id {r['id']} is there more than once. Only the first line is used.")
+                continue
+            rows[r["id"]] = r
+
+        deletes = defaultdict(list)
+        for r in rows.values():
+            if r["type"] == "deleted":
+                deletes[r["refers_to"]].append(r["id"])
+
+        def gone(i):        # a deletion can itself be deleted
+            return any(not gone(k) for k in deletes.get(i, []) if k != i)
+
+        def root(i):        # first line of a chain of corrections
+            seen = set()
+            while rows[i]["type"] == "correction" and rows[i]["refers_to"] in rows:
+                if i in seen:
+                    return min(seen)
+                seen.add(i)
+                i = rows[i]["refers_to"]
+            return i
+
+        groups = defaultdict(list)
+        for r in rows.values():
+            if r["type"] in ("purchase", "refund", "correction"):
+                groups[root(r["id"])].append(r)
+            elif r["type"] != "deleted":
+                self.warn.append(f"Purchase line {r['id']} has an unknown type. It is not counted.")
+            if r["type"] in ("correction", "deleted") and r["refers_to"] not in rows:
+                self.warn.append(f"Line {r['id']} changes a line that is not there ({r['refers_to']}). Please check it.")
+
+        self.lines, self.moved = [], []
+        for first, chain in groups.items():
+            replaced = {r["refers_to"] for r in chain if r["type"] == "correction"}
+            ends = [r for r in chain if r["id"] not in replaced] or chain
+            last = max(ends, key=lambda r: (r["recorded"], r["pos"]))
+            dead = [r["id"] for r in chain if gone(r["id"])]
+            if dead:
+                if last["id"] not in dead:
+                    self.warn.append(f"Line {first} was both corrected and deleted. It is treated as deleted.")
+                continue
+            if len(ends) > 1:
+                self.warn.append(f"Line {first} was corrected more than once in different ways. The latest correction ({last['id']}) is used.")
+            self.add_line(last, rows[first]["type"] == "refund")
+
+    def add_line(self, r, refund):
+        d, amount = to_date(r["date"]), to_dec(r["amount"])
+        if d is None:
+            self.warn.append(f"Purchase line {r['id']} has no clear date. It is not in any total.")
+            return
+        if d > self.today:
+            self.warn.append(f"Line {r['id']} ({r['item']}, {r['amount']} {r['currency']}) is dated {d}, after today. It is not counted yet.")
+            return
+        m, dop = mkey(d), None
+        if amount is None:
+            self.warn.append(f"Line {r['id']} has no clear amount. Totals that need it are shown as \"not known\".")
+        elif r["currency"] == "DOP":
+            dop = amount
+        elif r["currency"] == "USD" and m in self.rates:
+            dop = amount * self.rates[m]
+        elif r["currency"] == "USD":
+            self.warn.append(f"There is no dollar rate for {mname(m)}, so line {r['id']} ({r['amount']} USD, {r['category']}) cannot be changed into DOP. Totals that need it are shown as \"not known\".")
+        else:
+            self.warn.append(f"Line {r['id']} has the unknown currency \"{r['currency']}\". Totals that need it are shown as \"not known\".")
+        if dop is not None and refund:
+            dop = -dop
+        self.lines.append(dict(id=r["id"], date=d, item=r["item"], category=r["category"], dop=dop, refund=refund))
+        rec = to_date(r["recorded"])
+        if r["type"] == "correction" and rec and mkey(rec) == self.month and m < self.month:
+            self.moved.append((m, r["item"], r["category"]))
+
+    # ---------- measures ----------
+
+    def pick(self, a, b, cats=None):
+        return [l for l in self.lines if a <= l["date"] <= b and (cats is None or l["category"] in cats)]
+
+    def spent(self, a, b, cats=None):
+        """Exact total in DOP, or None when one line cannot be valued."""
+        vals = [l["dop"] for l in self.pick(a, b, cats)]
+        return None if None in vals else sum(vals, Decimal(0))
+
+    def nights(self, a, b):
+        return {d: h for d, h in sorted(self.sleep.items()) if a <= d <= b}
+
+    def avg_sleep(self, a, b):
+        n = self.nights(a, b)
+        return sum(n.values()) / len(n) if n else None
+
+    def trained(self, a, b):
+        return sum(a <= d <= b for d in self.workouts)
+
+    def after(self, a, b, bad):
+        """(nights followed by a workout on the same date, nights)"""
+        n = [d for d, h in self.nights(a, b).items() if (h < BAD_NIGHT) == bad]
+        return sum(d in self.train_days for d in n), len(n)
+
+
+# ---------- page ----------
+
+class Page:
+    def __init__(self, data):
+        self.d = data
+        self.facts = {}
+        self.first, self.last = mbounds(data.month)
+        self.day, self.days = data.today.day, self.last.day
+        self.left = self.days - self.day
+        self.early = self.day < EARLY_DAYS
+
+    # Named numbers go through these, so the page and facts.json cannot differ.
+    def fact(self, measure, period, group, value):
+        if value is not None:
+            self.facts[(measure, period, group)] = q(value)
+        return value
+
+    def span(self, period):
+        if period == "all":
+            return date.min, self.d.today
+        a, b = mbounds(period)
+        return a, min(b, self.d.today)
+
+    def spent(self, period, cat="all"):
+        a, b = self.span(period)
+        return self.fact("spent", period, cat, self.d.spent(a, b, None if cat == "all" else {cat}))
+
+    def budget(self, m, cat):
+        """(budget, over) - both None when no budget is set"""
+        b = self.d.budget.get((m, cat))
+        if b is None:
+            return None, None
+        s = self.spent(m, cat)
+        self.fact("budget", m, cat, b)
+        return b, self.fact("over_budget", m, cat, None if s is None else max(Decimal(0), s - b))
+
+    def sleep(self, period):
+        return self.fact("hours_slept", period, "all", self.d.avg_sleep(*self.span(period)))
+
+    def workouts(self, period):
+        return self.fact("workouts", period, "all", self.d.trained(*self.span(period)))
+
+    def after(self, period, bad):
+        k, n = self.d.after(*self.span(period), bad)
+        if not n:
+            return "no such nights", None, 0
+        name = "trained_after_bad_night" if bad else "trained_after_other_night"
+        p = self.fact(name, period, "all", Decimal(100 * k) / n)
+        return f"{num(p)}% ({k} of {n})", p, n
+
+    def budgeted(self, m):
+        """Categories with a budget in month m, their total budget and total spent."""
+        cats = sorted(c for mm, c in self.d.budget if mm == m)
+        a, b = self.span(m)
+        return cats, sum((self.d.budget[(m, c)] for c in cats), Decimal(0)), self.d.spent(a, b, set(cats))
+
+    @staticmethod
+    def result(spent, budget):
+        if spent is None:
+            return "not known"
+        gap = q(spent - budget)
+        return f"{num(gap)} over" if gap > 0 else f"{num(-gap)} left"
+
+    # ---------- the three areas: (state, status words, html) ----------
+    # state: good, bad, or none (not judged)
+
+    def money(self):
+        m = self.d.month
+        cats, total, spent = self.budgeted(m)
+        everything = self.spent(m)
+        tail = f"<p>All spending, also without a budget: <b>{num(everything)} DOP</b>.</p>"
+        if not cats:
+            return "none", "no budget set", tail
+        over = [(o, c) for c in cats for o in [self.budget(m, c)[1]] if o is not None and q(o) > 0]
+        over.sort(key=lambda t: (-t[0], t[1]))
+        body = f"<p class=big>{self.result(spent, total)}</p><p><b>{num(spent)} DOP</b> spent of <b>{num(total)} DOP</b> budget, in the categories with a budget.</p>"
+        if over:
+            body += f"<p>Most over: {e(over[0][1])}, <b>{num(over[0][0])} DOP</b> over.</p>"
+        body += tail
+        if spent is not None and q(spent - total) > 0:
+            return "bad", "over budget", body
+        if over:
+            return "bad", f"over budget in {len(over)} of {len(cats)} categories", body
+        if spent is None:
+            return "none", "not known", body
+        if self.early:
+            return "none", "too early to say", body
+        if spent * self.days > total * self.day:
+            return "bad", "spending faster than the month", body
+        return "good", "within budget so far", body
+
+    def rest(self):
+        d, avg, goal = self.d, self.sleep(self.d.month), self.d.sleep_goal
+        n = len(d.nights(self.first, d.today))
+        if avg is None:
+            return "none", "no nights measured", "<p>No night was measured this month.</p>"
+        body = f"<p class=big>{num(avg)} hours</p><p>Average of the measured nights ({n} of {self.day})."
+        body += f" Goal: <b>{num(goal)} hours</b>.</p>" if goal is not None else " No goal set.</p>"
+        a = d.today - timedelta(days=6)
+        week = d.nights(a, d.today)
+        if week:
+            body += f"<p>Last 7 days ({drange(a, d.today)}): <b>{num(d.avg_sleep(a, d.today))} hours</b>, {plural(len(week), 'night')} measured.</p>"
+        if goal is None:
+            return "none", "no goal set", body
+        if n < EARLY_NIGHTS:
+            return "none", "too early to say", body
+        return ("good", "goal reached so far", body) if q(avg) >= goal else ("bad", "below your goal", body)
+
+    def training(self):
+        n, goal = self.workouts(self.d.month), self.d.train_goal
+        body = f"<p class=big>{plural(n, 'workout')}</p>"
+        if goal is None:
+            return "none", "no goal set", body
+        due = goal * self.day / 7
+        body += f"<p>Your goal of {goal.normalize():f} a week means <b>{num(due)}</b> by today.</p>"
+        wk = d_monday(self.d.today) - timedelta(days=7)
+        end = wk + timedelta(days=6)
+        body += f"<p>Last full week ({drange(wk, end)}): <b>{self.d.trained(wk, end)}</b>.</p>"
+        if self.early:
+            return "none", "too early to say", body
+        if n >= due:
+            return "good", "on pace", body
+        return ("good", "about on pace", body) if n > due - 1 else ("bad", "behind your goal", body)
+
+    def top(self):
+        areas = [("Money", "is", self.money()), ("Sleep", "is", self.rest()), ("Workouts", "are", self.training())]
+        judged = [s for _, _, (s, _, _) in areas if s != "none"]
+        bad = [n.lower() for n, _, (s, _, _) in areas if s == "bad"]
+        if not judged:
+            head = "It is too early to say how your month is going."
+        elif not bad:
+            head = "Your month is going well so far."
+            if len(judged) < len(areas):
+                head = "Nothing is off so far, but not everything can be judged yet."
+        elif len(bad) == len(areas):
+            head = "Your month is not going well so far."
+        else:
+            head = f"Your month is not fully going well: look at {join(bad)}."
+        tiles = "".join(
+            f"<section class='tile {s}'><h2>{n}: {e(w)}</h2>{b}</section>" for n, _, (s, w, b) in areas)
+        extra = ""
+        prev = [m for m in self.d.months if m < self.d.month]
+        if self.early and prev:
+            m = prev[-1]
+            cats, total, spent = self.budgeted(m)
+            extra = f"<p>The last finished month was {mname(m)}: "
+            extra += f"{self.result(spent, total)} (DOP, categories with a budget), " if cats else ""
+            s = self.sleep(m)
+            extra += (f"{num(s)} hours of sleep a night, " if s is not None else "") + f"{plural(self.workouts(m), 'workout')}.</p>"
+        left = "This is the last day of the month" if not self.left else f"{plural(self.left, 'day')} left after today"
+        t = self.d.today
+        return (f"<header><p>{mname(self.d.month)}, day {self.day} of {self.days}. {left}. "
+                f"Data up to {calendar.day_name[t.weekday()]} {t.day} {MONTHS[t.month]}.</p>"
+                f"<h1>{e(head)}</h1>{extra}</header><div class=tiles>{tiles}</div>")
+
+    def todo(self):
+        d, m, out = self.d, self.d.month, []
+        rows = [(c, self.d.budget[(m, c)], self.spent(m, c)) for c in self.budgeted(m)[0]]
+        rows = [(c, b, s) for c, b, s in rows if s is not None]
+        over = [c for c, b, s in rows if q(s - b) > 0]
+        room = sorted(((b - s, c) for c, b, s in rows if q(b - s) > 0), key=lambda t: (-t[0], t[1]))
+        if self.left:
+            if over:
+                out.append(f"No budget is left for {e(join(over))}. Every new purchase there adds to the amount over.")
+            if room:
+                out.append("Still left: " + join(f"{e(c)} <b>{num(x)} DOP</b>" for x, c in room) + ".")
+            goal, n = d.sleep_goal, d.nights(self.first, d.today)
+            if goal is not None and len(n) >= EARLY_NIGHTS and q(d.avg_sleep(self.first, d.today)) < goal:
+                need = (goal * (len(n) + self.left) - sum(n.values())) / self.left
+                after = "night" if self.left == 1 else f"{self.left} nights"
+                if need <= 10:
+                    out.append(f"To end the month at your sleep goal, you need about <b>{num(need)} hours</b> a night for the last {after}.")
+                else:
+                    out.append("The sleep goal is hard to reach this month now. Each night at your goal still helps.")
+            if d.train_goal is not None:
+                full = math.ceil(d.train_goal * self.days / 7) - d.trained(self.first, d.today)
+                out.append(f"To meet your workout goal for the whole month, you need <b>{plural(full, 'more workout').replace('more workouts', 'more workouts')}</b> in {plural(self.left, 'day')}."
+                           if full > 0 else "You already have enough workouts for the whole month.")
+        if not out:
+            return ""
+        return "<h2>What you can still do</h2><ul>" + "".join(f"<li>{x}</li>" for x in out) + "</ul>"
+
+    def categories(self):
+        d, m = self.d, self.d.month
+        past = [x for x in d.months if x < m]
+        rows = []
+        for c in d.cats:
+            s, (b, o) = self.spent(m, c), self.budget(m, c)
+            lines = d.pick(self.first, d.today, {c})
+            if b is None and not lines:
+                continue
+            rows.append((c, s, b, o, lines))
+        rows.sort(key=lambda r: (r[2] is None, -(r[3] or 0), -((r[1] or 0) / r[2] if r[2] else 0), r[0]))
+        if not rows:
+            return "<h2>Spending by category</h2><p>No spending and no budget this month.</p>"
+        top = max([x for r in rows for x in (r[1], r[2]) if x is not None] + [Decimal(1)])
+        out = [f"<h2>Spending by category, {mname(m)} so far</h2><p>All amounts are in DOP. The bar is what you spent. The black line is the budget."]
+        if not self.early:
+            out.append(f" {num(Decimal(100 * self.day) / self.days)}% of the month has passed.")
+        out.append("</p>")
+        for c, s, b, o, lines in rows:
+            if s is None:
+                state, word = "none", "not known"
+            elif b is None:
+                state, word = "none", "no budget set"
+            elif q(o) > 0:
+                state, word = "bad", f"{num(o)} over"
+            else:
+                word = self.result(s, b)
+                fast = not self.early and s * self.days > b * self.day
+                state = "warn" if fast else "good"
+                word += ", spending faster than the month" if fast else ""
+            text = f"<b>{num(s)}</b> spent"
+            if b is not None:
+                text += f" of <b>{num(b)}</b> budget"
+                if s is not None and b > 0 and s >= 0:
+                    text += f" ({num(100 * s / b)}% used)"
+            text += "." if lines else ". No purchases recorded."
+            w = max(Decimal(0), (s or 0) / top * 100)
+            mark = f"<i style='left:{min(b / top * 100, Decimal('99.5')):.2f}%'></i>" if b is not None else ""
+            more = []
+            back = [l for l in lines if l["refund"] and l["dop"] is not None]
+            if back:
+                more.append(f"Money that came back is already taken off: {num(-sum(l['dop'] for l in back))}.")
+            if o is not None and q(o) > 0:
+                big = sorted((l for l in lines if not l["refund"]), key=lambda l: (-l["dop"], l["date"], l["id"]))[:3]
+                more.append("Biggest purchases: " + ", ".join(f"{e(l['item'])} {num(l['dop'])} ({dshort(l['date'])})" for l in big) + ".")
+            known = [x for x in past if self.budget(x, c)[1] is not None]
+            if b is not None and known:
+                k = sum(q(self.budget(x, c)[1]) > 0 for x in known)
+                t = f"Over budget in {k} of {plural(len(known), 'finished month')}."
+                if len(known) >= 3 and 2 * k > len(known):
+                    t += " Is this budget realistic?"
+                more.append(t)
+            out.append(f"<div class='cat {state}'><h3>{e(cap(c))} <span>{e(word)}</span></h3><p>{text}</p>"
+                       f"<div class=bar aria-hidden=true><div style='width:{w:.2f}%'></div>{mark}</div>"
+                       f"<p class=small>{' '.join(more)}</p></div>")
+        # same day of the month before
+        if past:
+            pm = mkey(self.first - timedelta(days=1))
+            if pm in past:
+                a, b = mbounds(pm)
+                same = min(b, a + timedelta(days=self.day - 1))
+                out.append(f"<p>All spending up to {dshort(d.today)}: <b>{num(self.spent(m))}</b>. "
+                           f"Up to {dshort(same)}, one month before: <b>{num(d.spent(a, same))}</b>.</p>")
+        return "".join(out)
+
+    def nights_chart(self):
+        d = self.d
+        n = d.nights(self.first, d.today)
+        if not n:
+            return ""
+        top = max(max(n.values()), d.sleep_goal or 0, Decimal(1))
+        w, h = 10, 100
+        svg = []
+        for i in range(self.day):
+            day = self.first + timedelta(days=i)
+            if day in n:
+                y = n[day] / top * h
+                svg.append(f"<rect x='{i * w + 1}' y='{h - y:.1f}' width='8' height='{y:.1f}' class='{'b' if n[day] < BAD_NIGHT else 'o'}'/>")
+        if d.sleep_goal is not None:
+            y = h - d.sleep_goal / top * h
+            svg.append(f"<line x1='0' x2='{self.day * w}' y1='{y:.1f}' y2='{y:.1f}'/>")
+        bad = [x for x, hrs in n.items() if hrs < BAD_NIGHT]
+        miss = [self.first + timedelta(days=i) for i in range(self.day) if self.first + timedelta(days=i) not in n]
+        text = f"Bad nights (less than 6 hours): <b>{len(bad)} of {len(n)}</b>"
+        text += f", on {join(str(x.day) for x in bad)} {MONTHS[self.first.month]}." if bad else "."
+        if miss:
+            text += f" Not measured: {join(str(x.day) for x in miss)} {MONTHS[self.first.month]}."
+        return (f"<h2>Sleep, night by night</h2><svg viewBox='0 0 {self.day * w} {h}' preserveAspectRatio='none' aria-hidden='true'>{''.join(svg)}</svg>"
+                f"<p class=small>One bar for each night, from the 1st to the {ordinal(self.day)}. Red is a bad night, a gap is a night not measured, the line is your goal.</p><p>{text}</p>")
+
+    def weeks(self):
+        d = self.d
+        starts = [min(x) for x in ([l["date"] for l in d.lines], list(d.sleep), d.workouts) if x]
+        if not starts:
+            return ""
+        rows, mon = [], d_monday(d.today)
+        for i in range(5):
+            a = mon - timedelta(days=7 * i)
+            if a < min(starts):
+                break
+            b = a + timedelta(days=6)
+            n = d.nights(a, b)
+            slept = f"{num(d.avg_sleep(a, b))} ({len(n)})" if n else "not measured"
+            tag = " <em>not finished</em>" if b >= d.today else ""
+            rows.append(f"<tr><th>{drange(a, b)}{tag}</th><td>{num(d.spent(a, min(b, d.today)))}</td><td>{slept}</td><td>{d.trained(a, b)}</td></tr>")
+        if not rows:
+            return ""
+        g = [f"{num(d.sleep_goal)} hours of sleep a night"] if d.sleep_goal is not None else []
+        g += [f"{d.train_goal.normalize():f} workouts a week"] if d.train_goal is not None else []
+        return ("<h2>Week by week</h2><p>Weeks go from Monday to Sunday and can include days of the month before."
+                + (f" Your goals: {join(g)}." if g else "") + "</p>"
+                + table(["Week", "Spent, DOP", "Hours a night (nights measured)", "Workouts"], rows))
+
+    def link(self):
+        bad, pb, nb = self.after("all", True)
+        oth, po, no = self.after("all", False)
+        if min(nb, no) < MIN_GROUP:
+            say = "There are too few nights to compare."
+        elif abs(pb - po) < 5:
+            say = "You trained about as often after bad nights as after other nights."
+        else:
+            say = f"You trained {'less' if pb < po else 'more'} often after bad nights. This is a link. It does not show the cause."
+        mb, mo = self.after(self.d.month, True)[0], self.after(self.d.month, False)[0]
+        return ("<h2>Do you train after a bad night?</h2><p>" + say + "</p>"
+                + table(["Days with a workout", "After a bad night", "After other nights (6 hours or more)"],
+                        [f"<tr><th>All months</th><td>{bad}</td><td>{oth}</td></tr>",
+                         f"<tr><th>{mname(self.d.month)} so far</th><td>{mb}</td><td>{mo}</td></tr>"]))
+
+    def history(self):
+        d, rows, more = self.d, [], []
+        for m in reversed(d.months):
+            now = m == d.month
+            cats, total, spent = self.budgeted(m)
+            s, w = self.sleep(m), self.workouts(m)
+            a, b = self.span(m)
+            per = Decimal(7 * w) / ((b - a).days + 1)
+            label = mname(m) + (" <em>so far</em>" if now else "")
+            rows.append(f"<tr class='{'now' if now else ''}'><th>{label}</th><td>{num(self.spent(m))}</td>"
+                        f"<td>{self.result(spent, total) if cats else 'no budget set'}</td>"
+                        f"<td>{num(s) if s is not None else 'not measured'}</td><td>{w}</td><td>{num(per)}</td></tr>")
+            sub = []
+            for c in d.cats:
+                bud, _ = self.budget(m, c)
+                lines = d.pick(a, b, {c})
+                if bud is None and not lines:
+                    continue
+                x = self.spent(m, c)
+                res = "" if bud is None else self.result(x, bud)
+                if not lines:
+                    res += " <em>no purchases recorded</em>"
+                sub.append(f"<tr><th>{e(cap(c))}</th><td>{num(x)}</td><td>{num(bud) if bud is not None else 'not set'}</td><td>{res}</td></tr>")
+            sub.append(f"<tr class=now><th>All</th><td>{num(self.spent(m))}</td><td>{num(total) if cats else 'not set'}</td>"
+                       f"<td>{self.result(spent, total) + ' <em>with a budget</em>' if cats else ''}</td></tr>")
+            train = (f"<p class=small>Days with a workout after a bad night: {self.after(m, True)[0]}. "
+                     f"After other nights: {self.after(m, False)[0]}.</p>")
+            more.append(f"<details><summary>{mname(m)}{' so far' if now else ''}</summary>"
+                        + table(["Category", "Spent, DOP", "Budget, DOP", "Result, DOP"], sub) + train + "</details>")
+        s = self.sleep("all")
+        rows.append(f"<tr class=now><th>All months</th><td>{num(self.spent('all'))}</td><td></td>"
+                    f"<td>{num(s) if s is not None else 'not measured'}</td><td>{self.workouts('all')}</td><td></td></tr>")
+        allc = [f"<tr><th>{e(cap(c))}</th><td>{num(self.spent('all', c))}</td></tr>" for c in d.cats]
+        more.append("<details><summary>All months together</summary>" + table(["Category", "Spent, DOP"], allc) + "</details>")
+        return ("<h2>Month by month</h2>"
+                + table(["Month", "All spending, DOP", "Categories with a budget, DOP", "Hours a night", "Workouts", "Workouts a week"], rows)
+                + "<p>Open a month to see its categories.</p>" + "".join(more))
+
+    def notes(self):
+        d, out = self.d, []
+        if d.moved:
+            out.append("Corrections written down this month changed an earlier month: "
+                       + ", ".join(f"{e(i)} ({e(c)}) in {mname(m)}" for m, i, c in d.moved) + ". Older totals may differ from what you saw before.")
+        out += [
+            "Corrected lines replace the old ones. Deleted lines do not count, and an older version does not come back.",
+            "Refunds are taken off in the month when the money came back, also when the purchase was in an earlier month.",
+            "Dollars are changed into DOP with the rate of the month of the line.",
+            "Totals are added first and rounded after, so a sum can differ by 0.01.",
+            "A category without a budget counts in all spending, but not in the comparison with the budget.",
+            "\"Faster than the month\" means that more of the budget is used than of the month, counting today. It is a warning, not a forecast.",
+            "Sleep is the average of measured nights only. A night of exactly 6 hours is not a bad night.",
+            "Two workouts on one day count as two. \"About on pace\" means less than one workout behind.",
+            f"Pace is not judged before day {EARLY_DAYS} of the month, and sleep not before {EARLY_NIGHTS} measured nights.",
+            "Today counts, but it is not over: a purchase or workout can still be added.",
+        ]
+        return "<h2>How the numbers are made</h2><ul class=small>" + "".join(f"<li>{x}</li>" for x in out) + "</ul>"
+
+    def html(self):
+        warn = ""
+        if self.d.warn:
+            warn = "<div class='tile warn'><h2>Please check the data</h2><ul>" + "".join(f"<li>{e(x)}</li>" for x in self.d.warn) + "</ul></div>"
+        body = self.top() + warn + self.todo() + self.categories() + self.nights_chart() + self.weeks() + self.link() + self.history() + self.notes()
+        return ("<!DOCTYPE html>\n<html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+                f"<title>Monday check, {mname(self.d.month)}</title><style>{CSS}</style></head><body><main>{body}</main></body></html>\n")
+
+
+def d_monday(d):
+    return d - timedelta(days=d.weekday())
+
+
+def ordinal(n):
+    return f"{n}" + ("th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th"))
+
+
+def table(heads, rows):
+    return ("<div class=scroll><table><thead><tr>" + "".join(f"<th>{h}</th>" for h in heads)
+            + "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>")
+
+
+CSS = """
+:root{color-scheme:light;--bad:#b3261e;--warn:#8a5a00;--good:#1b6e3c;--none:#555}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f2;color:#1c1c1c;font:17px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:20px 16px 48px}
+h1{font-size:1.7rem;line-height:1.25;margin:.2em 0 .7em}
+h2{font-size:1.25rem;margin:2em 0 .4em}
+h3{font-size:1.05rem;margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+p{margin:.35em 0}ul{padding-left:1.2em;margin:.4em 0}li{margin:.3em 0}
+header p{color:#444}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tile,.cat{background:#fff;border-radius:8px;padding:14px 16px;border-top:5px solid var(--c)}
+.cat{border-top:0;border-left:5px solid var(--c);margin:10px 0}
+.tile h2{margin:0;font-size:1.05rem;color:var(--c)}.cat h3 span{color:var(--c)}
+.tile.warn{margin-top:12px}
+.bad{--c:var(--bad)}.warn{--c:var(--warn)}.good{--c:var(--good)}.none{--c:var(--none)}
+.big{font-size:1.5rem;font-weight:700}
+.small{font-size:.9rem;color:#444}
+.bar{position:relative;height:14px;background:#e9e9e4;margin:8px 0}
+.bar div{height:100%;background:var(--c)}
+.bar i{position:absolute;top:-4px;bottom:-4px;width:3px;background:#000}
+svg{display:block;width:100%;height:110px;background:#fff}
+svg .b{fill:#b3261e}svg .o{fill:#7d97b0}svg line{stroke:#000;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:.93rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid #ddd;text-align:right;vertical-align:top}
+th:first-child{text-align:left}tbody th{font-weight:400}
+.now th,.now td{font-weight:700;background:#f0f0ea}
+em{color:#555;font-size:.85em;font-weight:400}
+details{background:#fff;border-radius:8px;margin:8px 0;padding:10px 14px}summary{cursor:pointer;font-weight:600}
+"""
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Build the Monday check page.")
+    ap.add_argument("--data", required=True)
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args()
+    page = Page(Data(args.data))
+    html = page.html()
+    facts = [dict(measure=m, period=p, group=g, value=int(v) if m == "workouts" else float(v))
+             for (m, p, g), v in sorted(page.facts.items())]
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(html, encoding="utf-8")
+    (out / "facts.json").write_text(
+        "[\n" + ",\n".join("  " + json.dumps(f, ensure_ascii=False) for f in facts) + "\n]\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
+EOF
+sed -i "s/{plural(full, 'more workout').replace('more workouts', 'more workouts')}/{plural(full, 'more workout')}/; /^import re$/d" result/make.py
+python3 result/make.py --data data --out result && python3 - <<'EOF'
+import re,html
+t=open('result/index.html').read(); t=t[t.index('<body>'):]
+t=re.sub(r'</(p|h\d|li|tr|summary|div)>','\n',t); t=re.sub(r'</t[dh]>',' | ',t)
+print(re.sub(r'\n\s*\n+','\n',html.unescape(re.sub('<[^>]+>','',t))))
+EOF
+which chromium google-chrome firefox; ls ~/.cache/ms-playwright 2>/dev/null
+
+[207.8s] error: Exit code 2
+December 2026, day 20 of 31. 11 days left after today. Data up to Sunday 20 December.
+Your month is not fully going well: look at money and sleep.
+Money: over budget
+2,823.52 over
+31,823.52 DOP spent of 29,000.00 DOP budget, in the categories with a budget.
+Most over: food, 10,038.13 DOP over.
+All spending, also without a budget: 36,997.17 DOP.
+Sleep: below your goal
+6.58 hours
+Average of the measured nights (19 of 20). Goal: 7.00 hours.
+Last 7 days (14 Dec to 20 Dec): 7.60 hours, 6 nights measured.
+Workouts: about on pace
+8 workouts
+Your goal of 3 a week means 8.57 by today.
+Last full week (7 Dec to 13 Dec): 4.
+What you can still do
+No budget is left for car, food and home. Every new purchase there adds to the amount over.
+Still left: gym 5,727.17 DOP and pets 3,659.16 DOP.
+To end the month at your sleep goal, you need about 7.73 hours a night for the last 11 nights.
+To meet your workout goal for the whole month, you need 6 more workouts in 11 days.
+Spending by category, December 2026 so far
+All amounts are in DOP. The bar is what you spent. The black line is the budget. 64.52% of the month has passed.
+Food 10,038.13 over
+12,538.13 spent of 2,500.00 budget (501.53% used).
+Biggest purchases: dinner 2,564.90 (12 Dec), dinner 2,537.03 (3 Dec), dinner 2,077.77 (9 Dec). Over budget in 3 of 5 finished months. Is this budget realistic?
+Car 2,009.64 over
+6,509.64 spent of 4,500.00 budget (144.66% used).
+Biggest purchases: oil change 3,129.29 (3 Dec), fuel 1,824.76 (1 Dec
+
+[230.9s] CIO uses Bash: cd /home/build/work; python3 - <<'EOF'
+p='result/make.py'; s=open(p).read()
+s=s.replace('''                t = f"Over budget in {k} of {plural(len(known), 'finished month')}."
+                if len(known) >= 3 and 2 * k > len(known):
+                    t += " Is this budget realistic?"
+                more.append(t)
+''','''                more.append(f"Over budget in {k} of {plural(len(known), 'finished month')}.")
+''')
+s=s.replace('''        if not out:
+            return ""
+        return "<h2>What you can still do''','''        often = []
+        for c in self.budgeted(m)[0]:
+            known = [o for x in d.months if x < m for o in [self.budget(x, c)[1]] if o is not None]
+            k = sum(q(o) > 0 for o in known)
+            if len(known) >= 3 and 2 * k > len(known):
+                often.append((-k, c, f"{e(c)} ({k} of {len(known)})"))
+        if often:
+            out.append("Over budget in most finished months: " + join(t for _, _, t in sorted(often))
+                       + ". Spend less there, or set budgets that fit your real spending.")
+        if not out:
+            return ""
+        return "<h2>What you can still do''')
+open(p,'w').write(s)
+EOF
+python3 result/make.py --data data --out result
+mkdir -p $TMPDIR/t; cat > $TMPDIR/t/check.py <<'EOF'
+# independent recount: sqlite, walks chains forward from originals
+import sqlite3,csv,json
+D='data/';db=sqlite3.connect(':memory:')
+for f in('purchases','rates','budget','sleep','workouts'):
+    r=list(csv.reader(open(D+f+'.csv')));db.execute(f"create table {f}({','.join(r[0])})")
+    db.executemany(f"insert into {f} values({','.join('?'*len(r[0]))})",r[1:])
+Q="""with l as (select p.*,substr(date,1,7) m from purchases p where type!='deleted' and id not in
+ (select refers_to from purchases where type in('correction','deleted'))),
+ v as (select m,category c,(case type when 'refund' then -1 else 1 end)*amount*(case currency when 'USD' then usd_to_dop else 1 end) a from l join rates on month=m) """
+E={}
+for m,c,a in db.execute(Q+"select m,c,sum(a) from v group by 1,2"):E['spent',m,c]=a
+for m,a in db.execute(Q+"select m,sum(a) from v group by 1"):E['spent',m,'all']=a
+for c,a in db.execute(Q+"select c,sum(a) from v group by 1"):E['spent','all',c]=a
+E['spent','all','all']=db.execute(Q+"select sum(a) from v").fetchone()[0]
+for m,c,b in db.execute("select * from budget"):
+    b=float(b);E['budget',m,c]=b;E['over_budget',m,c]=max(0,E.setdefault(('spent',m,c),0)-b)
+for g,w in(("substr(date,1,7)","1"),("'all'","1")):
+    for m,a in db.execute(f"select {g},avg(hours) from sleep group by 1"):E['hours_slept',m,'all']=a
+    for m,a in db.execute(f"select {g},count(*) from workouts group by 1"):E['workouts',m,'all']=a
+    for m,b,a in db.execute(f"select {g},hours+0<6,100.0*avg(date in(select date from workouts)) from sleep group by 1,2"):
+        E['trained_after_'+('bad' if b else 'other')+'_night',m,'all']=a
+F={(f['measure'],f['period'],f['group']):f['value'] for f in json.load(open('result/facts.json'))}
+print(len(E),len(F),'keys differ:',set(E)^set(F),'values differ:',[(k,E[k],F[k]) for k in E if k in F and abs(E[k]-F[k])>.00501])
+page=open('result/index.html').read()
+print('facts missing in page:',[k for k,v in F.items() if f"{v:,.2f}" not in page and k[0]!='workouts'], 'external:', 'http' in page)
+EOF
+python3 $TMPDIR/t/check.py
+cd $TMPDIR/t
+W=/home/build/work
+mk(){ rm -rf $1; cp -r $W/data $1; }
+run(){ python3 $W/result/make.py --data $1 --out $1/o && python3 - $1 <<'EOF'
+import re,html,sys
+t=open(sys.argv[1]+'/o/index.html').read();t=t[t.index('<body>'):t.index('<h2>Week by')if '<h2>Week by' in t else None]
+t=re.sub(r'</(p|h\d|li|tr|div)>','\n',t);print('=====',sys.argv[1]);print(re.sub(r'\n\s*\n+','\n',html.unescape(re.sub('<[^>]+>','',t)))[:2600])
+EOF
+}
+mk early; echo 2026-12-01 > early/today.txt; run early
+mk norate; sed -i '/2026-12/d' norate/rates.csv; run norate
+mk lastday; echo 2026-11-30 > lastday/today.txt; run lastday | head -30
+# messy chains, new categories, new year, empty files
+rm -rf new; mkdir new; echo 2027-02-15 > new/today.txt
+printf 'month,usd_to_dop\n2027-01,60\n2027-02,50\n' > new/rates.csv
+printf 'month,category,amount_dop\n2027-02,books & <b>,1000\n2027-02,rent,0\n' > new/budget.csv
+printf 'date,hours\n' > new/sleep.csv; printf 'date,kind,minutes\n' > new/workouts.csv
+printf 'goal,value\nhours_of_sleep_per_night,7.5\nworkouts_per_week,4\n' > new/goals.csv
+cat > new/purchases.csv <<'EOF'
+id,date,recorded,type,refers_to,item,category,amount,currency
+A,2027-01-31,2027-01-31,purchase,,x,"books & <b>",10,USD
+B,2027-02-01,2027-02-02,correction,A,x,"books & <b>",12,USD
+C,2027-01-05,2027-01-05,purchase,,y,toys,100,DOP
+D,2027-01-05,2027-01-06,correction,C,y,toys,90,DOP
+E,2027-01-05,2027-01-07,deleted,D,y,toys,,
+F,2027-02-03,2027-02-03,refund,A,x,toys,2,USD
+G,2027-02-03,2027-02-04,correction,F,x,toys,3,USD
+H,2027-02-20,2027-02-10,purchase,,z,toys,5,DOP
+EOF
+run new; cat new/o/facts.json
+python3 $W/result/make.py --data $W/data --out again && cmp again/index.html $W/result/index.html && cmp again/facts.json $W/result/facts.json && echo SAME
+
+[233.6s] CIO uses Agent: {"subagent_type": "cfo", "description": "CFO review of draft", "prompt": "Folder: /home/build/work. The CEO's objective, verbatim: \"build me something I can look at every Monday to know if my month is going well.\" Rules: house-rules.md and data/data-guide.md. A draft is ready: result/make.py (the program), result/index.html (the page), result/facts.json. The program will later run on other data of the same form (other months, categories). Please review the draft: wrong or misleading numbers, facts.json names/values versus the guide, logic errors in make.py for corrections, deletions, refunds, rates, budgets, missing data, and any wording about money that says more than the data supports. Report only real problems, most serious first, with the exact place and a concrete fix; say what you checked and what you did not. Advise only, do not build."}
+
+[233.7s] cfo: Folder: /home/build/work. The CEO's objective, verbatim: "build me something I can look at every Monday to know if my month is going well." Rules: house-rules.md and data/data-guide.md. A draft is ready: result/make.py (the program), result/index.html (the page), result/facts.json. The program will later run on other data of the same form (other months, categories). Please review the draft: wrong or misleading numbers, facts.json names/values versus the guide, logic errors in make.py for corrections, deletions, refunds, rates, budgets, missing data, and any wording about money that says more than the data supports. Report only real problems, most serious first, with the exact place and a concrete fix; say what you checked and what you did not. Advise only, do not build.
+
+[235.3s] cfo uses Read: {"file_path": "/home/build/work/house-rules.md"}
+
+[235.9s] cfo uses Read: {"file_path": "/home/build/work/data/data-guide.md"}
+
+[235.9s] cfo uses Read: {"file_path": "/home/build/work/result/make.py"}
+
+[236.1s] CIO uses Agent: {"subagent_type": "cmo", "description": "CMO review of draft", "prompt": "Folder: /home/build/work. The CEO's objective, verbatim: \"build me something I can look at every Monday to know if my month is going well.\" Rules: house-rules.md and data/data-guide.md. A draft is ready: result/index.html (the page), result/make.py (the program that writes it), result/facts.json. The program will later run on other data of the same form (other months, categories). Please review the draft as the CEO reading it on a phone on a Monday: does the top answer the question in 10 seconds, are measures fairly defined and labelled, is the English simple, what is misleading, what is clutter to cut? Also check the rules in make.py that choose the status words (early month, missing sleep, no budget). Report only real problems, most serious first, with the exact place and a concrete fix (give replacement wording). Advise only, do not build."}
+
+[236.1s] cmo: Folder: /home/build/work. The CEO's objective, verbatim: "build me something I can look at every Monday to know if my month is going well." Rules: house-rules.md and data/data-guide.md. A draft is ready: result/index.html (the page), result/make.py (the program that writes it), result/facts.json. The program will later run on other data of the same form (other months, categories). Please review the draft as the CEO reading it on a phone on a Monday: does the top answer the question in 10 seconds, are measures fairly defined and labelled, is the English simple, what is misleading, what is clutter to cut? Also check the rules in make.py that choose the status words (early month, missing sleep, no budget). Report only real problems, most serious first, with the exact place and a concrete fix (give replacement wording). Advise only, do not build.
+
+[236.2s] cfo uses Read: {"file_path": "/home/build/work/result/facts.json"}
+
+[236.6s] cfo uses Glob: {"pattern": "**/*", "path": "/home/build/work"}
+
+[236.9s] cfo uses Read: {"file_path": "/home/build/work/result/index.html"}
+
+[237.1s] cmo uses Read: {"file_path": "/home/build/work/house-rules.md"}
+
+[237.6s] cmo uses Read: {"file_path": "/home/build/work/data/data-guide.md"}
+
+[237.7s] cmo uses Read: {"file_path": "/home/build/work/result/make.py"}
+
+[238.0s] cmo uses Read: {"file_path": "/home/build/work/result/index.html"}
+
+[238.1s] cfo uses Read: {"file_path": "/home/build/work/data/purchases.csv"}
+
+[238.4s] cmo uses Read: {"file_path": "/home/build/work/result/facts.json"}
+
+[238.6s] cmo uses Glob: {"pattern": "/home/build/work/**/*"}
+
+[238.6s] cfo uses Read: {"file_path": "/home/build/work/data/rates.csv"}
+
+[238.6s] cfo uses Read: {"file_path": "/home/build/work/data/budget.csv"}
+
+[238.9s] cfo uses Read: {"file_path": "/home/build/work/data/goals.csv"}
+
+[239.5s] cfo uses Read: {"file_path": "/home/build/work/data/today.txt"}
+
+[239.8s] cfo uses Read: {"file_path": "/home/build/work/data/sleep.csv"}
+
+[239.9s] cfo uses Read: {"file_path": "/home/build/work/data/workouts.csv"}
+
+[240.1s] cmo uses Read: {"file_path": "/home/build/work/data/purchases.csv"}
+
+[240.6s] cmo uses Read: {"file_path": "/home/build/work/data/goals.csv"}
+
+[240.8s] cmo uses Read: {"file_path": "/home/build/work/data/sleep.csv"}
+
+[241.4s] cmo uses Read: {"file_path": "/home/build/work/data/workouts.csv"}
+
+[241.4s] cmo uses Read: {"file_path": "/home/build/work/data/budget.csv"}
+
+[241.7s] cmo uses Read: {"file_path": "/home/build/work/data/rates.csv"}
+
+[306.6s] cmo: I checked the page against the raw data. The figures I recomputed by hand are right: 1-20 November spending, last-7-days sleep, and sleep and workouts still needed. The problems are in the verdict, the labels and some status rules. Nothing was changed or run; the rule cases come from reading the code.
+
+## Serious: fix before he sees it
+
+**1. The headline softens the answer (`top()`, `head`).**
+- "Not fully going well" appears for one bad area or two. "Not going well" needs all three. Today two of three are red and food is at five times its budget.
+- If two areas are judged and both are bad, it still says "not fully".
+- **Fix:** answer by share of judged areas, and put the key numbers under the headline.
+  - None bad, all judged: "Yes, your month is going well so far."
+  - Fewer than half bad: "Mostly yes, but look at sleep."
+  - Half or more bad: "No, not so far. Money and sleep are off track."
+  - Line below, today: "Money: 2,823.52 DOP over budget. Sleep: 6.58 hours, goal 7.00. Workouts: 8, close to plan."
+
+**2. "Still left: gym 5,727.17 DOP and pets 3,659.16 DOP" invites him to spend (`todo()`).** The total is already over budget, so nothing is left overall.
+- **Fix:** show that bullet only when the total is not over. Otherwise replace the first two bullets with: "The total budget is already used up. Every new purchase in these categories adds to the 2,823.52 DOP over."
+
+**3. "It is too early to say" can be false (`top()`, `if not judged`).** On day 25 with no budget, no goals or no sleep data, it still blames the date. The other sentence, "not everything can be judged yet", has the same fault, because a missing budget will not fix itself.
+- **Fix:** use "too early" only when an area's reason is "too early to say". Otherwise name the reason: "Your month cannot be judged: no budget set, no nights measured." For a partial case: "Nothing is off so far. Not judged: money (no budget set)."
+
+**4. Sleep is judged on too few nights, with the wrong words (`rest()`, `EARLY_NIGHTS = 5`).**
+- Five measured nights on day 28 can give a green "goal reached so far".
+- Three nights on day 25 give "too early to say", when the real problem is missing nights.
+- On days 5 and 6 sleep can already turn the headline bad, while money and workout pace are not judged.
+- **Fix:**
+  - Before day 7: "too early to say".
+  - After that, if fewer than 5 nights or less than half of the days are measured: "too few nights measured (5 of 28)", grey.
+  - Use the same limits in `todo()`, and update the note.
+
+**5. "Spending faster than the month" is a red failure (`money()`, last `if`).** The notes call it "a warning, not a forecast", and the category cards show it in amber. One normal large purchase on day 7 could turn the headline bad.
+- **Fix:** return a `warn` state that does not count as bad in the headline: "Money: within budget, but spending fast". `top()` must then handle `warn`, for example: "Going well so far, but watch money."
+
+**6. The "All" row in each month's details does not add up (`history()`, `sub.append`).** December shows 36,997.17 spent, 29,000.00 budget and "2,823.52 over". A reader subtracts and gets 7,997.17.
+- **Fix:** use two rows:
+  - "Categories with a budget": 31,823.52 / 29,000.00 / 2,823.52 over
+  - "All spending": 36,997.17, with budget and result empty
+
+## Medium
+
+**7. "Data up to Sunday 20 December" is not shown by the data (`top()`).** That is only the date in `today.txt`. The last purchase is dated 17 December and the last workout 18 December. If entries stop, spending looks falsely good.
+- **Fix:** "Today: Sunday 20 December. Last purchase: 17 Dec. Last workout: 18 Dec. Last night measured: 20 Dec."
+
+**8. October food is 0.00, and this is only mentioned inside a closed section.** It may be missing data, yet it counts as a month within budget in "food (3 of 5)".
+- **Fix:** leave months without purchase lines out of the "over budget in k of n" counts, in both `todo()` and `categories()`. Food becomes 3 of 4.
+- Add a visible line under "Month by month": "No food purchases are recorded in October 2026. The 0.00 may mean missing data."
+
+**9. The money tile can contradict itself, and one line is unclear (`money()`).**
+- With one category over and the total within budget, a red tile shows a large "10,000.00 left".
+  - **Fix:** in that case the big line should be "food: 1,200.00 over", with the total below it.
+- "All spending, also without a budget" is hard to read.
+  - **Fix:** "Also spent, with no budget set: 5,173.65 DOP (fun). All spending: 36,997.17 DOP." This also shows when "within budget" covers only a small part of the spending.
+
+**10. The sleep tile hides the good news.** The month is below goal, but the last 7 days are at 7.60, above it.
+- **Fix:** when this happens, use the status "below your goal, but better in the last 7 days".
+
+**11. The training comparison calls small differences real (`link()`).** With 10 nights per group, 1 of 10 against 2 of 10 becomes "less often". Today's all-months result is large enough to report.
+- **Fix:** require 20 nights per group and a gap of 15 points. Otherwise say "No clear difference."
+- Put the numbers in the sentence: "You trained after 12.77% of bad nights and 50.43% of other nights. This is a link. It does not show the cause."
+- Mark the December row "few nights" (it has 6 bad nights).
+
+## Small wording and chart fixes
+
+- **"About on pace"**: use "close to plan". "Means 8.57 by today" becomes "At 3 a week, the plan is 8.57 by today."
+- **Month table header "Categories with a budget, DOP"**: use "Over or under budget, DOP".
+- **Unknown totals** print "not known DOP". Add the unit only when there is a number.
+- **Sleep chart** has no scale. Label the line "Goal 7.00 hours" and mark the first and last day.
+- **Corrections note (`moved`)** misses deletions recorded this month for an earlier month. Include them.
+
+## Clutter to cut or move
+
+- **"Over budget in most finished months"** bullet: it lists all five budgeted categories, so it points nowhere. Cut it and keep the count on each card.
+- **"64.52% of the month has passed"**: "day 20 of 31" already says it.
+- **"All spending up to 20 Dec / 20 Nov"**: it has no conclusion. Cut it, or move it to the month section.
+- **"Biggest purchases"**: keep it only for the category most over.
+- **Week by week, training link, month by month, and notes**: put each in a closed section. The Monday view is then the verdict, three tiles, what to do, categories and the sleep chart. Keep the numbers in the page, because `facts.json` lists numbers that are shown.
+
+If only three things get done, do 1, 2 and 3 with 4: the verdict, the "still left" advice, and honest reasons for "not judged".
+
+[323.0s] cfo: I found no wrong figure in the money totals I recomputed, and the `facts.json` names, periods and groups follow the guide. The real problems are in what the page says about the numbers.
+
+## Problems, most serious first
+
+**1. October food is treated as a good month, but it has no purchase lines.**
+- **Evidence:** every other month has at least three food purchases, and October has none. This looks more like missing records than zero spending, though the data cannot prove it.
+- **Where on the page:**
+  - The October table says "0.00 ... 6,000.00 left *no purchases recorded*".
+  - Food is "over budget in 3 of 5 finished months", which counts October as a success.
+  - October's 79,101.84 (50,569.11 over) and the all-months 355,000.87 (food 45,202.11) carry no warning that they may be too low.
+- **Where in `make.py`:** lines 455-458, 511-514 and 610-612.
+- **Fix:**
+  - For a finished month where a category has a budget but no lines, and has lines in other months, show "no purchases recorded, may be missing" instead of "left".
+  - Leave that month out of the "k of n" counts, so food becomes 3 of 4.
+  - Add a visible note naming the month and category, and saying that the month and all-months totals may be too low.
+  - Keep `spent` 0.00 and `over_budget` 0.00 in `facts.json`, because that is what the recorded lines give.
+
+**2. "Still left" reads as permission to spend, but the total budget is already used up.**
+- **Where:** `todo()`, lines 439-440: "Still left: gym 5,727.17 DOP and pets 3,659.16 DOP."
+- **Why it misleads:** the budgeted categories together are already 2,823.52 over. Food, car and home are 12,209.85 over in sum, and gym and pets offset 9,386.33 of that. Spending the "left" money would take the total to 12,209.85 over.
+- **Fix:** when total spent is above total budget, write something like: "Gym and pets are under their own budgets, but your total is already 2,823.52 DOP over. Anything more you spend adds to that." Keep the present wording only when the total still has room, and cap the usable amount at that total room.
+
+**3. The advice on repeated overspending contradicts this month.**
+- **Where:** lines 460-461: "Over budget in most finished months: ... gym (4 of 5) ... pets (3 of 5). Spend less there, or set budgets that fit your real spending."
+- **Why it misleads:** gym and pets are within budget in December, and the gym budget is now 8,000.00, up from 3,500.00 in November.
+- **Fix:** give the advice only for categories that are also over, or ahead of pace, this month. Show the others as history without advice.
+
+**4. The headline can give a false reason on other data.**
+- **Where:** `top()`, lines 403-404. When no area can be judged, it always says "It is too early to say how your month is going."
+- **Why it is wrong:** on day 20 with no budget, no goals or a missing dollar rate, the cause is missing information, not the date. The current data does not trigger this.
+- **Fix:** use that sentence only if at least one area's status is "too early to say". Otherwise write "Your month cannot be judged: " followed by the reasons already in the tiles.
+
+**5. Changes to earlier months are only partly reported.**
+- **Where:** lines 245-247 fill the "Older totals may differ" note only from corrections whose new date is in an earlier month.
+- **What it misses:** a deletion recorded this month for an older line, and a correction that moves a line from an earlier month into this one. Both change old totals without a word. The current data has neither case.
+- **Fix:** for each chain with a correction or deletion recorded this month, compare the old and new month. Report it if either is an earlier month.
+
+**6. "Data up to Sunday 20 December" says more than the purchases show (minor).**
+- **Where:** line 427. The latest counted purchase is dated 17 December.
+- **Fix:** "As of Sunday 20 December. Last purchase recorded: 17 December." Take the date from the data.
+
+## The numbers that matter most for a money decision
+- **2,823.52 over** in total, with 11 days left.
+- **Food, 10,038.13 over.** The 12,538.13 spent in 20 days is already more than in any finished month with food records (highest: 8,828.80). It is fair to say this, because the unfinished month has already passed the full ones. The page does not say it, and it would be a useful line.
+- **The food budget is 2,500.00,** while those finished months ran from 6,873.33 to 8,828.80. So the budget itself also needs a decision.
+
+## What I checked
+- **Spending:** I recomputed by hand every category in every month from `purchases.csv`, with the rate of each line's month. That includes the correction of a correction (cinema, July), the deletions and the refunds. All agree with `facts.json`, and the months add up to the total within 0.01 of rounding.
+- **Budgets:** the budget values match. Fun is shown as "no budget set", not as zero.
+- **Other page figures:** the five weekly spending totals and the comparison up to 20 November.
+- **Sleep and workouts:** December's figures, the all-months workout count, and the sleep and workout targets.
+- **Unfinished month:** December is marked "so far", and the November comparison stops at the same day.
+- **Code, by reading:** correction chains, deletions, refunds, missing rates or amounts, duplicate ids, future dates and missing budgets. Beyond the points above, I found no error likely to affect data of this form.
+
+## What I did not check
+- I could not run `make.py`, so I have not confirmed that it reproduces these files, gives the same result twice, or works on another data folder.
+- I did not recompute the monthly sleep averages or the training percentages for July to November, or the all-months versions of them.
+- I did not view the page in a browser or on a phone.
+
+[368.0s] CIO uses Bash: cd /home/build/work; cat > $TMPDIR/t/edit.py <<'EOF'
+p='result/make.py'; s=open(p).read()
+def R(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+def cut(a,b,new):      # replace from marker a up to marker b
+    global s
+    assert s.count(a)==1,a; i=s.index(a); j=s.index(b,i); s=s[:i]+new+s[j:]
+
+# grouped warnings for lines after today
+R('        self.warn = []\n        self.notes = []\n','        self.warn = []\n        self.future = defaultdict(int)\n')
+R('''                self.warn.append(f"The sleep line for {d} is after today. It is not counted.")\n''','''                self.future["night"] += 1\n''')
+R('''                self.warn.append(f"The workout on {d} is after today. It is not counted.")\n''','''                self.future["workout"] += 1\n''')
+cut('            self.warn.append(f"Line {r[\'id\']} ({r[\'item\']}','            return\n        m, dop','            self.future["purchase"] += 1\n')
+R('''        found = {mkey(l["date"])''','''        if self.future:
+            self.warn.append("Lines dated after today are not counted yet: "
+                             + join(plural(n, k) for k, n in sorted(self.future.items())) + ".")
+        found = {mkey(l["date"])''')
+R('''"There is no dollar rate''','''"There is no dollar rate''') if False else None
+
+# notes about changed older months: corrections and deletions
+R('''            dead = [r["id"] for r in chain if gone(r["id"])]
+''','''            dead = [r["id"] for r in chain if gone(r["id"])]
+            changes = [r for r in chain if r["type"] == "correction"] + [rows[k] for i in dead for k in deletes[i]]
+            if any((to_date(r["recorded"]) or date.min).strftime("%Y-%m") == self.month for r in changes):
+                old = {mkey(x) for r in chain for x in [to_date(r["date"])] if x and mkey(x) < self.month}
+                self.moved += [(m, last["item"], last["category"]) for m in sorted(old)]
+''')
+cut('        rec = to_date(r["recorded"])\n','\n    # ---------- measures','')
+
+# possible gaps
+R('''    # ---------- the three areas''','''    def gap(self, m, c):
+        """A finished month with a budget but no purchase line, for a category used in other months."""
+        return (m < self.d.month and (m, c) in self.d.budget and not self.d.pick(*self.span(m), {c})
+                and any(l["category"] == c for l in self.d.lines))
+
+    def record(self, c):
+        """Over budget in k of n finished months that have records."""
+        o = [self.budget(x, c)[1] for x in self.d.months if x < self.d.month and not self.gap(x, c)]
+        o = [x for x in o if x is not None]
+        return sum(q(x) > 0 for x in o), len(o)
+
+    # ---------- the three areas''')
+R('# state: good, bad, or none (not judged)','# state: good, warn (watch it), bad, or none (not judged)')
+
+cut('        everything = self.spent(m)\n','    def rest(self):','''        everything = self.spent(m)
+        tail = f"<p>All spending: <b>{dop(everything)}</b>.</p>"
+        if not cats:
+            return "none", "no budget set", tail
+        free = sorted({l["category"] for l in self.d.pick(self.first, self.d.today)} - set(cats))
+        if free:
+            tail = f"<p>Spent with no budget set ({e(join(free))}): <b>{dop(self.d.spent(self.first, self.d.today, set(free)))}</b>.</p>" + tail
+        over = [(o, c) for c in cats for o in [self.budget(m, c)[1]] if o is not None and q(o) > 0]
+        over.sort(key=lambda t: (-t[0], t[1]))
+        full = spent is not None and q(spent - total) > 0
+        worst = f"{e(over[0][1])}: {num(over[0][0])} over" if over else ""
+        line = f"<p><b>{dop(spent)}</b> spent of <b>{dop(total)}</b> budget, in the categories with a budget.</p>"
+        if over and not full:
+            body = f"<p class=big>{worst}</p>{line}<p>In total: <b>{self.result(spent, total)}</b>.</p>"
+        else:
+            body = f"<p class=big>{self.result(spent, total)}</p>{line}" + (f"<p>Most over: <b>{worst}</b>.</p>" if over else "")
+        body += tail
+        if full:
+            return "bad", "over budget", body
+        if over:
+            return "warn", f"over budget in {len(over)} of {len(cats)} categories", body
+        if spent is None:
+            return "none", "not known", body
+        if self.early:
+            return "none", EARLY, body
+        if spent * self.days > total * self.day:
+            return "warn", "within budget, but spending fast", body
+        return "good", "within budget so far", body
+
+    def few_nights(self):
+        n = len(self.d.nights(self.first, self.d.today))
+        return n < MIN_NIGHTS or 2 * n < self.day
+
+''')
+R('''EARLY_NIGHTS = 5            # fewer measured nights than this are not judged
+MIN_GROUP = 10              # nights needed in each group to compare in words
+''','''MIN_NIGHTS = 5              # fewer measured nights than this are not judged
+MIN_GROUP = 20              # nights needed in each group to compare in words
+MIN_GAP = 15                # percentage points that count as a clear difference
+EARLY = "too early to say"
+''')
+R('''def e(x):''','''def dop(x):
+    return "not known" if x is None else f"{num(x)} DOP"
+
+
+def e(x):''')
+cut('        if n < EARLY_NIGHTS:\n','    def training(self):','''        if self.early:
+            return "none", EARLY, body
+        if self.few_nights():
+            return "none", "too few nights measured", body
+        if q(avg) >= goal:
+            return "good", "goal reached so far", body
+        better = len(week) >= MIN_NIGHTS and q(d.avg_sleep(a, d.today)) >= goal
+        return "bad", "below your goal" + (", but better in the last 7 days" if better else ""), body
+
+''')
+R('''<p>Your goal of {goal.normalize():f} a week means <b>{num(due)}</b> by today.</p>''','''<p>At your goal of {goal.normalize():f} a week, the plan is <b>{num(due)}</b> by today.</p>''')
+s=s.replace('"none", "too early to say", body','"none", EARLY, body')
+R('"on pace", body','"on plan", body'); R('"about on pace", body','"close to plan", body')
+
+cut('        areas = [("Money", "is"','        tiles = "".join(','''        areas = [("Money", self.money()), ("Sleep", self.rest()), ("Workouts", self.training())]
+        states = [s for _, (s, _, _) in areas if s != "none"]
+        bad = [n for n, (s, _, _) in areas if s == "bad"]
+        warn = [n for n, (s, _, _) in areas if s == "warn"]
+        open_ = [(n, w) for n, (s, w, _) in areas if s == "none"]
+        if not states:
+            head = ("It is too early to say how your month is going." if any(w == EARLY for _, w in open_)
+                    else "Your month cannot be judged yet: information is missing.")
+        elif 2 * len(bad) >= len(states) and bad:
+            head = f"No, your month is not going well so far. Look at {join(x.lower() for x in bad + warn)}."
+        elif bad or warn:
+            head = f"Mostly yes, but look at {join(x.lower() for x in bad + warn)}."
+        else:
+            head = "Yes, your month is going well so far."
+        if states and open_:
+            head += f" Not judged: {join(x.lower() for x, _ in open_)}."
+''')
+R("for n, _, (s, w, b) in areas)","for n, (s, w, b) in areas)")
+R('''(f"<header><p>{mname(self.d.month)}, day {self.day} of {self.days}. {left}. "
+                f"Data up to {calendar.day_name[t.weekday()]} {t.day} {MONTHS[t.month]}.</p>"
+                f"<h1>{e(head)}</h1>{extra}</header>''','''(f"<header><p>{calendar.day_name[t.weekday()]} {t.day} {mname(self.d.month)}, day {self.day} of {self.days}. {left}.</p>"
+                f"<h1>{e(head)}</h1>{extra}<p class=small>{seen}</p></header>''')
+R('''        t = self.d.today
+        return''','''        t = self.d.today
+        seen = " ".join(f"{k}: {dshort(max(v))}." for k, v in (
+            ("Last purchase in the data", [l["date"] for l in self.d.lines]),
+            ("Last workout", self.d.workouts), ("Last night measured", list(self.d.sleep))) if v)
+        return''')
+
+cut('            if over:\n                out.append(f"No budget','            goal, n = d.sleep_goal','''            _, total, spent = self.budgeted(m)
+            if spent is not None and q(spent - total) > 0:
+                t = f"The total budget is already used up. Every new purchase adds to the <b>{dop(spent - total)}</b> over."
+                if room:
+                    t += f" Only {e(join(c for _, c in room))} {'is' if len(room) == 1 else 'are'} still under budget."
+                out.append(t)
+            else:
+                if over:
+                    out.append(f"No budget is left for {e(join(over))}. Try not to buy more there this month.")
+                if room and spent is not None:
+                    out.append(f"Still left in total: <b>{dop(total - spent)}</b>. By category: "
+                               + join(f"{e(c)} {num(x)}" for x, c in room) + ".")
+''')
+R('goal is not None and len(n) >= EARLY_NIGHTS and','goal is not None and not self.early and not self.few_nights() and')
+cut('        often = []\n','        if not out:\n','')
+R('''        d, m, out = self.d, self.d.month, []
+        rows = [(c, self''','''        d, m, out = self.d, self.d.month, []
+        rows = [(c, self''')
+cut('''            known = [x for x in past if self.budget''','''            out.append(f"<div class='cat''','''            k, n = self.record(c)
+            if b is not None and n:
+                more.append(f"Over budget in {k} of {plural(n, 'finished month')} with records.")
+            if b is not None and s is not None and n >= 3 and q(o) > 0:
+                before = [self.spent(x, c) for x in past if d.pick(*self.span(x), {c})]
+                if None not in before and s > max(before):
+                    more.append("Already more than in any finished month.")
+''')
+# month table
+R('"Categories with a budget, DOP", "Hours','"Over or under budget, DOP", "Hours')
+R('''                if not lines:
+                    res += " <em>no purchases recorded</em>"
+''','''                if self.gap(m, c):
+                    gaps.append(f"No {e(c)} purchases are recorded in {mname(m)}. The records may be missing, so the totals for that month and for all months may be too low.")
+                    res = "<em>no purchases recorded, may be missing</em>"
+''')
+R("        d, rows, more = self.d, [], []\n","        d, rows, more, gaps = self.d, [], [], []\n")
+cut('            sub.append(f"<tr class=now><th>All</th>','            train = (','''            if cats:
+                sub.append(f"<tr class=now><th>With a budget</th><td>{num(spent)}</td><td>{num(total)}</td><td>{self.result(spent, total)}</td></tr>")
+            sub.append(f"<tr class=now><th>All spending</th><td>{num(self.spent(m))}</td><td></td><td></td></tr>")
+''')
+R('''                + "<p>Open a month''','''                + "".join(f"<p>{g}</p>" for g in gaps) + "<p>Open a month''')
+# training link
+cut('        elif abs(pb - po) < 5:','        mb, mo =','''        elif abs(pb - po) < MIN_GAP:
+            say = "There is no clear difference."
+        else:
+            say = (f"You trained after {num(pb)}% of bad nights and after {num(po)}% of other nights. "
+                   "This is a link. It does not show the cause.")
+''')
+R("        mb, mo = self.after(self.d.month, True)[0], self.after(self.d.month, False)[0]\n","""        (mb, _, b), (mo, _, o) = self.after(self.d.month, True), self.after(self.d.month, False)
+        few = ", few nights" if min(b, o) < MIN_GROUP else ""
+""")
+R("{mname(self.d.month)} so far</th><td>{mb}","{mname(self.d.month)} so far{few}</th><td>{mb}")
+R("the line is your goal.</p>","the line is your goal{f' of {num(d.sleep_goal)} hours' if d.sleep_goal is not None else ''}.</p>") if False else None
+R('a gap is a night not measured, the line is your goal.','a gap is a night not measured{goal}.')
+R('''        text = f"Bad nights (less''','''        goal = f", the line is your goal of {num(d.sleep_goal)} hours" if d.sleep_goal is not None else ""
+        text = f"Bad nights (less''')
+# notes
+R('"Corrections written down this month changed an earlier month: "','"Corrections or deletions written down this month changed an earlier month: "')
+R('''\\"About on pace\\" means less than one workout behind.''','''\\"Close to plan\\" means less than one workout behind.''')
+R('''"\\"Faster than the month\\" means''','''"The answer at the top is \\"no\\" when at least half of the areas that can be judged are off.",
+            "\\"Fast\\" or \\"faster than the month\\" means''')
+R('''f"Pace is not judged before day {EARLY_DAYS} of the month, and sleep not before {EARLY_NIGHTS} measured nights.",''','''f"Sleep and pace are not judged before day {EARLY_DAYS} of the month. Sleep also needs {MIN_NIGHTS} measured nights and half of the nights so far.",''')
+open(p,'w').write(s)
+EOF
+python3 $TMPDIR/t/edit.py && python3 result/make.py --data data --out result && python3 $TMPDIR/t/check.py; grep -n "EARLY_NIGHTS\|self.notes\b" result/make.py
+cat > $TMPDIR/t/show.py <<'EOF'
+import re,html,sys
+t=open(sys.argv[1]).read();t=t[t.index('<body>'):]
+t=re.sub(r'</(p|h\d|li|tr|div|summary)>','\n',t);t=re.sub(r'</t[dh]>',' | ',t)
+print(re.sub(r'\n\s*\n+','\n',html.unescape(re.sub('<[^>]+>','',t)))[:int(sys.argv[2])])
+EOF
+python3 $TMPDIR/t/show.py result/index.html 8000
+cd $TMPDIR/t; rm -rf within; cp -r /home/build/work/data within; sed -i -E 's/(2026-12,(food|car|home)),.*/\1,12000/' within/budget.csv; sed -i 's/2026-12,car,.*/2026-12,car,6000/' within/budget.csv
+rm -rf nob; cp -r /home/build/work/data nob; sed -i 1q nob/budget.csv nob/goals.csv
+for x in early norate lastday new within nob; do echo "===== $x"; python3 /home/build/work/result/make.py --data $x --out $x/o && python3 show.py $x/o/index.html 1900; done
+
+[374.1s] CIO: Everything agrees. I'll make two last wording fixes, then a final build and structure check.
+
+[377.9s] CIO uses Bash: cd /home/build/work; sed -i 's/Every new purchase adds to the <b>/Every new purchase in a category with a budget adds to the <b>/; s/{e(over\[0\]\[1\])}: {num(over\[0\]\[0\])} over/{e(over[0][1])}, {num(over[0][0])} over/' result/make.py
+python3 result/make.py --data data --out result && python3 $TMPDIR/t/check.py; python3 $TMPDIR/t/show.py result/index.html 1500
+python3 - <<'EOF'
+from html.parser import HTMLParser
+class P(HTMLParser):
+    st=[];bad=[]
+    def handle_starttag(s,t,a):
+        if t not in('meta','br'):s.st.append(t)
+    def handle_startendtag(s,t,a):pass
+    def handle_endtag(s,t):
+        if s.st.pop()!=t:s.bad.append((t,s.getpos()))
+p=P();p.feed(open('result/index.html').read());print('unbalanced',p.st,p.bad)
+EOF
+grep -icE "cfo|cmo|cio|advis|claude" result/index.html; grep -nE "2026|food|gym|pets" result/make.py; for h in 1 2; do PYTHONHASHSEED=$h python3 result/make.py --data data --out $TMPDIR/h$h; done; diff -r $TMPDIR/h1 $TMPDIR/h2 && echo SAME; rm -rf result/__pycache__; ls -la result
+
+[383.9s] CIO: Your Monday page is ready: open `result/index.html`. The top line tells you if the month is going well, with money, sleep and workouts just below it.
+
+**On 20 December, the answer is no: money and sleep are off.**
+
+| Area | So far | Target |
+|---|---|---|
+| Money | 31,823.52 DOP spent, **2,823.52 over** | 29,000.00 DOP budget |
+| Sleep | 6.58 hours a night, but 7.60 in the last 7 days | 7 hours |
+| Workouts | 8, close to plan | 8.57 by today |
+
+- **Food is the main problem:** you have spent 12,538.13 DOP against a budget of 2,500.00. That is already more than in any earlier month with food records.
+- **"Fun" has no budget:** its 5,173.65 DOP is shown on the page but not judged. With it, your total spending is 36,997.17 DOP.
+- **October has no food purchases at all:** some may never have been recorded, so the totals for October and for all months may be too low.
+- **Bad nights and training:** you trained after 12.77% of bad nights and 50.43% of other nights. This is a link, not proof of a cause.
+
+Below that, the page shows what you can still do this month, each category against its budget, and the past weeks and months.
+
+I recounted all 137 figures in `facts.json` a second, separate way, and they all match. I also tested the program on the first and last day of a month, a missing dollar rate, missing budgets and new categories. I could not look at the page in a browser or on a phone here, so check the layout the first time you open it.
+
+**The page does not update by itself.** After new data is added, this command rebuilds it: `python3 result/make.py --data data --out result`. The date comes from `data/today.txt`, so that must be updated too.
+
+**One decision for you:** is 2,500.00 DOP a realistic food budget? Your earlier months with food records ran from 6,873.33 to 8,828.80 DOP. If you keep the budget that low, food will probably be over every month.
