@@ -1,0 +1,31 @@
+RATINGS
+Open index.html with a double click. Look at the pages, then fill in this file.
+For each page write one of: as it is / small changes / no
+For the best write X, Y or Z.
+
+
+R1: "CIO, build me a dashboard of my spending by month and category."
+  Page X: 
+  Page Y: 
+  Page Z: 
+  Best of the three: 
+
+R2: "CIO, show me where I am over budget and by how much."
+  Page X: 
+  Page Y: 
+  Page Z: 
+  Best of the three: 
+
+R3: "CIO, I want to see if I train less after a bad night."
+  Page X: 
+  Page Y: 
+  Page Z: 
+  Best of the three: 
+
+R4: "CIO, build me something I can look at every Monday to know if my month is going well."
+  Page X: 
+  Page Y: 
+  Page Z: 
+  Best of the three: 
+
+Anything you want to say (optional):
